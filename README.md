@@ -947,13 +947,15 @@ Le tableau dit ce que fait le code de ce dépôt sur chaque plateforme aujourd'h
 
 ### Mattermost
 
-1. Créez un compte bot (Console système > Intégrations > Comptes bot), copiez son jeton, et ajoutez le bot aux canaux où il travaille.
+1. Créez un compte bot (Menu principal > Intégrations > Comptes bot), copiez son jeton, et ajoutez le bot aux canaux où il travaille.
 2. Dans `.env` : `MATTERMOST_URL` (l'adresse de votre serveur) et `MATTERMOST_TOKEN`. Il faut Node 22 ou plus.
 3. Lancez :
 
    ```bash
    npm run start:mattermost
    ```
+
+La première étape a été corrigée par Jason Blais, de Mattermost. Merci à lui.
 
 ### Teams
 

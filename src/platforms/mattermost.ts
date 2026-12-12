@@ -1,7 +1,7 @@
 /**
  * Mattermost: REST API v4 to read and write, one WebSocket to listen.
  *
- * The agent is a bot account (System Console > Integrations > Bot Accounts) added to the
+ * The agent is a bot account (Main Menu > Integrations > Bot Accounts) added to the
  * channels where it works. Nothing is exposed: the process connects out to the server.
  *
  * Experimental. Known differences with Slack:

@@ -953,13 +953,15 @@ The table says what this repository's code does on each platform today, not what
 
 ### Mattermost
 
-1. Create a bot account (System Console > Integrations > Bot Accounts), copy its token, and add the bot to the channels where it works.
+1. Create a bot account (Main Menu > Integrations > Bot Accounts), copy its token, and add the bot to the channels where it works.
 2. In `.env`: `MATTERMOST_URL` (your server's address) and `MATTERMOST_TOKEN`. Node 22 or later is needed.
 3. Start it:
 
    ```bash
    npm run start:mattermost
    ```
+
+The first step was corrected by Jason Blais, of Mattermost. Thank you.
 
 ### Teams
 
