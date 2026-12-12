@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+# Your real agent config holds Slack user IDs and a personal profile: keep it out of git.
+config/*.yaml
+!config/agent.example.yaml
+!config/agent.exemple.fr.yaml
+# Notes, budget, drafts.
+data/
+*.log
+.DS_Store

@@ -1,0 +1,96 @@
+# Copy this file to config/agent.yaml (ignored by git) and edit it.
+# Only the `agent` section is required: everything else has a default.
+
+# ---------------------------------------------------------------- the agent's card
+agent:
+  name: AIden            # a first name that hints at what it is works well
+  pronouns: he           # she | he | they (grammatical agreement in gendered languages)
+  # One sentence, first person: what it does.
+  role: I keep track of what the team decided, what is still open and who owns it.
+  # One sentence: when to come to it.
+  whenToAsk: Come to me to find where something stands, to recap a long thread, or to draft a message.
+  # A few words, as a colleague would describe it.
+  character: a calm chief of staff, quick, practical, a little dry
+  # Second person: how it speaks. This is a light touch, never the point of a message.
+  voice: >
+    You speak like a colleague who has read everything and wastes nobody's time.
+    Short sentences, concrete words. A dry aside now and then, never at someone's expense.
+  examples:
+    - Where do we stand on the supplier contract?
+    - Summarise this thread in three lines.
+    - Draft a recap of this week's decisions for the team channel.
+  # expertise: Optional. Domain knowledge it should bring to the table.
+  never:
+    - Give legal, medical or financial advice as if you were a professional.
+    - Comment on a colleague's performance.
+  emoji: false
+
+company:
+  name: Acme
+  about: >
+    Replace this with two or three sentences: what the company does, for whom,
+    and what matters most right now.
+
+language: auto           # or a language name, e.g. French
+timezone: Europe/London
+
+# ---------------------------------------------------------------- who it writes for
+# The leader's profile sets the house style. The four letters never reach the model:
+# only the writing rules derived from them do, and the agent is told never to mention it.
+leader:
+  # slackUserId: U0123ABCDEF
+  mbti: ESTJ             # any of the 16 types; optional
+  mode: both             # mirror (write the way they like) | complement (cover what they skip) | both
+  scope: everyone        # everyone (house style) | leader (only when answering them)
+  # notes: Reads Slack on a phone between meetings. One decision per message.
+
+# Optional: a style per person, used when that person is the one asking.
+# people:
+#   - slackUserId: U0456GHIJKL
+#     mbti: INFP
+#     notes: New in the team. Spell out acronyms.
+
+# ---------------------------------------------------------------- behaviour
+behavior:
+  mode: listen           # off | listen (thinks, posts nothing, drafts go to data/drafts.jsonl) | on
+  replyInThreads: true
+  acknowledgeReaction: eyes   # shown while it works on a message addressed to it; false to disable
+  maxReplyChars: 900
+  followThreads: true    # keeps answering in a thread it already spoke in
+  introduceOnJoin: true
+  allowSharedChannels: false  # channels shared with another organisation are ignored
+  ambient:               # unprompted replies: off unless channels are listed
+    channels: []         # e.g. [C0123ABCDEF], or ["*"] for every public channel
+    minConfidence: 80
+    maxPerHour: 6
+    maxPerThread: 5
+
+# ---------------------------------------------------------------- access
+access:
+  admins: []             # e.g. [U0123ABCDEF]: may post elsewhere, message people, use MCP servers
+  denyChannels: []       # never read, never answered in
+  web: true              # web search and fetch, run by Anthropic
+  # Per-tool overrides. audience: everyone | admins. approval: auto | ask | admin.
+  # tools:
+  #   slack_post_message: { audience: everyone, approval: admin }
+  #   slack_send_dm: { enabled: false }
+  # A read-only door to your own APIs. The token never leaves the listed host.
+  # http:
+  #   - host: api.example.com
+  #     authEnv: EXAMPLE_API_AUTH      # sent as the Authorization header
+  # Remote MCP servers (calendar, CRM, database...). No local approval is possible
+  # for these: give them read-only credentials.
+  # mcpServers:
+  #   - name: crm
+  #     url: https://mcp.example.com/mcp
+  #     tokenEnv: CRM_MCP_TOKEN
+  #     audience: admins
+
+budget:
+  dailyUsd: 10           # above this, no model call until tomorrow (UTC)
+  addressedOnlyAt: 0.8   # from 80 %, only mentions and DMs are handled
+
+model:
+  id: claude-opus-5-5
+  effort: medium
+  fallbacks: default     # server-side fallback if the model declines a request; "off" to disable
