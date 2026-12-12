@@ -15,7 +15,7 @@ import { loadFantomes, FantomeDesk, type HandoverItem } from "../fantome.js";
 import { SlackDirectory, Visibility } from "../slack.js";
 import { JsonStore } from "../store.js";
 import { Teammate } from "../teammate.js";
-import { IdMap, newIdTable, NO_APPROVALS, slackFacade, toIncoming, type ChatDriver } from "./bridge.js";
+import { IdMap, newIdTable, NO_APPROVALS, platformFiles, slackFacade, toIncoming, type ChatDriver } from "./bridge.js";
 
 type Log = (event: string, fields: Record<string, unknown>) => void;
 
@@ -56,8 +56,9 @@ export async function runOn(driver: ChatDriver, options: PlatformRun): Promise<R
   const teammate = new Teammate({
     config,
     slack,
-    // Files are not read on this platform: there is no file host to send a token to.
+    // No Slack token here: a file is fetched by the driver, when the platform's driver can.
     botToken: "",
+    fetchFile: platformFiles(driver, ids),
     botUserId,
     dir,
     visibility: new Visibility(dir, { denyChannels: config.access.denyChannels, allowSharedChannels: config.behavior.allowSharedChannels }),

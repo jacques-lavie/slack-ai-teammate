@@ -253,3 +253,23 @@ export async function downloadSlackFile(
   if (bytes.length > maxBytes) throw new Error("file too large");
   return { bytes, contentType: res.headers.get("content-type") ?? "" };
 }
+
+/**
+ * How the bytes of a shared file are fetched. Slack's way is `slackFiles`; another platform
+ * brings its own, which sends its token to its own server and nowhere else.
+ */
+export type FileFetcher = (file: { id: string; url?: string }, maxBytes: number) => Promise<{ bytes: Buffer; contentType: string }>;
+
+export const slackFiles =
+  (botToken: string): FileFetcher =>
+  async (file, maxBytes) => {
+    if (!file.url) throw new Error("not a Slack-hosted file");
+    return downloadSlackFile(file.url, botToken, maxBytes);
+  };
+
+/**
+ * Can this type be read as text? Named types only: "xml" anywhere in the name would let a
+ * Word or an Excel file through, which is a zip archive.
+ */
+export const readableAsText = (mimetype: string): boolean =>
+  /^text\/|^application\/(json|x-ndjson|xml|csv|javascript|x-javascript|yaml|x-yaml|toml|x-sh|sql)\b|\+(json|xml)\b/.test(mimetype.toLowerCase());

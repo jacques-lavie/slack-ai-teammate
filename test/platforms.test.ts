@@ -13,7 +13,7 @@ import { channelIdFor, IdMap, newIdTable, slackFacade, slackToMarkdown, toIncomi
 import { MattermostDriver, type SocketLike } from "../src/platforms/mattermost.js";
 import { runOn } from "../src/platforms/run.js";
 import { readText, splitConversation, TeamsDriver, type Activity } from "../src/platforms/teams.js";
-import { slackErrorCode, type RawMessage } from "../src/slack.js";
+import { readableAsText, slackErrorCode, type RawMessage } from "../src/slack.js";
 import { MemoryStore } from "../src/store.js";
 import { makeConfig } from "./helpers.js";
 
@@ -36,7 +36,7 @@ interface Hit {
 
 /** A local HTTP server that records what it is asked and answers from a table of routes. */
 async function fakeServer(
-  routes: (hit: Hit) => { status?: number; json?: unknown } | undefined,
+  routes: (hit: Hit) => { status?: number; json?: unknown; bytes?: Buffer; type?: string } | undefined,
 ): Promise<{ url: string; hits: Hit[]; close: () => Promise<void> }> {
   const hits: Hit[] = [];
   const read = (req: HttpRequest) =>
@@ -56,6 +56,11 @@ async function fakeServer(
       const hit: Hit = { method: req.method ?? "", path: req.url ?? "", auth: req.headers.authorization, body };
       hits.push(hit);
       const answer = routes(hit);
+      if (answer?.bytes) {
+        res.writeHead(answer.status ?? 200, { "Content-Type": answer.type ?? "application/octet-stream" });
+        res.end(answer.bytes);
+        return;
+      }
       res.writeHead(answer?.status ?? (answer ? 200 : 404), { "Content-Type": "application/json" });
       res.end(JSON.stringify(answer?.json ?? {}));
     });
@@ -208,6 +213,26 @@ test("the agents see a Slack client: threads, history, people, and errors they a
 const BOT = "botbotbotbotbotbotbotbot01";
 const CAMILLE = "camillecamillecamille00001";
 const TOWN = "townsquaretownsquare000001";
+const BOARD = "boardboardboardboardboard1";
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+
+/** The files of the fake server: what `/files/{id}/info` says, and the bytes `/files/{id}` gives. */
+const FILES: Record<string, { info: Record<string, unknown>; bytes: Buffer; type: string }> = {
+  imageimageimageimageimage1: { info: { name: "capture.png", extension: "png", mime_type: "image/png", size: PNG.length, channel_id: TOWN }, bytes: PNG, type: "image/png" },
+  notesnotesnotesnotesnotes1: {
+    // The server does not know this extension, and says where the file was shared through its post only.
+    info: { name: "notes.md", extension: "md", mime_type: "", size: 31, post_id: "root00000000000000000000001" },
+    bytes: Buffer.from("# Offre\nLe prix passe à 90 €.\n"),
+    type: "application/octet-stream",
+  },
+  wordwordwordwordwordword01: {
+    info: { name: "offre.docx", extension: "docx", mime_type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", size: 9000, channel_id: TOWN },
+    bytes: Buffer.from("PK"),
+    type: "application/octet-stream",
+  },
+  bigbigbigbigbigbigbigbig01: { info: { name: "affiche.png", extension: "png", mime_type: "image/png", size: 4_000_000, channel_id: TOWN }, bytes: Buffer.alloc(4_000_000), type: "image/png" },
+  boardboardboardboardfile01: { info: { name: "salaires.csv", extension: "csv", mime_type: "text/csv", size: 12, channel_id: BOARD }, bytes: Buffer.from("nom;salaire\n"), type: "text/csv" },
+};
 
 function fakeSocket() {
   const sent: string[] = [];
@@ -235,6 +260,14 @@ async function mattermost(config: Config, reply: string | ((input: AgentInput) =
     if (hit.method === "GET" && p === `/users/${BOT}`) return { json: { id: BOT, username: "lucia", first_name: "LucIA", is_bot: true } };
     if (hit.method === "GET" && p === `/channels/${TOWN}`) return { json: { id: TOWN, name: "town-square", display_name: "Town Square", type: "O" } };
     if (hit.method === "GET" && p === `/channels/${TOWN}/members`) return { json: [{ user_id: CAMILLE }, { user_id: BOT }] };
+    if (hit.method === "GET" && p === `/channels/${BOARD}`) return { json: { id: BOARD, name: "board", display_name: "Board", type: "P" } };
+    if (hit.method === "GET" && p === `/channels/${BOARD}/members`) return { json: [{ user_id: BOT }] };
+    const file = hit.method === "GET" ? /^\/files\/([a-z0-9]+)(\/info)?$/.exec(p) : null;
+    if (file) {
+      const found = FILES[file[1]!];
+      if (!found) return { status: 404 };
+      return file[2] ? { json: { id: file[1], ...found.info } } : { bytes: found.bytes, type: found.type };
+    }
     if (hit.method === "GET" && p === `/channels/${TOWN}/posts`) return { json: { order: Object.keys(posts), posts } };
     if (hit.method === "GET" && p.endsWith("/thread")) return { json: { order: Object.keys(posts), posts } };
     if (hit.method === "GET" && p.startsWith("/posts/")) return { json: posts[p.slice("/posts/".length)] ?? {}, status: posts[p.slice("/posts/".length)] ? 200 : 404 };
@@ -319,6 +352,105 @@ test("Mattermost: a reply in a thread whose start was never seen is still answer
     assert.ok(JSON.stringify(mm.agent.inputs[0]?.content).includes("On refond l'offre ?"));
   } finally {
     await mm.stop();
+  }
+});
+
+type Block = { type: string; text?: string; source?: { media_type?: string; data?: string } };
+const blocksOf = (input: AgentInput | undefined): Block[] => (input?.content ?? []) as unknown as Block[];
+const readFile = async (input: AgentInput | undefined, fileId: string): Promise<string> => {
+  const tool = input?.toolbox.tools.find((t) => (t as { name?: string }).name === "slack_read_file") as { run: (args: { file_id: string }) => Promise<string> };
+  return tool.run({ file_id: fileId });
+};
+
+test("Mattermost: an image attached to the message is shown to the agent, fetched from the server with the bot's token", async () => {
+  const mm = await mattermost(makeConfig());
+  try {
+    mm.socket.say({
+      id: "img00000000000000000000001",
+      create_at: 1_700_000_070_000,
+      user_id: CAMILLE,
+      channel_id: TOWN,
+      message: "@lucia que dit cette capture ?",
+      file_ids: ["imageimageimageimageimage1", "bigbigbigbigbigbigbigbig01"],
+      metadata: { files: [{ id: "imageimageimageimageimage1", ...FILES.imageimageimageimageimage1!.info }, { id: "bigbigbigbigbigbigbigbig01", ...FILES.bigbigbigbigbigbigbigbig01!.info }] },
+    });
+    await waitFor(() => mm.sentPosts().length === 1, "the reply");
+    const blocks = blocksOf(mm.agent.inputs[0]);
+    // One image reaches the model: the other is over the limit, and is only listed.
+    const images = blocks.filter((b) => b.type === "image");
+    assert.equal(images.length, 1);
+    assert.equal(images[0]!.source?.media_type, "image/png");
+    assert.equal(images[0]!.source?.data, PNG.toString("base64"));
+    const turn = blocks.find((b) => b.type === "text")!.text!;
+    assert.match(turn, /- F[A-Z0-9]{16} "capture\.png" \(image\/png, 1 kB\)/);
+    assert.match(turn, /- F[A-Z0-9]{16} "affiche\.png"/);
+    // The platform's own IDs stay out of what the model reads.
+    assert.ok(!turn.includes("imageimageimage"));
+    const fetched = mm.server.hits.filter((h) => h.path === "/api/v4/files/imageimageimageimageimage1");
+    assert.equal(fetched.length, 1);
+    assert.equal(fetched[0]!.auth, "Bearer mm-token");
+  } finally {
+    await mm.stop();
+  }
+});
+
+test("Mattermost: a post that names its files by ID only is completed, and a text file is read on request", async () => {
+  const mm = await mattermost(makeConfig());
+  try {
+    mm.socket.say({
+      id: "txt00000000000000000000001",
+      create_at: 1_700_000_080_000,
+      user_id: CAMILLE,
+      channel_id: TOWN,
+      message: "@lucia résume ces notes",
+      file_ids: ["notesnotesnotesnotesnotes1", "wordwordwordwordwordword01"],
+    });
+    await waitFor(() => mm.sentPosts().length === 1, "the reply");
+    const input = mm.agent.inputs[0];
+    const turn = blocksOf(input).find((b) => b.type === "text")!.text!;
+    const notes = /- (F[A-Z0-9]{16}) "notes\.md" \(text\/markdown/.exec(turn)?.[1];
+    const word = /- (F[A-Z0-9]{16}) "offre\.docx"/.exec(turn)?.[1];
+    assert.ok(notes && word);
+
+    const read = JSON.parse(await readFile(input, notes)) as { name: string; content: string; truncated: boolean };
+    assert.deepEqual(read, { name: "notes.md", truncated: false, content: "# Offre\nLe prix passe à 90 €.\n" });
+    // A Word file is an archive, not text: it is not fetched at all.
+    assert.match(await readFile(input, word), /Not readable/);
+    assert.equal(mm.server.hits.filter((h) => h.path === "/api/v4/files/wordwordwordwordwordword01").length, 0);
+    assert.match(await readFile(input, "F0000000000000000"), /file not found/);
+  } finally {
+    await mm.stop();
+  }
+});
+
+test("Mattermost: a file shared where the person asking is not a member is not read for them", async () => {
+  const mm = await mattermost(makeConfig());
+  try {
+    mm.socket.say({ id: "ask00000000000000000000002", create_at: 1_700_000_090_000, user_id: CAMILLE, channel_id: TOWN, message: "@lucia lis le fichier des salaires" });
+    await waitFor(() => mm.sentPosts().length === 1, "the reply");
+    // The agent met this file in a private channel Camille is not in.
+    mm.running.ids.channel(BOARD, "private");
+    const id = mm.running.ids.file("boardboardboardboardfile01");
+    assert.match(await readFile(mm.agent.inputs[0], id), /cannot see where this file was shared/);
+    assert.equal(mm.server.hits.filter((h) => h.path === "/api/v4/files/boardboardboardboardfile01").length, 0);
+  } finally {
+    await mm.stop();
+  }
+});
+
+test("only named text types are read as text: an office document is not", () => {
+  for (const type of ["text/plain", "text/markdown", "text/csv", "application/json", "application/xml", "application/yaml", "image/svg+xml", "application/ld+json"]) {
+    assert.ok(readableAsText(type), type);
+  }
+  for (const type of [
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/pdf",
+    "image/png",
+    "application/zip",
+    "",
+  ]) {
+    assert.ok(!readableAsText(type), type);
   }
 });
 

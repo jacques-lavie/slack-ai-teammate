@@ -940,7 +940,7 @@ Le tableau dit ce que fait le code de ce dépôt sur chaque plateforme aujourd'h
 | Lire l'historique | oui | oui | non : l'agent sait ce qu'il a reçu depuis son démarrage |
 | Persona du fondateur, débats | oui | pas encore | pas encore |
 | Accord humain par boutons | oui | pas encore : un outil qui en demande un est refusé | idem |
-| Lire les fichiers et les images joints à un message | oui | pas encore : l'agent lit le texte d'un message, pas ses pièces jointes | idem |
+| Lire les fichiers et les images joints à un message | oui | oui : les images du message, et un fichier texte à la demande, pris sur le serveur par son point d'accès aux fichiers, avec le jeton du bot | pas encore : l'agent lit le texte d'un message, pas ses pièces jointes |
 | Réactions | oui | oui | non |
 
 ### Mattermost
@@ -1024,7 +1024,7 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Le tamis de vie privée connaît le français et l'anglais. Dans une autre langue, comptez sur la relecture de la fiche.
 - Un invité du salon est un pastiche tiré d'une fiche : il n'a pas le texte des œuvres sous les yeux et peut se tromper sur un passage. Vérifiez une référence avant de la reprendre.
 - L'invitation se reconnaît en français et en anglais. Dans une autre langue, appelez l'invité par son nom en tête de message.
-- Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons sur ces plateformes, et les fichiers joints n'y sont pas lus.
+- Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons sur ces plateformes. Les fichiers joints sont lus sur Mattermost, pas sur Teams.
 - Le chat intégré n'a ni comptes ni mot de passe : il est fait pour un ordinateur, pas pour être exposé sur Internet. Sa voie locale (Ollama) est testée contre un faux serveur seulement.
 - Le poème annuel demande un processus qui tourne ce jour-là : s'il est arrêté toute la journée, le poème de l'année n'est pas rattrapé.
 - Les gains du Productiviste sont des hypothèses chiffrées, pas des mesures : ils valent ce que valent les heures que vous y entrez.

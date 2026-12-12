@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import type { WebClient } from "@slack/web-api";
 import type { Approvals } from "../approvals.js";
 import type { IncomingMessage } from "../router.js";
-import type { RawMessage } from "../slack.js";
+import type { FileFetcher, RawMessage } from "../slack.js";
 import type { JsonStore } from "../store.js";
 
 export type ChannelKind = "public" | "private" | "dm" | "group";
@@ -33,6 +33,14 @@ export interface PlatformChannel {
   dmUser?: string;
 }
 
+/** A file attached to a message. */
+export interface PlatformFile {
+  id: string;
+  name?: string;
+  mimetype?: string;
+  size?: number;
+}
+
 export interface PlatformMessage {
   id: string;
   channel: string;
@@ -49,6 +57,7 @@ export interface PlatformMessage {
   mentionsMe?: boolean;
   /** Joins, leaves, renames: never a turn. */
   system?: boolean;
+  files?: PlatformFile[];
 }
 
 /** What a platform must be able to do. Optional methods are simply not offered when missing. */
@@ -71,6 +80,10 @@ export interface ChatDriver {
   openDm?(user: string): Promise<string>;
   react?(channel: string, message: string, emoji: string, on: boolean): Promise<void>;
   update?(channel: string, message: string, text: string): Promise<void>;
+  /** A file and the conversation it was shared in, or nothing when it is not attached to a message. */
+  file?(id: string): Promise<(PlatformFile & { channel: string }) | undefined>;
+  /** The bytes of a file. Refuses before reading when the file is larger than `maxBytes`. */
+  download?(id: string, maxBytes: number): Promise<{ bytes: Buffer; contentType: string }>;
 }
 
 /** An error the agents read like one of Slack's: `slackErrorCode(error)` gives the code. */
@@ -91,6 +104,7 @@ const emptyTable = (): IdTable => ({ ids: {}, ts: {}, back: {} });
 const PREFIX: Record<ChannelKind, string> = { public: "C", private: "G", dm: "D", group: "G" };
 const ALPHABET = "ABCDEFGHJKMNPQRSTVWXYZ0123456789";
 const MAX_MESSAGES = 20_000;
+const MAX_FILES = 5_000;
 
 /** Sixteen characters drawn from a hash: the same ID always gives the same code. */
 function code(native: string): string {
@@ -112,6 +126,8 @@ export const channelIdFor = (native: string, kind: ChannelKind): string => `${PR
 export class IdMap {
   private table: IdTable;
   private readonly byNative = new Map<string, string>();
+  /** Slack-shaped file ID -> the platform's own. Kept in memory: a file is met again with its message. */
+  private readonly files = new Map<string, string>();
   private dirty = false;
   private timer?: NodeJS.Timeout;
 
@@ -141,6 +157,19 @@ export class IdMap {
   /** The platform's own ID behind a Slack-shaped one, if this process ever met it. */
   native(synthetic: string): string | undefined {
     return this.table.ids[synthetic];
+  }
+
+  /** The Slack-shaped ID of a file (F…), which the agent reads in a transcript and gives back to read it. */
+  file(native: string): string {
+    const synthetic = `F${code(native)}`;
+    this.files.delete(synthetic);
+    this.files.set(synthetic, native);
+    if (this.files.size > MAX_FILES) this.files.delete(this.files.keys().next().value!);
+    return synthetic;
+  }
+
+  nativeFile(synthetic: string): string | undefined {
+    return this.files.get(synthetic);
   }
 
   /** The ts of a message: seconds, a dot, then the milliseconds and a counter that breaks ties. */
@@ -248,13 +277,15 @@ export async function toIncoming(driver: ChatDriver, ids: IdMap, botUserId: stri
     threadTs,
     subtype: m.system ? "channel_join" : undefined,
     botId: m.isBot ? `B${code(m.user ?? m.id)}` : undefined,
+    files: m.files?.length ? m.files.map((f) => ({ id: ids.file(f.id), name: f.name, mimetype: f.mimetype, size: f.size })) : undefined,
   };
 }
 
 function toRaw(ids: IdMap, channel: string, m: PlatformMessage): RawMessage {
   const ts = ids.ts(channel, m.id, m.createdMs);
   const root = m.root && m.root !== m.id ? ids.knownTs(channel, m.root) : undefined;
-  const base: RawMessage = { ts, text: m.text, thread_ts: root, subtype: m.system ? "channel_join" : undefined };
+  const files = m.files?.length ? m.files.map((f) => ({ id: ids.file(f.id), name: f.name })) : undefined;
+  const base: RawMessage = { ts, text: m.text, thread_ts: root, subtype: m.system ? "channel_join" : undefined, files };
   // A message posted under another name reads like Slack's: no author, a name, a bot.
   if (m.postedAs) return { ...base, username: m.postedAs, bot_id: `B${code(m.user ?? m.id)}`, subtype: "bot_message" };
   return { ...base, user: m.user ? ids.user(m.user) : undefined, bot_id: m.isBot ? `B${code(m.user ?? m.id)}` : undefined };
@@ -373,7 +404,20 @@ export function slackFacade(driver: ChatDriver, ids: IdMap): WebClient {
       },
       list: async () => ({ ok: true, members: ((await driver.people?.()) ?? []).map((u) => toSlackUser(ids, u)) }),
     },
-    files: { info: async () => ({ ok: true, file: undefined }) },
+    files: {
+      // As Slack does, a file comes with the conversation it was shared in: the tool that reads
+      // it checks that the person asking can see that conversation.
+      info: async (args: Args) => {
+        const native = typeof args.file === "string" ? ids.nativeFile(args.file) : undefined;
+        const found = native && driver.file ? await driver.file(native) : undefined;
+        if (!found) return { ok: true, file: undefined };
+        const kind = (await driver.channel(found.channel)).kind;
+        return {
+          ok: true,
+          file: { id: String(args.file), name: found.name, mimetype: found.mimetype, size: found.size, channels: [ids.channel(found.channel, kind)] },
+        };
+      },
+    },
     search: { messages: unsupported },
   };
 
@@ -391,6 +435,16 @@ export function slackFacade(driver: ChatDriver, ids: IdMap): WebClient {
 
 function toSlackUser(ids: IdMap, u: PlatformUser): Record<string, unknown> {
   return { id: ids.user(u.id), real_name: u.name, is_bot: u.isBot, tz: u.timezone, profile: { display_name: u.name, title: u.title } };
+}
+
+/** Fetch a file through the driver, which sends its token to its own server only. */
+export function platformFiles(driver: ChatDriver, ids: IdMap): FileFetcher | undefined {
+  if (!driver.download) return undefined;
+  return async (file, maxBytes) => {
+    const native = ids.nativeFile(file.id);
+    if (!native) throw new Error("file not found");
+    return driver.download!(native, maxBytes);
+  };
 }
 
 /**

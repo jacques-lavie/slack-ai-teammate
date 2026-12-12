@@ -946,7 +946,7 @@ The table says what this repository's code does on each platform today, not what
 | Reading history | yes | yes | no: the agent knows what it received since it started |
 | Founder persona, debates | yes | not yet | not yet |
 | Human go-ahead by buttons | yes | not yet: a tool that needs one is refused | same |
-| Reading the files and images attached to a message | yes | not yet: the agent reads the text of a message, not its attachments | same |
+| Reading the files and images attached to a message | yes | yes: the images of the message, and a text file on request, fetched from the server's files endpoint with the bot's token | not yet: the agent reads the text of a message, not its attachments |
 | Reactions | yes | yes | no |
 
 ### Mattermost
@@ -1030,7 +1030,7 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - The private-life sieve knows French and English words. In another language, rely on the review of the card.
 - A guest of the salon is a pastiche drawn from a card: it does not have the text of the works in front of it and can be wrong about a passage. Check a reference before you reuse it.
 - An invitation is recognised in French and in English. In another language, call the guest by name at the head of the message.
-- The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates and no go-ahead by buttons on these platforms, and attached files are not read there.
+- The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates and no go-ahead by buttons on these platforms. Attached files are read on Mattermost, not on Teams.
 - The built-in chat has no accounts and no password: it is made for one computer, not to be exposed on the Internet. Its local path (Ollama) is tested against a fake server only.
 - The yearly poem needs a process that is running on that day: if it is stopped all day, that year's poem is not caught up.
 - The Productivist's gains are assumptions with figures, not measurements: they are worth what the hours you enter are worth.

@@ -14,9 +14,10 @@ import { buildSystemPrompt, buildTurn } from "./prompt.js";
 import { redactSecrets } from "./redact.js";
 import { isAddressed, route, threadKey, type IncomingMessage } from "./router.js";
 import {
-  downloadSlackFile,
   renderTranscript,
   slackErrorCode,
+  slackFiles,
+  type FileFetcher,
   type RawMessage,
   type SlackDirectory,
   type Visibility,
@@ -28,6 +29,8 @@ export interface TeammateDeps {
   config: Config;
   slack: WebClient;
   botToken: string;
+  /** How a file's bytes are fetched. Left out: from Slack, with the bot token. */
+  fetchFile?: FileFetcher;
   botUserId: string;
   userSlack?: WebClient;
   userTokenOwner?: string;
@@ -189,6 +192,7 @@ export class Teammate {
           config,
           slack,
           botToken: this.deps.botToken,
+          fetchFile: this.deps.fetchFile,
           userSlack: this.deps.userSlack,
           userTokenOwner: this.deps.userTokenOwner,
           dir,
@@ -334,9 +338,11 @@ export class Teammate {
     const blocks: ContentBlock[] = [];
     for (const file of msg.files ?? []) {
       if (blocks.length >= 3) break;
-      if (!file.urlPrivate || !file.mimetype || !IMAGE_TYPES.has(file.mimetype)) continue;
+      if (!file.mimetype || !IMAGE_TYPES.has(file.mimetype)) continue;
+      if (!file.urlPrivate && !this.deps.fetchFile) continue;
       try {
-        const { bytes, contentType } = await downloadSlackFile(file.urlPrivate, this.deps.botToken, 3_500_000);
+        const fetchFile = this.deps.fetchFile ?? slackFiles(this.deps.botToken);
+        const { bytes, contentType } = await fetchFile({ id: file.id, url: file.urlPrivate }, 3_500_000);
         if (!contentType.startsWith("image/")) continue;
         blocks.push({
           type: "image",

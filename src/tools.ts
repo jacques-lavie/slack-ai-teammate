@@ -9,10 +9,12 @@ import type { Memory, NoteScope } from "./memory.js";
 import { containsSecret, redactSecrets } from "./redact.js";
 import type { JsonStore } from "./store.js";
 import {
-  downloadSlackFile,
+  readableAsText,
   renderTranscript,
   slackErrorCode,
+  slackFiles,
   type ConversationType,
+  type FileFetcher,
   type RawMessage,
   type SlackDirectory,
   type Visibility,
@@ -62,6 +64,8 @@ export interface ToolContext {
   config: Config;
   slack: WebClient;
   botToken: string;
+  /** How a file's bytes are fetched. Left out: from Slack, with the bot token. */
+  fetchFile?: FileFetcher;
   /** Present when SLACK_USER_TOKEN is set: a client acting as that user, for search. */
   userSlack?: WebClient;
   /** Slack user ID that owns the user token. */
@@ -280,7 +284,7 @@ export function buildTools(ctx: ToolContext): Toolbox {
     async ({ file_id }) => {
       const res = await slack.files.info({ file: file_id });
       const file = res.file;
-      if (!file?.url_private) return "Not available: file not found.";
+      if (!file || (!file.url_private && !ctx.fetchFile)) return "Not available: file not found.";
       // The person asking must be able to see at least one place the file was shared in.
       const places = [...(file.channels ?? []), ...(file.groups ?? []), ...(file.ims ?? [])];
       let visible = false;
@@ -291,9 +295,9 @@ export function buildTools(ctx: ToolContext): Toolbox {
         }
       }
       if (!visible) return "Not available: the person asking cannot see where this file was shared.";
-      const textual = /^text\/|json|xml|csv|javascript|yaml|markdown/.test(file.mimetype ?? "");
-      if (!textual) return `Not readable: ${file.mimetype ?? "unknown type"}. Only text files can be read.`;
-      const { bytes } = await downloadSlackFile(file.url_private, ctx.botToken, 1_000_000);
+      if (!readableAsText(file.mimetype ?? "")) return `Not readable: ${file.mimetype || "unknown type"}. Only text files can be read.`;
+      const fetchFile = ctx.fetchFile ?? slackFiles(ctx.botToken);
+      const { bytes } = await fetchFile({ id: file_id, url: file.url_private }, 1_000_000);
       const text = bytes.toString("utf8");
       return json({
         name: file.name,

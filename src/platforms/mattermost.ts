@@ -8,9 +8,13 @@
  *  - a bot cannot post under another name (the server keeps that for incoming webhooks), so a
  *    guest or a fantôme posts as the agent, below the line that says who is speaking;
  *  - no buttons: a tool that needs a human go-ahead is refused;
- *  - files are not read, and the agent does not join a channel by itself.
+ *  - the agent does not join a channel by itself.
+ *
+ * Attached files are read through the server's own files endpoint, with the bot's token: the
+ * images of the message the agent answers, and a text file when the agent asks for it.
  */
-import type { ChannelKind, ChatDriver, PlatformChannel, PlatformMessage, PlatformUser } from "./bridge.js";
+import { slackErrorCode } from "../slack.js";
+import type { ChannelKind, ChatDriver, PlatformChannel, PlatformFile, PlatformMessage, PlatformUser } from "./bridge.js";
 import { platformError } from "./bridge.js";
 
 /** The part of a WebSocket this driver uses. Node 22 and later provide one globally. */
@@ -44,6 +48,19 @@ interface MmPost {
   message?: string;
   type?: string;
   props?: Record<string, unknown>;
+  file_ids?: string[];
+  metadata?: { files?: MmFileInfo[] };
+}
+
+interface MmFileInfo {
+  id: string;
+  name?: string;
+  extension?: string;
+  mime_type?: string;
+  size?: number;
+  post_id?: string;
+  channel_id?: string;
+  delete_at?: number;
 }
 
 interface MmUser {
@@ -215,6 +232,61 @@ export class MattermostDriver implements ChatDriver {
     else await this.api("DELETE", `/users/${me.id}/posts/${encodeURIComponent(message)}/reactions/${encodeURIComponent(emoji)}`);
   }
 
+  async file(id: string): Promise<(PlatformFile & { channel: string }) | undefined> {
+    let info: MmFileInfo;
+    try {
+      info = await this.api<MmFileInfo>("GET", `/files/${encodeURIComponent(id)}/info`);
+    } catch (error) {
+      // Gone, or shared where the bot is not: for the agent, there is no such file.
+      if (["not_found", "not_in_channel"].includes(slackErrorCode(error) ?? "")) return undefined;
+      throw error;
+    }
+    if (info.delete_at) return undefined;
+    // An older server does not say where a file was shared: its post does.
+    const channel = info.channel_id || (info.post_id ? (await this.api<MmPost>("GET", `/posts/${encodeURIComponent(info.post_id)}`)).channel_id : undefined);
+    return channel ? { ...toFile(info), channel } : undefined;
+  }
+
+  /** The token goes to the configured server and nowhere else: a redirect is not followed. */
+  async download(id: string, maxBytes: number): Promise<{ bytes: Buffer; contentType: string }> {
+    const res = await this.http(`${this.base}/api/v4/files/${encodeURIComponent(id)}`, {
+      headers: { Authorization: `Bearer ${this.options.token}` },
+      redirect: "manual",
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) throw new Error(`download failed (${res.status})`);
+    const reader = res.body?.getReader();
+    const chunks: Buffer[] = [];
+    let size = 0;
+    let tooLarge = Number(res.headers.get("content-length") ?? 0) > maxBytes;
+    // Stop as soon as the limit is passed, whatever the server announced.
+    while (reader && !tooLarge) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      tooLarge = size > maxBytes;
+      chunks.push(Buffer.from(value));
+    }
+    if (tooLarge) {
+      await reader?.cancel().catch(() => undefined);
+      throw new Error("file too large");
+    }
+    return { bytes: Buffer.concat(chunks), contentType: res.headers.get("content-type") ?? "" };
+  }
+
+  /** A post may name its files by ID only: ask what they are, so that an image can be looked at. */
+  private async described(message: PlatformMessage): Promise<PlatformMessage> {
+    if (!message.files?.some((f) => !f.mimetype)) return message;
+    const files = await Promise.all(
+      message.files.slice(0, 10).map(async (f) => {
+        if (f.mimetype) return f;
+        const info = await this.api<MmFileInfo>("GET", `/files/${encodeURIComponent(f.id)}/info`).catch(() => undefined);
+        return info ? toFile(info) : f;
+      }),
+    );
+    return { ...message, files };
+  }
+
   private toMessage(post: MmPost, kind: ChannelKind): PlatformMessage {
     const props = post.props ?? {};
     const username = this.self?.username;
@@ -233,6 +305,7 @@ export class MattermostDriver implements ChatDriver {
       root: post.root_id || undefined,
       mentionsMe: called ? called.test(text) : false,
       system: Boolean(post.type && post.type.startsWith("system_")),
+      files: filesOf(post),
     };
   }
 
@@ -266,9 +339,11 @@ export class MattermostDriver implements ChatDriver {
         return;
       }
       const kind = KIND[String(frame.data.channel_type ?? "")] ?? "private";
-      void onMessage(this.toMessage(post, kind)).catch((error: unknown) =>
-        log("mattermost_handler_error", { error: error instanceof Error ? error.message : String(error) }),
-      );
+      void this.described(this.toMessage(post, kind))
+        .then(onMessage)
+        .catch((error: unknown) =>
+          log("mattermost_handler_error", { error: error instanceof Error ? error.message : String(error) }),
+        );
     };
     socket.onerror = () => undefined;
     socket.onclose = () => {
@@ -291,6 +366,35 @@ export class MattermostDriver implements ChatDriver {
 }
 
 const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Text files a server may not know the type of: it names a type by the extension, when it knows it. */
+const BY_EXTENSION: Record<string, string> = {
+  txt: "text/plain",
+  log: "text/plain",
+  md: "text/markdown",
+  markdown: "text/markdown",
+  csv: "text/csv",
+  tsv: "text/tab-separated-values",
+  json: "application/json",
+  yaml: "application/yaml",
+  yml: "application/yaml",
+  xml: "application/xml",
+};
+
+function toFile(info: MmFileInfo): PlatformFile {
+  const extension = (info.extension || info.name?.split(".").pop() || "").replace(/^\./, "").toLowerCase();
+  // "text/plain; charset=utf-8" is "text/plain".
+  const named = (info.mime_type ?? "").split(";")[0]!.trim().toLowerCase();
+  return { id: info.id, name: info.name, mimetype: named || BY_EXTENSION[extension], size: info.size };
+}
+
+/** The files of a post: described in its metadata when the server sends it, by ID only otherwise. */
+function filesOf(post: MmPost): PlatformFile[] | undefined {
+  const described = (post.metadata?.files ?? []).filter((f) => f && typeof f.id === "string" && !f.delete_at);
+  if (described.length > 0) return described.map(toFile);
+  const ids = (post.file_ids ?? []).filter((id) => typeof id === "string" && id);
+  return ids.length > 0 ? ids.map((id) => ({ id })) : undefined;
+}
 
 function displayName(u: MmUser): string {
   return u.nickname || [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username;
