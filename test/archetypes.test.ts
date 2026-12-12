@@ -22,10 +22,11 @@ const SIGNATURE = [
   "chief-plant-officer",
   "romantique-pragmatique",
   "poete",
+  "outilleur",
 ];
 const CLASSIQUES = ["comptable", "secretaire-de-direction", "designer", "juriste", "analyste-de-donnees"];
 
-test("the cast: eight house roles and five classics, each findable by its slug", () => {
+test("the cast: the house roles and five classics, each findable by its slug", () => {
   assert.deepEqual(ARCHETYPES.filter((a) => a.family === "signature").map((a) => a.slug), SIGNATURE);
   assert.deepEqual(ARCHETYPES.filter((a) => a.family === "classique").map((a) => a.slug), CLASSIQUES);
   assert.equal(new Set(ARCHETYPES.map((a) => a.slug)).size, ARCHETYPES.length);
@@ -56,6 +57,23 @@ test("the ergonomist holds both trainings, and never sells Feng Shui as science"
   assert.match(a.expertise, /ISO 9241/);
   assert.match(a.expertise, /Feng Shui/);
   assert.ok(a.never.some((n) => /Feng Shui principle as a proven fact/.test(n)));
+});
+
+test("the toolsmith reads a person's messages only at that person's request, and stays frugal", () => {
+  const a = findArchetype("outilleur")!;
+  assert.equal(a.name, "BastIAn");
+  assert.deepEqual(a.title, { fr: "L'Outilleur", en: "The Toolsmith" });
+  assert.match(a.role, /physical ones/);
+  assert.match(a.role, /digital ones/);
+  assert.match(a.role, /when they ask me to, their own messages/);
+  assert.ok(a.never.some((n) => /unless that person asked for it, for themselves/.test(n) && /a manager included/.test(n)));
+  assert.ok(a.never.some((n) => /never someone's worth, health or private life/.test(n)));
+  assert.ok(a.never.some((n) => /more than three tools at a time/.test(n)));
+  assert.ok(a.never.some((n) => /commission/.test(n)));
+  assert.match(a.voice, /at most three tools/);
+  assert.match(a.voice, /you read theirs only/);
+  const prompt = buildSystemPrompt(parseConfig(archetypeConfig(a)), { search: true, web: true, mcp: [] });
+  assert.match(prompt, /a manager included/);
 });
 
 test("no card asks an agent to watch, rate or rank people", () => {

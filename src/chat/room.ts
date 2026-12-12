@@ -115,6 +115,18 @@ export function buildParticipants(config: Config, guests: readonly Guest[] = GUE
   ];
 }
 
+/**
+ * What is kept of what the model wrote: nothing when it chose silence, never a decision in
+ * someone's name, never a secret, never more than the length of a reply of le salon.
+ * The room uses it, and so does the open demo of the site (src/demo.ts).
+ */
+export function keepReply(config: Config, raw: string): string | undefined {
+  const parsed = parseDecision(raw);
+  if (parsed.silent || !parsed.text) return undefined;
+  const guarded = enforceOpinionOnly(parsed.text.replace(/<[@!][^>]+>/g, "").trim());
+  return clampReply(redactSecrets(guarded.text || config.messages.opinionOnly), config.salon?.maxReplyChars ?? 700);
+}
+
 export class ChatRoom {
   readonly participants: Participant[];
   private readonly guests: readonly Guest[];
@@ -199,10 +211,7 @@ export class ChatRoom {
       timesAnswered,
     });
     const raw = await this.deps.model({ system: p.system, text: redactSecrets(text), ...(turn.image ? { image: turn.image } : {}) });
-    const parsed = parseDecision(raw);
-    if (parsed.silent || !parsed.text) return undefined;
-    const guarded = enforceOpinionOnly(parsed.text.replace(/<[@!][^>]+>/g, "").trim());
-    return clampReply(redactSecrets(guarded.text || config.messages.opinionOnly), config.salon?.maxReplyChars ?? 700);
+    return keepReply(config, raw);
   }
 
   /** One thing at a time: two messages sent together are answered in the order they arrived. */

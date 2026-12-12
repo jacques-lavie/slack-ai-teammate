@@ -1,0 +1,194 @@
+// la.vie · the site. Three small things: sections that come in, commands that copy, and the trial room.
+(() => {
+  const root = document.documentElement;
+
+  // Sections come in as they are reached. What is already on screen is never hidden.
+  const reveals = [...document.querySelectorAll(".reveal")];
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const el of reveals) if (el.getBoundingClientRect().top < innerHeight) el.classList.add("in");
+    root.classList.add("js");
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("in");
+          seen.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    for (const el of reveals) if (!el.classList.contains("in")) seen.observe(el);
+  }
+
+  // Commands that copy.
+  for (const button of document.querySelectorAll(".copy")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy || "");
+        const label = button.textContent;
+        button.textContent = button.dataset.done || label;
+        setTimeout(() => (button.textContent = label), 1400);
+      } catch {
+        /* no clipboard: the command stays selectable */
+      }
+    });
+  }
+
+  // The trial room.
+  const dataEl = document.getElementById("demo-data");
+  const form = document.getElementById("demo-form");
+  if (!dataEl || !form) return;
+  const data = JSON.parse(dataEl.textContent);
+  const w = data.words;
+  const thread = document.getElementById("demo-thread");
+  const status = document.getElementById("demo-status");
+  const notice = document.getElementById("demo-notice");
+  const who = form.elements.who;
+  const other = form.elements.other;
+  const question = form.elements.question;
+  const submit = form.querySelector("button[type=submit]");
+  const count = form.querySelector(".count");
+  const otherField = other.closest("label");
+  const whoCaption = who.closest("label").querySelector("span");
+  const byId = new Map(data.participants.map((p) => [p.id, p]));
+  form.hidden = false;
+
+  const fill = (select, chosen) => {
+    const groups = new Map();
+    for (const p of data.participants) {
+      if (!groups.has(p.family)) groups.set(p.family, []);
+      groups.get(p.family).push(p);
+    }
+    for (const family of data.order) {
+      const list = groups.get(family);
+      if (!list) continue;
+      const group = document.createElement("optgroup");
+      group.label = w.families[family] || family;
+      for (const p of [...list].sort((a, b) => a.label.localeCompare(b.label, data.language))) {
+        const option = document.createElement("option");
+        option.value = p.id;
+        option.textContent = p.label;
+        group.append(option);
+      }
+      select.append(group);
+    }
+    select.value = chosen;
+  };
+  fill(who, "nietzsche");
+  fill(other, "sun-tzu");
+
+  const mode = () => form.elements.mode.value;
+  const syncMode = () => {
+    const two = mode() === "two";
+    otherField.hidden = !two;
+    whoCaption.textContent = two ? w.first : w.who;
+    submit.textContent = two ? w.debate : w.ask;
+  };
+  for (const radio of form.querySelectorAll("input[name=mode]")) radio.addEventListener("change", syncMode);
+  const syncCount = () => (count.textContent = `${question.value.length} / ${data.maxQuestion}`);
+  question.addEventListener("input", syncCount);
+
+  for (const chip of form.querySelectorAll(".chip")) {
+    chip.addEventListener("click", () => {
+      const sample = w.chips[Number(chip.dataset.i)];
+      form.elements.mode.value = sample.other ? "two" : "one";
+      who.value = sample.who;
+      if (sample.other) other.value = sample.other;
+      question.value = sample.q;
+      syncMode();
+      syncCount();
+      question.focus();
+    });
+  }
+
+  const showStatus = (state) => {
+    if (!state) status.textContent = w.status.off;
+    else if (!state.open) status.textContent = w.status.closed;
+    else status.textContent = w.status.open.replace("{pct}", String(Math.max(1, Math.round(state.remaining * 100))));
+  };
+  fetch("/api/demo")
+    .then((r) => (r.ok ? r.json() : null))
+    .then(showStatus, () => showStatus(null));
+
+  const escape = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // The little formatting a reply may carry: bold, italics, an address, a line break.
+  const format = (text) =>
+    escape(text)
+      .replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)»”])/g, '<a href="$1" rel="noopener nofollow" target="_blank">$1</a>')
+      .replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>")
+      .replace(/(^|[\s(«“])\*([^*\n]+)\*(?=$|[\s).,;:!?»”])/g, "$1<b>$2</b>")
+      .replace(/(^|[\s(«“])_([^_\n]+)_(?=$|[\s).,;:!?»”])/g, "$1<i>$2</i>")
+      .replace(/\n/g, "<br>");
+
+  const add = ({ name, kind, signature, html, wait }) => {
+    const li = document.createElement("li");
+    li.className = `msg${kind === "human" ? "" : kind === "room" ? " room" : " ai"}${wait ? " wait" : ""}`;
+    const letter = escape((name.match(/\p{L}/u) || ["·"])[0].toUpperCase());
+    li.innerHTML =
+      `<div class="av" aria-hidden="true">${letter}</div><div class="body"><div class="who"><b>${escape(name)}</b></div>` +
+      (signature ? `<p class="sig">${escape(signature.replace(/^_|_$/g, ""))}</p>` : "") +
+      `<p class="text">${html}</p></div>`;
+    thread.append(li);
+    li.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return li;
+  };
+
+  const say = (message) => {
+    notice.textContent = message;
+    notice.hidden = !message;
+  };
+
+  const ask = async (payload) => {
+    const response = await fetch("/api/demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+    const body = await response.json().catch(() => ({ refused: "unavailable" }));
+    if (!response.ok || body.refused) throw new Error(body.refused || "unavailable");
+    return body;
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const q = question.value.trim();
+    if (q.length < 3) return question.focus();
+    const two = mode() === "two";
+    if (two && who.value === other.value) return other.focus();
+    say("");
+    submit.disabled = true;
+    thread.textContent = "";
+    const speakers = two ? [who.value, other.value] : [who.value];
+    const first = (id) => escape(byId.get(id).label.split(" · ")[0]);
+    add({ name: w.you, kind: "human", html: (two ? `<b>${first(speakers[0])} × ${first(speakers[1])}</b><br>` : "") + escape(q) });
+    const said = [];
+    const turns = two ? data.replies : 1;
+    try {
+      for (let i = 0; i < turns; i++) {
+        const speaker = speakers[i % speakers.length];
+        const label = byId.get(speaker).label.split(" · ")[0];
+        const waiting = add({ name: label, kind: "ai", html: escape(w.writing.replace("{name}", label)), wait: true });
+        let reply;
+        try {
+          reply = await ask({ language: data.language, who: speaker, ...(two ? { other: speakers[(i + 1) % 2] } : {}), question: q, said });
+        } finally {
+          waiting.remove();
+        }
+        showStatus({ open: reply.remaining > 0, remaining: reply.remaining });
+        if (reply.text) {
+          add({ name: reply.label, kind: reply.kind, signature: reply.signature, html: format(reply.text) });
+          said.push({ who: speaker, text: reply.text });
+        } else {
+          add({ name: reply.label, kind: "room", html: escape(w.silent.replace("{name}", reply.label)) });
+          if (two) break;
+        }
+        if (reply.closing) add({ name: "la.vie", kind: "room", html: escape(reply.closing) });
+      }
+    } catch (error) {
+      const reason = w.refused[error.message] ? error.message : "unavailable";
+      say(w.refused[reason].replace("{max}", String(data.maxQuestion)).replace("{n}", String(data.perVisitor)));
+      if (reason === "cap") showStatus({ open: false, remaining: 0 });
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  syncMode();
+  syncCount();
+})();

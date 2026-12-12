@@ -7,9 +7,11 @@
 
 **la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
 
-Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; dix-huit agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 203 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; dix-neuf agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 203 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
+
+**Le site** : [la-vie-ia.vercel.app](https://la-vie-ia.vercel.app) résume ce dépôt en exemples, et ouvre une salle d'essai où poser une question à un agent ou à un invité.
 
 [English version](README.en.md)
 
@@ -41,7 +43,7 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
-- **Dix-huit agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Dix-neuf agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un Outilleur qui lit vos messages, à votre demande, et vous dit quels outils vous iraient, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
 - **Un salon de 203 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Seize auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
 - **Un chat gratuit, sans Slack.** `npm run chat` ouvre une salle dans le navigateur : les invités et les agents y sont tous, deux d'entre eux peuvent débattre entre eux, et le modèle peut tourner sur votre machine, sans clé ni facture. Voir [Le chat](#le-chat).
 - **Des plantes qui préviennent.** En prime, le script qui lit des sondes Ecowitt et écrit quand une plante a soif, avec la dose à verser. Voir [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
@@ -523,7 +525,7 @@ Pour un service qui expose déjà un serveur MCP, quelques lignes dans la config
 
 ## Les agents types
 
-Dix-huit fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
+Dix-neuf fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
 
 | Commande | Prénom | Rôle | Prend la parole de lui-même quand… |
 |---|---|---|---|
@@ -540,13 +542,14 @@ Dix-huit fiches prêtes à l'emploi, à embaucher en une commande. L'idée du ca
 | `chief-plant-officer` | CamélIA | Chief Plant Officer : une photo du lieu, et elle dit quelles plantes y vivront | on s'apprête à acheter des plantes pour un endroit où elles mourront |
 | `romantique-pragmatique` | VivIAne | Romantique pragmatique : ce qui s'est déréglé dans la vie moderne, réparé par un outil ou une habitude | un projet ajoute des écrans le soir, ou retire la lumière du jour ou le mouvement |
 | `poete` | SylvIA | Poète : un poème par an, le premier jour du printemps | jamais, sauf le jour du poème |
+| `outilleur` | BastIAn | L'Outilleur : il lit vos messages, à votre demande, ou ce que vous lui envoyez, et conseille les outils physiques et numériques qui vous vont | quelqu'un refait à la main, encore et encore, ce qu'un outil de l'équipe ferait, ou va acheter un outil qu'elle a déjà |
 | `comptable` | VIAnney | Comptable | un chiffre ne tombe pas juste, ou l'effet sur la trésorerie est oublié |
 | `secretaire-de-direction` | FabIAn | Secrétaire de direction | une décision est prise sans responsable ni date |
 | `designer` | LivIA | Designer | ce qui va être publié ne sera pas lisible |
 | `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
 | `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
 
-Les treize premiers sont les rôles signature, les cinq derniers les classiques.
+Les quatorze premiers sont les rôles signature, les cinq derniers les classiques.
 
 **Une photo suffit.** CamélIA lit l'image jointe au message : où est la fenêtre, à quelle distance, où est le radiateur. Elle demande ce qu'une photo ne dit pas (l'orientation, la température l'hiver), puis propose deux ou trois plantes, chacune avec son pot et son rythme d'arrosage. Pour les garder en vie ensuite : [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
 
@@ -586,6 +589,17 @@ Ce que chaque fiche porte, en plus du rôle et de la voix :
 - **Un prénom français qui porte « IA »,** comme tous les prénoms par défaut du projet, et une couleur pour son avatar.
 
 Un agent né d'une fiche démarre en mode `listen` : il réfléchit, n'écrit rien, et ses brouillons vont dans `data/drafts.jsonl`. Vous les lisez, puis vous passez à `on`. Les fiches sont dans [`src/archetypes.ts`](src/archetypes.ts) : ajoutez les vôtres.
+
+### L'Outilleur, et vos propres messages
+
+BastIAn part de ce qu'il observe, pas d'un catalogue. Deux façons de lui donner de la matière :
+
+- **Lui envoyer une donnée.** Une semaine d'agenda, la liste de vos applications, une photo du bureau, ou simplement le récit d'une journée.
+- **Lui demander de lire vos messages.** « BastIAn, lis mes messages du mois et dis-moi quels outils m'aideraient. » Il lit les vôtres, ceux qu'il a le droit de lire, et dit combien il en a lu et sur quelle période.
+
+Sa réponse : ce qu'il a compté (combien de messages par jour, combien se ressemblent, à quelles heures), puis trois outils au plus, le plus utile d'abord. Pour chacun, ce qu'il remplace, ce qu'il coûte en argent et en heures d'apprentissage, et une option gratuite ou déjà payée par l'équipe quand il y en a une. Des outils numériques (abréviations de texte, lanceur, dictée, agenda, automatisations) comme des outils physiques (clavier, second écran, casque, lampe, carnet). Quand le meilleur outil est de n'en ajouter aucun, il le dit.
+
+Ce qu'il ne fait jamais : lire les messages de quelqu'un à la demande d'un autre, responsable compris ; tirer de ce qu'il lit un jugement sur la personne ; toucher une commission ; recommander un outil qui envoie les données de l'entreprise ailleurs sans le dire. La première règle est écrite dans sa fiche ; l'accès, lui, est tenu par le code, comme pour tout agent : personne n'obtient par lui ce qu'il ne pourrait pas lire lui-même.
 
 ### Le Productiviste, et les mois de vie
 
@@ -720,7 +734,7 @@ npm run chat
 
 Puis ouvrez `http://localhost:3210`. Dans la salle :
 
-- **Tout le monde est là.** Les 203 invités et les dix-huit agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
+- **Tout le monde est là.** Les 203 invités et les dix-neuf agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
 - **Nietzsche par défaut.** Dans le canal `#salon`, un message qui n'invite personne reçoit sa réponse. Dans les autres canaux, personne ne parle sans être appelé.
 - **Ils débattent entre eux.** Le bouton *Débat* prend deux participants, une question et un à quatre tours ; une liste propose les vingt-sept paires par discipline. À la fin, la question revient aux humains.
 - **Les mêmes garde-fous qu'ailleurs.** La ligne qui dit « IA » est écrite par le code, un avis n'est jamais une décision, un secret est masqué, et un plafond d'appels par jour (300 par défaut) arrête un débat oublié.
@@ -936,6 +950,16 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Le chat intégré n'a ni comptes ni mot de passe : il est fait pour un ordinateur, pas pour être exposé sur Internet. Sa voie locale (Ollama) est testée contre un faux serveur seulement.
 - Le poème annuel demande un processus qui tourne ce jour-là : s'il est arrêté toute la journée, le poème de l'année n'est pas rattrapé.
 - Les gains du Productiviste sont des hypothèses chiffrées, pas des mesures : ils valent ce que valent les heures que vous y entrez.
+
+## Le site
+
+[la-vie-ia.vercel.app](https://la-vie-ia.vercel.app) se construit à partir de ce dépôt : les textes sont dans `site/content.mjs`, et tout ce qui se compte ou se liste (invités, agents types, familles, disciplines) est lu dans les README et dans le code, pour qu'une page ne dise rien que le dépôt ne dit pas.
+
+```bash
+npm run site
+```
+
+La commande écrit `.vercel/output`, tel que Vercel le déploie : deux pages (français et anglais) et une fonction, la salle d'essai. Cette salle est ouverte à tous, donc plafonnée par le code (`src/demo.ts`) : avant chaque appel au modèle, il lit le registre du jour, y réserve le coût maximal de la réponse, relit, et ne laisse partir l'appel que si la journée tient sous le plafond ; après l'appel, le coût réel remplace la réserve. Si le registre ne répond pas, la salle ferme : rien n'est dépensé. Le registre ne garde qu'une heure, un montant et une empreinte du visiteur valable un jour, jamais un mot de la question.
 
 ## Tests
 

@@ -9,9 +9,11 @@
 
 **la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
 
-Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; eighteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; nineteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
+
+**The site**: [la-vie-ia.vercel.app/en](https://la-vie-ia.vercel.app/en) sums up this repository in examples, and opens a trial room where you can put a question to an agent or to a guest.
 
 [Version française](README.md)
 
@@ -43,7 +45,7 @@ An invented thread, at Acme, to show what that looks like:
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
-- **Eighteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **Nineteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, a Toolsmith who reads your messages, at your request, and tells you which tools would suit you, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
 - **A salon of 203 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Sixteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
 - **A free chat, without Slack.** `npm run chat` opens a room in the browser: every guest and every agent is there, two of them can debate between themselves, and the model can run on your own machine, with no key and no bill. See [The chat](#the-chat).
 - **Plants that say when they are thirsty.** As a bonus, the script that reads Ecowitt probes and writes when a plant needs water, with the dose to pour. See [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
@@ -526,7 +528,7 @@ For a service that already exposes an MCP server, a few lines of configuration a
 
 ## Ready-made agents
 
-Eighteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
+Nineteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
 
 | Command | First name | Role | Speaks up on its own when… |
 |---|---|---|---|
@@ -543,13 +545,14 @@ Eighteen cards, ready to use, hired in one command. The idea behind the cast: a 
 | `chief-plant-officer` | CamélIA | Chief Plant Officer: a photo of the place, and she says which plants will live there | someone is about to buy plants for a spot where they will die |
 | `romantique-pragmatique` | VivIAne | Pragmatic romantic: what has gone wrong in modern life, mended with a tool or a habit | a plan adds screens at night, or takes away daylight or movement |
 | `poete` | SylvIA | Poet: one poem a year, on the first day of spring | never, except on the day of the poem |
+| `outilleur` | BastIAn | The Toolsmith: he reads your messages, at your request, or what you send him, and advises the physical and digital tools that suit you | someone does by hand, again and again, what a tool the team has would do, or is about to buy a tool it already owns |
 | `comptable` | VIAnney | Accountant | a figure does not add up, or the effect on cash is forgotten |
 | `secretaire-de-direction` | FabIAn | Executive assistant | a decision is taken without an owner or a date |
 | `designer` | LivIA | Designer | what is about to be published will not be readable |
 | `juriste` | OrIAne | Legal counsel | a commitment is being made in a thread and nobody read it as one |
 | `analyste-de-donnees` | JulIA | Data analyst | a number is wrong, or a conclusion rests on too little data |
 
-The first thirteen are the house roles, the last five the classics. The commands are in French, on purpose.
+The first fourteen are the house roles, the last five the classics. The commands are in French, on purpose.
 
 **A photo is enough.** CamélIA reads the image attached to the message: where the window is, how far, where the radiator is. She asks for what a photo cannot tell (the orientation, the temperature in winter), then proposes two or three plants, each with its pot and its watering rhythm. To keep them alive afterwards: [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
 
@@ -589,6 +592,17 @@ What every card carries, on top of a role and a voice:
 - **A French first name that carries "IA",** like every default name of the house, and a colour for its avatar.
 
 An agent born from a card starts in `listen` mode: it thinks, posts nothing, and its drafts go to `data/drafts.jsonl`. You read them, then you switch to `on`. The cards are in [`src/archetypes.ts`](src/archetypes.ts): add your own.
+
+### The Toolsmith, and your own messages
+
+BastIAn starts from what he observes, not from a catalogue. Two ways to give him material:
+
+- **Send him some data.** A week of calendar, the list of your apps, a photo of the desk, or simply the story of a day.
+- **Ask him to read your messages.** "BastIAn, read my messages of the last month and tell me which tools would help me." He reads yours, the ones he is allowed to read, and says how many he read and over which period.
+
+His answer: what he counted (how many messages a day, how many look alike, at what hours), then three tools at most, the most useful first. For each, what it replaces, what it costs in money and in hours to learn, and a free option, or one the team already pays for, when there is one. Digital tools (text shortcuts, a launcher, dictation, calendar, automations) as well as physical ones (keyboard, second screen, headset, lamp, notebook). When the best tool is to add none, he says so.
+
+What he never does: read someone's messages at the request of someone else, a manager included; turn what he reads into a judgment on the person; take a commission; recommend a tool that sends the company's data elsewhere without saying so. The first rule is written in his card; access itself is held by the code, as for every agent: nobody gets through him what they could not read themselves.
 
 ### The Productivist, and the months of life
 
@@ -726,7 +740,7 @@ npm run chat
 
 Then open `http://localhost:3210`. In the room:
 
-- **Everyone is there.** The 203 guests and the eighteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
+- **Everyone is there.** The 203 guests and the nineteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
 - **Nietzsche by default.** In the `#salon` channel, a message that invites nobody gets his answer. In the other channels, nobody speaks without being called.
 - **They debate between themselves.** The *Debate* button takes two participants, a question and one to four rounds; a list offers the twenty-seven pairs by discipline. At the end, the question goes back to the people.
 - **The same guardrails as elsewhere.** The line that says "AI" is written by the code, an opinion is never a decision, a secret is masked, and a cap on model calls per day (300 by default) stops a debate someone forgot.
@@ -942,6 +956,16 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - The built-in chat has no accounts and no password: it is made for one computer, not to be exposed on the Internet. Its local path (Ollama) is tested against a fake server only.
 - The yearly poem needs a process that is running on that day: if it is stopped all day, that year's poem is not caught up.
 - The Productivist's gains are assumptions with figures, not measurements: they are worth what the hours you enter are worth.
+
+## The site
+
+[la-vie-ia.vercel.app/en](https://la-vie-ia.vercel.app/en) is built from this repository: the words are in `site/content.mjs`, and everything that is counted or listed (guests, ready-made agents, families, disciplines) is read from the READMEs and from the code, so that a page says nothing the repository does not.
+
+```bash
+npm run site
+```
+
+The command writes `.vercel/output`, as Vercel deploys it: two pages (French and English) and one function, the trial room. That room is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the room closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
 
 ## Tests
 
