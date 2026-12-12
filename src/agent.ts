@@ -21,6 +21,16 @@ export interface AgentResult {
 
 export type AgentRunner = (input: AgentInput) => Promise<AgentResult>;
 
+/**
+ * The empty toolbox. An agent run with it can read nothing and do nothing: it reasons on
+ * the text it was given. The founder persona and every debate turn run with it.
+ */
+export const NO_TOOLS: Toolbox = Object.freeze({
+  tools: Object.freeze([]) as unknown as Toolbox["tools"],
+  mcpServers: Object.freeze([]) as unknown as Toolbox["mcpServers"],
+  names: Object.freeze([]) as unknown as string[],
+});
+
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 const MCP_BETA = "mcp-client-2025-11-20";
 

@@ -1,3 +1,5 @@
+import type { JsonStore } from "./store.js";
+
 /** What the model's final text means once its control markers are read. */
 export interface Decision {
   /** The model answered with the [[silent]] marker. */
@@ -38,6 +40,29 @@ export function clampReply(text: string, max: number): string {
   return `${head.slice(0, wordEnd > 0 ? wordEnd : max).trimEnd()}…`;
 }
 
+/**
+ * Cut a text at the end of a sentence, never inside one, so that what remains reads as
+ * if it had been written that short. Stricter than clampReply: a line break is not a
+ * sentence end. With no sentence end in reach, falls back to a word boundary and "…".
+ * The result never exceeds `max`.
+ */
+export function cutAtSentence(text: string, max: number): string {
+  const clean = text.trim();
+  if (clean.length <= max) return clean;
+  // One extra character, to see whether a full stop sitting at the limit really ends a sentence.
+  const head = clean.slice(0, max + 1);
+  let cut = -1;
+  for (const match of head.matchAll(/[.!?…]+["'”’»)\]*_~]*(?=\s|$)/gu)) {
+    const end = match.index + match[0].length;
+    if (end <= max) cut = end;
+  }
+  if (cut > 0) return clean.slice(0, cut).trimEnd();
+  const room = clean.slice(0, Math.max(1, max - 1));
+  // If the room ends exactly where a word does, that word is kept.
+  const wordEnd = /\s/.test(clean.charAt(room.length)) ? room.length : room.lastIndexOf(" ");
+  return `${room.slice(0, wordEnd > 0 ? wordEnd : room.length).replace(/[\s,;:]+$/u, "")}…`;
+}
+
 /** Turn the Markdown habits that slip through into Slack's own formatting. */
 export function toSlackMrkdwn(text: string): string {
   const segments = text.split(/(```[\s\S]*?```|`[^`\n]*`)/g);
@@ -71,5 +96,30 @@ export class RateCap {
 
   hit(key: string): void {
     this.hits.set(key, [...(this.hits.get(key) ?? []), this.now()]);
+  }
+}
+
+/**
+ * Counts events per key and per day (UTC), in a store: a restart does not give the day back.
+ * Caps what the agents do on their own: unprompted remarks, debates.
+ */
+export class DailyCap {
+  constructor(
+    private readonly store: JsonStore<Record<string, Record<string, number>>>,
+    private readonly now: () => Date = () => new Date(),
+  ) {}
+
+  private today(): string {
+    return this.now().toISOString().slice(0, 10);
+  }
+
+  count(key: string): number {
+    return this.store.read()[this.today()]?.[key] ?? 0;
+  }
+
+  hit(key: string): void {
+    const today = this.today();
+    // Only today is kept: yesterday's counters are of no use.
+    this.store.update((days) => ({ [today]: { ...(days[today] ?? {}), [key]: (days[today]?.[key] ?? 0) + 1 } }));
   }
 }

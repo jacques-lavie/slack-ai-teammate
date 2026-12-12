@@ -27,6 +27,8 @@ export interface FakeSlackOptions {
   conversations?: Record<string, Record<string, unknown>>;
   members?: Record<string, string[]>;
   history?: Record<string, unknown[]>;
+  /** Thread messages by "channel:thread_ts". */
+  replies?: Record<string, unknown[]>;
 }
 
 /** A stand-in for Slack's WebClient that records every call. */
@@ -52,7 +54,9 @@ export function fakeSlack(options: FakeSlackOptions = {}): { client: WebClient; 
       })),
       members: record("conversations.members", (a) => ({ members: options.members?.[a.channel as string] ?? [] })),
       history: record("conversations.history", (a) => ({ messages: options.history?.[a.channel as string] ?? [] })),
-      replies: record("conversations.replies", () => ({ messages: [] })),
+      replies: record("conversations.replies", (a) => ({
+        messages: options.replies?.[`${a.channel as string}:${a.ts as string}`] ?? [],
+      })),
       list: record("conversations.list", () => ({ channels: [] })),
       join: record("conversations.join"),
       open: record("conversations.open", () => ({ channel: { id: "D0ADMIN0000" } })),

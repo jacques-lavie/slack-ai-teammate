@@ -37,6 +37,8 @@ export interface RouteContext {
   followThreads: boolean;
   /** Has the agent already posted in this thread? */
   hasSpokenIn: (threadKey: string) => boolean;
+  /** User IDs of the other agents of this process. Turns between agents are queued by the code, never by Slack events. */
+  ignoreUsers?: string[];
 }
 
 const HANDLED_SUBTYPES = new Set([undefined, "file_share", "thread_broadcast"]);
@@ -48,6 +50,7 @@ export function route(msg: IncomingMessage, ctx: RouteContext): Route {
   if (msg.botId || msg.subtype === "bot_message") return { kind: "ignore", reason: "bot message" };
   if (!msg.user) return { kind: "ignore", reason: "no author" };
   if (msg.user === ctx.botUserId) return { kind: "ignore", reason: "own message" };
+  if (ctx.ignoreUsers?.includes(msg.user)) return { kind: "ignore", reason: "another agent" };
   if (!HANDLED_SUBTYPES.has(msg.subtype)) return { kind: "ignore", reason: `subtype ${msg.subtype}` };
   if (!msg.text.trim() && !(msg.files && msg.files.length > 0)) return { kind: "ignore", reason: "empty" };
   if (ctx.denyChannels.includes(msg.channel)) return { kind: "ignore", reason: "denied channel" };

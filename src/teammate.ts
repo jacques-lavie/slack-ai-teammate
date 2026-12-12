@@ -6,6 +6,7 @@ import type { AgentRunner } from "./agent.js";
 import type { Approvals } from "./approvals.js";
 import { costUsd, type Budget } from "./budget.js";
 import type { Config } from "./config.js";
+import type { PostedReply } from "./debate.js";
 import { clampReply, parseDecision, RateCap, toSlackMrkdwn } from "./humanize.js";
 import type { Memory } from "./memory.js";
 import { buildSystemPrompt, buildTurn } from "./prompt.js";
@@ -39,6 +40,12 @@ export interface TeammateDeps {
   runAgent: AgentRunner;
   dataDir: string;
   logContent: boolean;
+  /** Bot user IDs of the other agents of this process. Their messages never start a turn. */
+  siblings?: string[];
+  /** Is this message calling another agent of this process? Then this one does not step in unasked. */
+  calledElsewhere?: (msg: IncomingMessage) => boolean;
+  /** Called after a reply is posted. The debate listens here. */
+  onReply?: (reply: PostedReply) => void;
   log?: (event: string, fields: Record<string, unknown>) => void;
 }
 
@@ -129,8 +136,12 @@ export class Teammate {
       ambientChannels: behavior.ambient.channels,
       followThreads: behavior.followThreads,
       hasSpokenIn: (key) => this.spoken.has(key),
+      ignoreUsers: this.deps.siblings,
     });
     if (decision.kind === "ignore") return { action: "ignored", reason: decision.reason };
+    if (!isAddressed(decision) && this.deps.calledElsewhere?.(msg)) {
+      return { action: "ignored", reason: "addressed to another agent" };
+    }
     if (!this.firstTime(`${msg.channel}:${msg.ts}`)) return { action: "ignored", reason: "duplicate" };
 
     const conversation = await dir.conversation(msg.channel);
@@ -247,6 +258,14 @@ export class Teammate {
           this.hourly.hit("all");
           this.perThread.hit(key);
         }
+        this.deps.onReply?.({
+          channel: msg.channel,
+          threadTs: replyThread,
+          botUserId: this.deps.botUserId,
+          text: reply,
+          addressed,
+          conversation,
+        });
         return { action: "replied", text: reply };
       } catch (error) {
         if (addressed && live) {

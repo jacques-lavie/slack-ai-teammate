@@ -1,8 +1,29 @@
 # slack-ai-teammate
 
-Un collègue IA dans Slack : un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous.
+Un collègue IA dans Slack : un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Et, si vous le voulez, un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus.
 
 [English version](README.en.md)
+
+Un fil inventé, chez Acme, pour voir ce que cela donne :
+
+> **Léa** Une idée : on ouvre le chat client le dimanche. Beaucoup de commandes calent ce jour-là. LucIA, FlorIAn : débattez-en.
+>
+> **LucIA** [thèse] Ça tient. Le dimanche pèse 18 % des visites, et sur les paniers abandonnés ce jour-là, 4 sur 10 l'ont été après une question restée sans réponse, presque toujours sur les délais ou les retours. J'ouvrirais le chat de 10 h à 18 h, à tour de rôle.
+>
+> **FlorIAn** [antithèse] Un chat ouvert le dimanche, c'est un dimanche fermé pour quelqu'un de l'équipe. Affichez plutôt « réponse lundi avant 10 h » sous les questions qui reviennent : le client veut savoir qu'on l'a lu, pas qu'on veille.
+>
+> **LucIA** [synthèse] Accordé : j'ai compté les visites, pas les dimanches. Délais et retours, une page y répond aussi bien qu'une personne. Je retire le tour de rôle.\
+> À trancher : la page seule, ou la page et un essai de chat un dimanche par mois avec des volontaires. Dans le second cas, c'est à l'équipe support de dire si elle en veut.
+
+LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn est le persona du fondateur : il n'a que le fil sous les yeux et une façon de travailler. Il lui restait une réplique ; n'ayant rien à ajouter, il s'est tu, et le fil s'arrête là. Personne n'a tranché à la place de l'équipe. D'autres fils commentés sont dans [`examples/`](examples/README.md).
+
+## Pourquoi faire débattre des agents ?
+
+- Un agent seul donne une réponse plausible, et une réponse plausible ne se discute pas : on la suit.
+- Deux agents aux angles opposés, l'un qui tient les chiffres, l'autre qui tient le regard du fondateur, font sortir l'objection avant que l'équipe ait perdu une semaine.
+- La dernière ligne du débat dit ce qu'il reste à trancher, et ce que le choix change pour ceux qui l'exécuteront.
+- Les plafonds gardent le fil lisible : deux répliques par agent, 420 caractères chacune, le silence par défaut, et aucune boucle possible puisque c'est le code qui donne la parole.
+- Les humains tranchent toujours. Un agent donne un avis, jamais une décision.
 
 ## Ce que ça fait
 
@@ -10,6 +31,9 @@ Un collègue IA dans Slack : un prénom, un caractère, une façon d'écrire ré
 - **Réglé sur le dirigeant.** Vous donnez le type MBTI de la personne qui dirige l'équipe. Le code en tire des règles d'écriture : écrire comme elle aime lire, et couvrir ce qu'elle laisse de côté. Les quatre lettres ne sont jamais transmises au modèle, qui ne peut donc pas les citer.
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
+- **Du côté de l'équipe.** Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, peser les deux, et le dire quand elles tirent en sens contraire. Voir [Utile, et du côté de l'équipe](#utile-et-du-côté-de-léquipe).
+- **Le regard du fondateur, sans le fondateur.** Un second agent, facultatif, tire son caractère de la façon d'écrire et de travailler du fondateur. Il donne un avis sur les idées, n'a aucun outil, ne décide rien et ne parle jamais en son nom. Voir [Persona du fondateur](#persona-du-fondateur).
+- **Des débats courts.** Les deux agents peuvent se répondre dans un fil : thèse, antithèse, synthèse, puis la main revient aux humains. Voir [Débats entre agents](#débats-entre-agents).
 
 Le tout tient en un processus Node, connecté à Slack en Socket Mode (aucune adresse publique à exposer) et à l'API Claude par le SDK officiel.
 
@@ -48,15 +72,22 @@ Il faut Node 20 ou plus, un espace Slack où vous pouvez créer une app, et une 
 
 L'exemple démarre en **écoute seule** (`behavior.mode: listen`) : l'agent lit, réfléchit, et écrit ce qu'il aurait répondu dans `data/drafts.jsonl` sans rien poster. Relisez quelques brouillons, ajustez la voix, puis passez à `on`.
 
+Pour voir un débat avant d'avoir créé quoi que ce soit, sans Slack ni clé :
+
+```bash
+npm run demo:debate -- --fr
+```
+
 ## La fiche de l'agent
 
 | Champ | Ce qu'on y met |
 |---|---|
-| `name` | Un prénom. Un prénom qui rappelle ce qu'il est fonctionne bien (LucIA, AIden). |
+| `name` | Un prénom. Par défaut, un prénom français qui contient « IA » en capitales (LucIA, FlorIAn) : voir [La French touch](#la-french-touch). Sans `name`, le premier prénom libre de la liste est pris. |
 | `role` | Une phrase à la première personne : ce qu'il fait. Un rôle étroit vaut mieux qu'un rôle large. |
 | `whenToAsk` | Une phrase : quand venir le voir. |
 | `character` | Quelques mots, comme un collègue le décrirait. |
 | `voice` | À la deuxième personne : comment il parle. |
+| `voicePack`, `voiceIntensity` | Facultatif : une voix toute faite, `french-touch`, en `discret` ou `marque`. |
 | `examples` | Deux à quatre demandes qu'il traite bien. Elles servent à sa présentation. |
 | `expertise` | Facultatif : la culture métier qu'il doit apporter. |
 | `never` | Ce qu'il ne fait ou ne commente jamais. |
@@ -96,6 +127,24 @@ Trois précisions :
 - `people` permet de donner un style à d'autres membres de l'équipe. Il s'applique quand c'est eux qui demandent.
 - Le MBTI sert ici de raccourci pour des préférences de communication. Ce n'est pas un outil validé pour prédire un comportement, et l'agent a pour consigne de ne jamais évoquer un profil, un type ou un test.
 
+## Utile, et du côté de l'équipe
+
+Une règle est commune à tous les agents, quelle que soit leur fiche. Elle est injectée telle quelle dans chaque consigne que le code produit (celle de l'agent, celle du persona, celle du débat), et un test échoue si l'une d'elles part sans elle. Le texte est dans [`src/principle.ts`](src/principle.ts).
+
+- **L'entreprise et les personnes, les deux à chaque fois.** Devant une idée ou un arbitrage, l'agent pèse l'intérêt de l'entreprise (marge, client, délai) et celui de chaque personne concernée (sa charge, son temps, son autonomie, ce qu'elle y apprend, le crédit de son travail).
+- **Le dire quand les deux tirent en sens contraire.** Jamais trancher en silence pour l'un des deux.
+- **Rendre l'équipe plus forte, pas dépendante.** Montrer le chemin quand c'est utile : où se trouve l'information, comment refaire sans lui.
+- **Laisser la décision à la personne dont c'est le rôle,** et le crédit à celle qui a fait le travail.
+- **Jamais surveiller, noter, classer ni comparer des collègues, et jamais faire la morale.**
+
+Ce que cela change, sur une même question :
+
+> **Sans la règle.** Oui, passez tout le support en réponse sous une heure : c'est ce que les clients demandent.
+>
+> **Avec.** Pour les clients, oui. Pour l'équipe, c'est quelqu'un d'astreinte à chaque pause, et les deux tirent en sens contraire. C'est à Nora, qui tient le planning, de dire ce qui est tenable.
+
+Dans un débat, le mot de la fin dit aussi ce que la décision change pour ceux qui l'exécuteront. Et la fiche d'un persona est refusée si elle parle de surveiller, de classer les salariés ou de mettre la pression. Un fil entier sur ce thème : [`examples/04-agency-fast-revisions.md`](examples/04-agency-fast-revisions.md).
+
 ## Les accès
 
 | Outil | Ce qu'il fait | Pour qui | Accord humain |
@@ -114,6 +163,8 @@ Trois précisions :
 | Serveurs MCP | Agenda, CRM, base de données… | Admins par défaut | Impossible, voir plus bas |
 
 Chaque ligne se règle dans `access.tools` : `enabled`, `audience` (`everyone` ou `admins`) et `approval` (`auto`, `ask` pour une confirmation du demandeur, `admin` pour celle d'un admin).
+
+Ces accès sont ceux de l'agent principal. Le persona du fondateur n'en a aucun, et dans un débat aucun des deux agents n'a d'outil.
 
 ### Les garde-fous
 
@@ -137,13 +188,15 @@ Le tri se fait d'abord sans modèle. Un message n'arrive à l'agent que par l'un
 
 Pour les deux dernières voies, le modèle donne sa confiance de 0 à 100 et le code décide : en dessous de `minConfidence` (80 par défaut), rien n'est posté, avec au plus `maxPerHour` réponses spontanées par heure et `maxPerThread` par fil. La voie `ambient` est éteinte tant que `behavior.ambient.channels` est vide.
 
+Les messages d'un autre agent ne passent par aucune de ces voies : ils sont ignorés, comme ceux de n'importe quel bot.
+
 ## Modes et budget
 
 - `behavior.mode` : `off` (ne fait rien), `listen` (lit, réfléchit et rédige ; ne poste rien, ne note rien, ne rejoint aucun canal), `on`.
 - `budget.dailyUsd` : au-delà, plus aucun appel au modèle jusqu'au lendemain (jour UTC). L'agent le dit une fois par fil, par une phrase fixe. À partir de 80 %, seuls les messages qui lui sont adressés sont traités.
 - `behavior.maxReplyChars` : 900 par défaut. La limite est dite à l'agent, et le code coupe en fin de phrase si elle est dépassée.
 
-Le coût est estimé à partir des jetons consommés et des prix de `model.pricing` (par défaut ceux de Claude Opus 5.5). C'est une estimation : vérifiez la facture réelle dans la console Anthropic.
+Le coût est estimé à partir des jetons consommés et des prix de `model.pricing` (par défaut ceux de Claude Opus 5.5). C'est une estimation : vérifiez la facture réelle dans la console Anthropic. Le mode et le budget sont communs à l'agent, au persona et aux débats.
 
 ## Essai à blanc
 
@@ -152,6 +205,284 @@ npm run dry-run -- "Où en est-on sur le contrat fournisseur ?"
 ```
 
 Affiche ce que l'agent posterait, sans Slack. `--route ambient` simule un message que personne ne lui a adressé, `--as U0123ABCDEF` une personne précise, `--config chemin.yaml` une autre fiche. Cet essai appelle l'API et coûte donc quelques centimes.
+
+## Persona du fondateur
+
+### À quoi ça sert
+
+Dans une petite équipe, beaucoup d'idées attendent « ce qu'en dira le fondateur ». Le persona est un second agent qui apporte tout de suite sa façon de regarder une idée : la question qu'il pose en premier, la version plus simple qu'il cherche, ce qui le convainc. L'équipe a l'objection à midi au lieu de l'avoir jeudi, et le fondateur ne tranche plus que ce qui mérite de l'être.
+
+Ce n'est pas le fondateur. Il s'appelle autrement (Florian, FlorIAn), il le dit, et il ne décide de rien.
+
+### Construire la fiche à partir de vos exports
+
+1. **Rassembler des messages envoyés par le fondateur**, et seulement ceux-là, dans un dossier `exports/` (ignoré par git) : exports de messagerie ou d'e-mails en `.txt`, `.md`, `.json` ou `.csv`. Quand un export nomme l'auteur de chaque message, `--author` ne garde que les siens. Il en faut au moins trente ; quelques centaines donnent une meilleure fiche.
+2. **Mesurer, sans rien envoyer.**
+
+   ```bash
+   npm run distill-persona -- --in exports/ --stats-only
+   ```
+
+   Longueur des messages, ponctuation, part de questions, façon de commencer et de finir : tout est calculé sur votre machine.
+3. **Voir ce qui partirait vers le modèle**, sans l'envoyer :
+
+   ```bash
+   npm run distill-persona -- --in exports/ --show-request
+   ```
+
+4. **Produire la fiche.**
+
+   ```bash
+   npm run distill-persona -- --in exports/ --founder Florian --language French
+   ```
+
+   Le modèle reçoit les chiffres et un échantillon de messages où les noms, montants, liens, adresses et numéros ont été masqués. Il écrit la fiche ; le code la vérifie. Une fiche qui échoue n'est pas écrite, et la commande sort en erreur en listant chaque passage fautif.
+5. **Relire.** La fiche est écrite dans `config/persona.json` (ignoré par git) avec `"reviewed": false`. Lisez-la, corrigez-la, vérifiez-la, puis passez `reviewed` à `true`. L'agent refuse de démarrer sur une fiche non relue.
+
+   ```bash
+   npm run lint-persona
+   ```
+
+Autres options : `--out` (où écrire), `--allow Mot,Autre` (mots à majuscule qui ne sont pas des noms privés : un terme de métier, un outil), `--config` (pour la liste de prénoms et le modèle).
+
+### Ce que la fiche contient, et ce qu'elle ne peut pas contenir
+
+| Champ | Contenu |
+|---|---|
+| `name` | Le prénom de l'agent, arrêté par le code : le prénom du fondateur écrit avec « IA » s'il s'y prête, sinon un prénom au même format |
+| `strengths` | Des qualités de travail, et seulement des qualités |
+| `reasoning` | Sa façon de raisonner face à une idée |
+| `writing` | Sa façon d'écrire, décrite et jamais citée |
+| `convictions` | Ses convictions de métier, en principes généraux |
+| `esprit` | L'humour : le registre, quand oui, quand jamais |
+| `francParler` | Comment il dit non, sans détour |
+| `savoirVivre` | Les égards : jamais aux dépens de quelqu'un ; `tu`, `vous` ou `auto` |
+| `bonSens` | La version la plus simple qui tient |
+| `artDeVivre` | Le goût du travail bien fait, de ce qui est agréable à vivre et pas seulement efficace |
+| `style` | Les chiffres mesurés sur votre machine, recopiés par le code |
+| `reviewed` | `true` quand une personne a relu |
+
+Les règles sont écrites dans la consigne donnée au modèle, puis vérifiées par le code ([`src/privacy.ts`](src/privacy.ts), [`src/persona.ts`](src/persona.ts)). Le contrôle refuse :
+
+- une adresse e-mail, un numéro de téléphone, un lien, un montant, un chiffre, tout ce qui ressemble à un jeton ;
+- une suite de mots à majuscule qui ressemble à un nom propre, hors de la liste `--allow` ;
+- un nom relevé dans les messages d'origine, ou six mots de suite repris tels quels : la fiche décrit, elle ne cite pas, et les guillemets sont refusés aussi ;
+- une affaire en cours ou datée ;
+- la famille, la santé, l'argent personnel, les voyages (sauf dans `esprit.never`, qui dit de quoi l'on ne plaisante pas) ;
+- un défaut, une réserve, un compliment à double tranchant ;
+- le vocabulaire du contrôle : « surveille », « classe les salariés », « met la pression ».
+
+Le même contrôle tourne à chaque démarrage de l'agent. Une fiche complète et inventée est dans [`examples/persona.example.json`](examples/persona.example.json).
+
+### Le brancher
+
+Le persona est une seconde app Slack, avec son nom et son jeton, dans le même processus que l'agent principal.
+
+1. Créez l'app à partir de [`slack-app-manifest.persona.yaml`](slack-app-manifest.persona.yaml). Elle demande moins de droits que la première : lire le fil où on l'appelle, répondre, et rien d'autre.
+2. Mettez ses deux jetons dans `.env` : `PERSONA_SLACK_BOT_TOKEN` et `PERSONA_SLACK_APP_TOKEN`.
+3. Ajoutez la section `persona` à `config/agent.yaml` (elle est en commentaire dans les exemples), puis `npm start`.
+
+```yaml
+persona:
+  file: config/persona.json
+  founder: Florian          # sert seulement à dire à l'agent qui il n'est pas
+  pronouns: he
+  maxReplyChars: 600
+  followThreads: true
+  spontaneous:
+    channels: []            # canaux publics où il peut parler de lui-même ; vide : jamais
+    minConfidence: 85
+    maxPerDay: 3
+    maxPerThread: 1
+```
+
+### Ses garde-fous
+
+Ils sont écrits dans sa consigne, et les plus importants sont doublés par le code.
+
+- **Il n'est pas le fondateur** et ne parle jamais en son nom. Si on lui demande ce que le fondateur déciderait, il répond que seul le fondateur peut le dire.
+- **Un avis, jamais une décision.** « C'est validé », « on fait comme ça », « feu vert » lui sont interdits. Le code retire d'une réponse toute phrase qui sonne comme un verdict ; s'il ne reste rien, une phrase fixe le dit (`messages.opinionOnly`).
+- **Il ne distribue pas de tâches** au nom d'une autorité qu'il n'a pas.
+- **Aucun outil, aucun accès aux données.** Il raisonne sur le fil qu'on lui montre : ni canaux, ni fichiers, ni recherche, ni mémoire, ni web. Le code lui donne une boîte à outils vide, et aucun réglage ne la remplit.
+- **Aucun chiffre inventé.** Il ne cite que ceux qui sont déjà dans le fil.
+- **L'humour de la fiche, tenu.** Une demi-ligne après l'information, jamais sur un incident, une personne, un client mécontent ou une somme due.
+- **La règle commune,** comme tout agent : du côté de l'entreprise et de l'équipe à la fois.
+
+### Trois façons d'intervenir
+
+| Voie | Quand | Ce qu'il fait |
+|---|---|---|
+| `mention`, `name`, `dm` | On le mentionne, on l'appelle par son prénom (« FlorIAn, ton avis ? »), ou on lui écrit en direct | Il répond toujours |
+| `thread_follow` | Un nouveau message dans un fil où il a déjà parlé | Il répond si la suite s'adresse à lui, sinon il se tait |
+| `spontaneous` | Personne ne l'a appelé, et le message ressemble à une idée, une proposition ou une décision à prendre | Il se tait, sauf si son avis change quelque chose |
+
+- **L'appel par le prénom** est reconnu sans modèle : le prénom en tête de message, en apostrophe ou suivi d'une question. Parler de lui (« j'ai vu la réponse de FlorIAn ») ne l'appelle pas. Quand l'agent porte le prénom du fondateur, la casse compte : « FlorIAn » appelle l'agent, « Florian » parle du fondateur.
+- **De lui-même,** le filtre est d'abord local et ne coûte rien : au moins huit mots, une tournure de proposition ou de décision (« et si », « on pourrait », « je propose », « à trancher »…), ni incident, ni code, ni message adressé à quelqu'un d'autre. Le modèle n'est consulté qu'ensuite, et il peut encore se taire. Sa confiance doit atteindre `minConfidence` (85), dans la limite de `maxPerDay` (3) remarques par jour et de `maxPerThread` (1) par fil.
+- **Jamais de lui-même** dans un canal privé ni dans un canal partagé avec une autre organisation, quel que soit le réglage. Et nulle part tant que `spontaneous.channels` est vide.
+
+Exemples : [il intervient de lui-même](examples/06-on-its-own.md), [il se tait, et pourquoi](examples/07-silence.md), [il refuse de trancher à la place du fondateur](examples/03-saas-annual-discount.md).
+
+## Débats entre agents
+
+Quand l'agent principal et le persona sont là tous les deux, ils peuvent débattre dans un fil. Le débat est éteint par défaut (`debate.enabled`).
+
+### Comment un débat commence
+
+- **Une personne le demande** en écrivant « débattez-en » dans le fil (ou `debate this`, ou l'un des mots de `debate.triggers`). Le mot doit ouvrir ou fermer le message, ou accompagner le nom d'un agent : « on en débattra demain » ne déclenche rien. Si un agent a déjà répondu dans le fil, sa réponse est la thèse et l'autre enchaîne ; sinon l'agent principal pose la thèse.
+- **D'eux-mêmes** (`debate.auto.enabled`), après une réponse substantielle de l'un d'eux à quelqu'un qui la lui demandait : l'autre reçoit un tour. Une seule fois par fil, seulement dans un canal public non partagé, et seulement en mode `on`.
+
+### Les règles
+
+- **Le silence par défaut.** Un agent ne réplique que pour une objection sérieuse, un fait qui change la conclusion, ou une concession qui corrige sa propre recommandation. Il doit dire laquelle des trois et donner sa confiance ; sans raison, ou sous `minConfidence`, le code jette la réplique.
+- **La trêve.** Dès qu'un agent se tait, le débat s'arrête.
+- **Ni politesses, ni résumé de ce que l'autre vient de dire, ni mention de l'autre.** Le code retire le compliment d'ouverture et les mentions.
+- **Court.** `maxReplyChars` caractères au plus (420), coupés proprement en fin de phrase.
+- **Le droit de réponse.** `droitDeReponse` répliques par agent et par fil (2), comptées sur disque : redemander un débat dans le même fil ne remet pas le compteur à zéro.
+- **Le mot de la fin.** La dernière réplique permise à un agent se termine par une ligne, « À trancher : … », qui dit ce que les humains ont à décider et ce que cela change pour ceux qui l'exécuteront. Si le modèle l'oublie, le code écrit une ligne fixe.
+- **Un plafond par jour** (`maxPerDay`, 6), et le budget commun.
+- **Aucun outil.** Dans un débat, chacun raisonne sur ce qui est écrit dans le fil. Les chiffres viennent de la réponse qui a ouvert le débat.
+- **Le persona reste un avis** : ses verdicts sont retirés ici comme ailleurs.
+
+### Pourquoi une boucle est impossible
+
+Les tours sont mis en file par le code, jamais par Slack. Après la réplique postée par un agent, le code appelle l'autre, dans une boucle bornée par `2 × droitDeReponse`. Les messages postés par un agent reviennent bien de Slack sous forme d'événements, mais les événements de bots restent ignorés partout : ils ne déclenchent ni réponse, ni débat. Quoi que les modèles écrivent, y compris « débattez-en », le nombre de répliques ne peut pas dépasser le plafond. Un seul débat à la fois par fil.
+
+### Un débat en quatre répliques
+
+C'est la scène que rejoue `npm run demo:debate -- --fr`, telle que le code la rend.
+
+> **Léa** Une idée : on promet la livraison gratuite le lendemain sur toutes les commandes. Les deux boutiques auxquelles on nous compare le font déjà. @LucIA, tu en penses quoi ?
+>
+> **LucIA** [thèse · 1/2] Ça vaut le coup. Sur les 90 derniers jours, 38 % des paniers abandonnés l'ont été à l'étape de la livraison, et l'option J+1 du transporteur ajoute 1,90 par colis. Je l'activerais sur toutes les commandes, avec un mois d'observation de la conversion.
+>
+> **Léa** Débattez-en.
+>
+> **FlorIAn** [antithèse · 1/2] Le promettre sur toutes les commandes, c'est faire tourner l'atelier d'emballage jusqu'au dernier enlèvement tous les soirs, pour des colis que personne n'attendait. Proposez-le au-dessus d'un seuil de panier, avec une heure limite en début d'après-midi : les clients pressés ont leur vitesse, et l'atelier garde ses soirées. Une promesse qui tient parce que quelqu'un reste tard, c'est un planning, pas une promesse.
+>
+> **LucIA** [synthèse · 2/2] Accordé : j'ai chiffré le transporteur, pas l'atelier. Avec un seuil et une heure limite, l'option rapide reste là où elle convertit, et les 1,90 ne sont payés que sur les paniers qui les supportent. Je retire « toutes les commandes ». Le mois d'observation tient toujours, sur l'offre resserrée.\
+> À trancher : le seuil de panier et l'heure limite. Cela change le planning d'après-midi de l'atelier, pas ses soirées.
+>
+> **FlorIAn** [synthèse · 2/2] Une chose que le fil ne dit pas encore : qui tient l'atelier. L'heure limite ne vaut que si cette personne la fixe, puisqu'elle sait quand part vraiment le dernier enlèvement.\
+> À trancher : qui fixe l'heure limite, avant de fixer le seuil. L'atelier doit l'apprendre de la personne qui décide, pas de la fiche produit.
+
+Quatre répliques, et le fil revient aux humains. Dans le script de la démonstration, FlorIAn commençait par un compliment et finissait par une mention, LucIA dépassait la longueur permise, et une cinquième réplique était prête : le code a retiré les deux premiers, coupé la troisième en fin de phrase, et n'a jamais demandé la dernière. Les mentions entre crochets sont ajoutées ici pour la lecture.
+
+### Réglages
+
+```yaml
+debate:
+  enabled: true
+  droitDeReponse: 2      # répliques par agent et par fil (1 à 4)
+  maxReplyChars: 420     # au-delà, coupe en fin de phrase
+  maxPerDay: 6           # débats ouverts par jour
+  minConfidence: 75      # en dessous, la réplique est jetée et le débat s'arrête
+  triggers: ["débattez-en", "débattez", "debate this", "debate it"]
+  auto:
+    enabled: false       # débattre d'eux-mêmes après une réponse substantielle
+    minChars: 280        # ce qu'est une réponse substantielle
+```
+
+Les valeurs par défaut sont des constantes nommées dans [`src/debate.ts`](src/debate.ts) (`DEBATE_DEFAULTS`). L'intitulé du mot de la fin se règle dans `messages.motDeLaFin`.
+
+### Répéter un débat sans rien poster
+
+```bash
+npm run debate-dry-run -- "On devrait offrir la livraison sur toutes les commandes."
+```
+
+Affiche ce que chaque agent dirait, réplique par réplique, avec la raison invoquée, la confiance, la longueur et la façon dont le débat s'arrête. Rien n'est posté ni compté. `--thread fil.txt` part d'un fil existant (une ligne « Prénom : message » par message), `--first persona` donne la thèse au persona, `--prompt` affiche la consigne de débat de chaque agent sans appeler l'API. Hors `--prompt`, cet essai appelle l'API.
+
+En mode `listen`, un débat demandé dans Slack est rédigé de la même façon dans `data/drafts.jsonl`, sans rien poster.
+
+```bash
+npm run demo:debate -- --fr
+```
+
+rejoue la scène ci-dessus avec un modèle simulé : ni Slack, ni clé, ni réseau. Le code du débat, lui, est le vrai.
+
+## La French touch
+
+Ce dépôt a un parti pris : les agents ont de l'esprit, et le vocabulaire du débat vient de la dissertation. Rien de tout cela n'est obligatoire.
+
+### La voix
+
+```yaml
+agent:
+  voicePack: french-touch
+  voiceIntensity: discret   # discret | marque
+```
+
+Le paquet de voix s'ajoute à la `voice` de la fiche (et se règle à part pour le persona, sous `persona`). Il demande des répliques courtes, le sens de la formule, une pointe d'ironie qui vise les plans et le jargon et jamais une personne, le franc-parler, le bon sens, et de temps en temps une image de la vie de tous les jours : le café du matin, le marché, le bistrot, la pause déjeuner à laquelle on ne touche pas. Il interdit le cliché appuyé (ni béret, ni baguette, ni monument, ni accent imité) et le franglais forcé. En `discret`, on remarque une belle écriture, pas un thème ; en `marque`, la voix se reconnaît, avec une image ou une formule par réponse au plus. Comme toute la voix, il s'efface sur un sujet urgent ou délicat. Le texte est dans [`src/voice.ts`](src/voice.ts).
+
+### Thèse, antithèse, synthèse
+
+> **Hugo** On pourrait remplacer le point du lundi par un compte rendu écrit. Débattez-en.
+>
+> **LucIA** [thèse] Oui. Le point du lundi dure une heure à huit, et les trois derniers ont surtout servi à lire à voix haute ce qui était déjà dans le fil. Un compte rendu écrit le vendredi, et le lundi matin rendu à chacun.
+>
+> **FlorIAn** [antithèse] L'écrit remplace l'information, pas le café. Gardez un quart d'heure debout pour ce qui coince : c'est là qu'on apprend ce que personne n'écrit.
+>
+> **LucIA** [synthèse] Accordé : je supprimais la réunion, et avec elle le seul moment où l'on se parle. Compte rendu écrit le vendredi, quart d'heure debout le lundi.\
+> À trancher : qui écrit le compte rendu, et si c'est à tour de rôle. C'est une tâche de plus pour cette personne, et trois quarts d'heure de moins pour tout le monde.
+
+### Les prénoms
+
+Par défaut, un agent sans `name` reçoit un prénom français qui contient « IA », écrit en capitales : LucIA, CélIA, ArIAne, FlorIAn, DorIAn… La liste est une constante documentée, `PRENOMS_FRANCAIS`, dans [`src/prenoms.ts`](src/prenoms.ts). Le prénom dit ce qu'est l'agent sans émoticône de robot, et il sonne comme celui d'un collègue. Le persona prend le prénom du fondateur quand il s'y prête (Florian donne FlorIAn), sinon celui que propose le modèle s'il a ce format, sinon le premier prénom libre de la liste. La consigne de génération demande ce format, et le code le vérifie.
+
+Pour changer de langue, donnez votre liste :
+
+```yaml
+prenoms: [AIden, AIlsa, AIsha, CAItlin]
+```
+
+### Petit lexique
+
+Les identifiants du code sont en ASCII, avec un commentaire en anglais à côté de chaque terme français.
+
+| Terme | Dans le code | Ce que c'est |
+|---|---|---|
+| la thèse | `these` | La première position sur l'idée |
+| l'antithèse | `antithese` | L'objection, ou le fait qui change la conclusion |
+| la synthèse | `synthese` | La dernière réplique d'un agent, qui se clôt sur le mot de la fin |
+| la réplique | `Replique` | Une prise de parole dans un débat |
+| le droit de réponse | `droitDeReponse` | Le nombre de répliques par agent et par fil |
+| le mot de la fin | `motDeLaFin` | La ligne « À trancher : … » |
+| la trêve | `treve` | La fin du débat dès qu'un agent n'a rien à ajouter |
+| le salon | `Salon` | Le fil où le débat se tient |
+| « débattez-en » | `triggers` | Ce qu'une personne écrit pour demander un débat |
+| l'esprit | `esprit` | L'humour de la fiche : registre, quand oui, quand jamais |
+| le franc-parler | `francParler` | Dire non sans détour |
+| le savoir-vivre | `savoirVivre` | Les égards : jamais aux dépens de quelqu'un |
+| le bon sens | `bonSens` | La version la plus simple qui tient |
+| l'art de vivre | `artDeVivre` | Ce qui rend une chose agréable à vivre, pas seulement efficace |
+| le sens de la formule | `voicePack` | La phrase juste, qu'on répète à la machine à café |
+| discret, marqué | `voiceIntensity` | Les deux forces de la voix (`discret`, `marque`) |
+| les prénoms | `prenoms` | La liste où le code prend un prénom |
+
+## Avatars
+
+```bash
+npm run avatar
+```
+
+compose la consigne d'image à partir de la fiche de l'agent : son prénom, son genre (`pronouns`), deux ou trois traits tirés de `character`, une couleur d'accent.
+
+| Option | Effet |
+|---|---|
+| `--persona` | L'avatar du persona du fondateur au lieu de celui de l'agent |
+| `--style atelier` | `atelier` (par défaut), `studio` ou `ligne-claire` |
+| `--accent "bleu canard"` | La couleur d'accent, en mots ou en code hexadécimal |
+| `--traits "calme, vive"` | Les traits, au lieu de ceux de la fiche |
+| `--photo portrait.jpg` | Partir d'une photo fournie, en gardant la ressemblance |
+| `--out data/avatars/lucia.png` | Où écrire l'image |
+| `--prompt` | Afficher la consigne et s'arrêter |
+
+- **Le look, toujours le même :** moitié humain, moitié androïde, élégant et discret. D'un côté du visage, la tempe, la mâchoire et le cou sont en métal graphite brossé et en panneaux de céramique ivoire séparés par de fins filets dorés, et l'iris de ce côté luit légèrement. Cadrage serré tête et épaules, lisible en vignette de messagerie, fond uni très sombre, contre-jour doré.
+- **Le style par défaut, `atelier` :** un portrait semi-réaliste peint à la main, coups de pinceau visibles, lumière en aplats anguleux, contours légèrement encrés, palette chaude sur fond nuit, accents dorés façon Art nouveau, proportions réalistes. `studio` donne une photographie éditoriale, `ligne-claire` un dessin au trait net et aux aplats de couleur. Les styles sont décrits avec nos propres mots : la consigne ne nomme aucune œuvre, aucun studio, aucun artiste, et un test le vérifie.
+- **Le fournisseur d'images est interchangeable.** L'implémentation par défaut appelle l'API Images d'OpenAI, et seulement si `OPENAI_API_KEY` est présent : elle écrit alors un PNG carré de 1024 × 1024 sous `data/avatars/`. Sans clé, la commande affiche la consigne, à coller dans l'outil de votre choix. `AVATAR_PROVIDER` et `AVATAR_IMAGE_MODEL` changent de fournisseur ou de modèle ; un fournisseur est une fonction de quelques lignes dans [`src/avatar.ts`](src/avatar.ts).
+- **Aucune image n'est livrée dans ce dépôt,** et git ignore celles que vous générez. Une photo passée par `--photo` est envoyée au fournisseur d'images : ne donnez que la vôtre, ou celle d'une personne qui est d'accord.
+
+Réglages par défaut dans la configuration : `avatar.style` et `avatar.accent`.
 
 ## Ajouter un accès
 
@@ -178,13 +509,18 @@ AGENT_CONFIG=config/lucia.yaml DATA_DIR=data/lucia npm start
 
 Donnez-leur des rôles qui ne se recouvrent pas et dites dans `whenToAsk` quand aller voir l'autre.
 
+Le persona du fondateur fait exception : il tourne dans le même processus que l'agent dont la configuration le déclare, parce que c'est ce processus qui distribue les tours d'un débat. Deux agents lancés séparément s'ignorent, comme ils ignorent tous les bots, et ne débattent pas.
+
 ## Où vont les données
 
 - Les messages adressés à l'agent, le contexte qu'il lit pour répondre et les images jointes sont envoyés à l'API d'Anthropic.
-- Les notes, le compteur de dépense et les brouillons restent sur votre machine, dans `data/`.
+- Le persona et les débats n'envoient que le fil où ils se tiennent, sans fichier ni image.
+- Les notes, le compteur de dépense, les compteurs de débats et les brouillons restent sur votre machine, dans `data/`.
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.
-- L'onglet Accueil de l'app dit aux membres de l'équipe que l'agent est une IA et où partent leurs messages. Prévenez-les aussi vous-même, et vérifiez ce que votre cadre légal demande avant d'ouvrir de larges accès en lecture.
+- **Fiche du persona.** Les exports ne quittent pas votre machine, et les statistiques y sont calculées. Ce qui part vers l'API d'Anthropic : ces chiffres, et un échantillon d'au plus 300 messages où noms, montants, liens, adresses et numéros ont été masqués. Le masquage est automatique et ne remplace pas votre jugement : `--show-request` montre exactement ce qui partirait, et rien ne vous oblige à inclure un export. `exports/` et `config/persona.json` sont ignorés par git.
+- **Avatars.** La consigne d'image, et la photo si vous en donnez une, sont envoyées au fournisseur d'images, et seulement si sa clé est présente.
+- L'onglet Accueil de l'app dit aux membres de l'équipe que l'agent est une IA et où partent leurs messages. Celui du persona dit en plus qu'il n'est pas le fondateur. Prévenez-les aussi vous-même, et vérifiez ce que votre cadre légal demande avant d'ouvrir de larges accès en lecture.
 
 ## Limites
 
@@ -193,6 +529,11 @@ Donnez-leur des rôles qui ne se recouvrent pas et dites dans `whenToAsk` quand 
 - Les demandes d'accord en attente sont perdues si le processus redémarre.
 - Seuls les fichiers texte et les images sont lus. Pas de PDF.
 - Quand le modèle décline une demande, l'API peut la confier à un modèle de repli (`model.fallbacks`). Ce repli est facturé à son propre tarif, que l'estimation du budget ne distingue pas.
+- Un persona décrit une façon de travailler. Il ne sait rien de ce que le fondateur pense d'un dossier précis, et sa fiche ne vaut que ce que valent les messages dont elle est tirée et la relecture qui a suivi.
+- Le contrôle de confidentialité de la fiche repère des formes (majuscules, chiffres, tournures). Il signale trop plutôt que pas assez, et il ne remplace pas la relecture.
+- Le filtre « ça ressemble à une idée » connaît le français et l'anglais. Dans une autre langue, le persona n'intervient que lorsqu'on l'appelle.
+- Dans un débat, aucun agent ne peut aller vérifier un chiffre : pour cela, posez la question à l'agent principal hors débat.
+- Un débat se tient entre deux agents, dans un canal. Pas en message direct.
 
 ## Tests
 
@@ -204,7 +545,7 @@ npm test
 npm run typecheck
 ```
 
-Les tests tournent sans Slack ni clé API : Slack est simulé, et la boucle d'outils du SDK parle à un faux serveur local.
+Les tests tournent sans Slack ni clé API : Slack est simulé, le modèle est simulé, et la boucle d'outils du SDK parle à un faux serveur local. Ils couvrent entre autres le contrôle de confidentialité de la fiche, le filtre « ça ressemble à une idée », l'appel par le prénom, les plafonds et l'ordre des tours d'un débat, l'impossibilité d'une boucle, la coupe en fin de phrase, la présence de la règle commune dans chaque consigne, le format des prénoms et la consigne d'image.
 
 ## Licence
 

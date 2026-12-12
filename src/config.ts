@@ -1,7 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
+import { AVATAR_STYLES } from "./avatar.js";
+import { DEBATE_DEFAULTS } from "./debate.js";
 import { MBTI_TYPES } from "./mbti.js";
+import { PRENOMS_FRANCAIS, proposePrenom } from "./prenoms.js";
+import { VOICE_INTENSITIES, VOICE_PACKS } from "./voice.js";
 
 const slackUserId = z
   .string()
@@ -28,7 +32,8 @@ const configSchema = z
     /** The agent's card: who it is, what it is for, how it sounds. */
     agent: z
       .object({
-        name: z.string().min(1),
+        /** A first name. Left out, the first free name of `prenoms` is used. */
+        name: z.string().min(1).optional(),
         /** Used for grammatical agreement in gendered languages. */
         pronouns: z.enum(["she", "he", "they"]).default("they"),
         /** One sentence, first person: what the agent does. */
@@ -39,6 +44,10 @@ const configSchema = z
         character: z.string().min(1),
         /** Second person, a few sentences: how the agent speaks. */
         voice: z.string().min(1),
+        /** Optional ready-made voice, on top of `voice`. See voice.ts. */
+        voicePack: z.enum(VOICE_PACKS).optional(),
+        /** How strong the pack is. discret: understated. marque: pronounced. */
+        voiceIntensity: z.enum(VOICE_INTENSITIES).default("discret"),
         /** Two to four requests it handles well. Shown in its introduction. */
         examples: z.array(z.string()).max(6).default([]),
         /** Optional: domain knowledge the agent should bring. */
@@ -56,6 +65,12 @@ const configSchema = z
       })
       .strict()
       .prefault({}),
+
+    /**
+     * Les prénoms: the first names proposed when an agent has none. French first names with
+     * "IA" in capitals by default; give your own list to change language.
+     */
+    prenoms: z.array(z.string().min(1)).min(1).default([...PRENOMS_FRANCAIS]),
 
     /** Language of the replies: a language name ("French"), or "auto" to follow the person. */
     language: z.string().default("auto"),
@@ -155,6 +170,79 @@ const configSchema = z
       .strict()
       .prefault({}),
 
+    /**
+     * The founder persona: a second agent, with its own Slack app, whose character comes from
+     * a card distilled from the founder's own messages (see persona.ts). Absent: no second agent.
+     */
+    persona: z
+      .object({
+        /** Its first name. Default: the one on the card. */
+        name: z.string().min(1).optional(),
+        /** Used for grammatical agreement in gendered languages, and for its avatar. */
+        pronouns: z.enum(["she", "he", "they"]).default("they"),
+        /** Other spellings people use to call it. */
+        aliases: z.array(z.string().min(1)).default([]),
+        /** The card, read and approved by a person ("reviewed": true). */
+        file: z.string().default("config/persona.json"),
+        /** The founder's first name. Only used to tell the agent who it is not. */
+        founder: z.string().min(1).optional(),
+        voicePack: z.enum(VOICE_PACKS).optional(),
+        voiceIntensity: z.enum(VOICE_INTENSITIES).default("discret"),
+        maxReplyChars: z.number().int().min(200).max(3500).default(600),
+        /** Keep answering in a thread it already spoke in. */
+        followThreads: z.boolean().default(true),
+        /** Speaking up on its own, on a message that looks like an idea. Off unless channels are listed. */
+        spontaneous: z
+          .object({
+            /** Public channels only ("*" = all of them). Private and shared channels are never eligible. */
+            channels: z.array(z.union([slackChannelId, z.literal("*")])).default([]),
+            minConfidence: z.number().min(0).max(100).default(85),
+            maxPerDay: z.number().int().min(0).default(3),
+            maxPerThread: z.number().int().min(0).default(1),
+          })
+          .strict()
+          .prefault({}),
+      })
+      .strict()
+      .optional(),
+
+    /** Debates between the agents of this process, in a thread. Short by construction. */
+    debate: z
+      .object({
+        enabled: z.boolean().default(false),
+        /** Le droit de réponse: how many replies each agent may post in one thread. */
+        droitDeReponse: z.number().int().min(1).max(4).default(DEBATE_DEFAULTS.droitDeReponse),
+        /** Longest reply, in characters. Cut at the end of a sentence. */
+        maxReplyChars: z.number().int().min(160).max(1500).default(DEBATE_DEFAULTS.maxReplyChars),
+        /** Debates opened per day (UTC), all threads together. */
+        maxPerDay: z.number().int().min(0).default(DEBATE_DEFAULTS.maxPerDay),
+        /** Below this confidence a reply is dropped, and the debate stops there (la trêve). */
+        minConfidence: z.number().min(0).max(100).default(DEBATE_DEFAULTS.minConfidence),
+        /** What a person writes to ask for a debate. Matched without case or accents. */
+        triggers: z.array(z.string().min(3)).default([...DEBATE_DEFAULTS.triggers]),
+        /** The agents may debate on their own, after one of them answered someone at length. */
+        auto: z
+          .object({
+            enabled: z.boolean().default(false),
+            /** What "at length" means, in characters. */
+            minChars: z.number().int().min(0).default(DEBATE_DEFAULTS.autoMinChars),
+          })
+          .strict()
+          .prefault({}),
+      })
+      .strict()
+      .prefault({}),
+
+    /** The look of the avatars written by `npm run avatar`. */
+    avatar: z
+      .object({
+        style: z.enum(AVATAR_STYLES).default("atelier"),
+        /** Accent colour, in words or as a hex code. */
+        accent: z.string().min(1).default("warm gold"),
+      })
+      .strict()
+      .prefault({}),
+
     budget: z
       .object({
         dailyUsd: z.number().positive().default(10),
@@ -205,13 +293,29 @@ const configSchema = z
         disclosure: z
           .string()
           .default("{name} is an AI. Messages addressed to it are sent to Anthropic's API to write its replies."),
+        /** How the founder persona introduces itself when it joins a channel, and on its Home tab. */
+        personaIntro: z
+          .string()
+          .default(
+            "{name} is an AI teammate of {company}. Its way of looking at an idea was modelled on how the founder works. " +
+              "It is not the founder: it gives a view, never a decision, and it reads nothing but the thread it is called in.",
+          ),
+        /** Posted by the founder persona when all it had written was a verdict. */
+        opinionOnly: z.string().default("I can give a view, not a decision: that call belongs to a person."),
+        /** Le mot de la fin: what opens the last line of a debate. */
+        motDeLaFin: z.string().default("To decide:"),
+        /** The last line when the agent wrote none. */
+        motDeLaFinFallback: z.string().default("which of the positions above to follow, and what it changes for the people who will carry it out."),
       })
       .strict()
       .prefault({}),
   })
   .strict();
 
-export type Config = z.infer<typeof configSchema>;
+type ParsedConfig = z.infer<typeof configSchema>;
+
+/** The config once its defaults are settled: every agent has a first name. */
+export type Config = Omit<ParsedConfig, "agent"> & { agent: ParsedConfig["agent"] & { name: string } };
 
 export function parseConfig(raw: unknown): Config {
   const result = configSchema.safeParse(raw);
@@ -221,7 +325,9 @@ export function parseConfig(raw: unknown): Config {
       .join("\n");
     throw new Error(`Invalid agent config:\n${issues}`);
   }
-  return result.data;
+  const { data } = result;
+  const taken = data.persona?.name ? [data.persona.name] : [];
+  return { ...data, agent: { ...data.agent, name: data.agent.name ?? proposePrenom({ prenoms: data.prenoms, taken }) } };
 }
 
 export function loadConfig(file: string): Config {
@@ -237,6 +343,8 @@ export interface Env {
   slackBotToken: string;
   slackAppToken: string;
   slackUserToken?: string;
+  /** The founder persona is a second Slack app, with its own two tokens. */
+  persona?: { slackBotToken: string; slackAppToken: string };
   configFile: string;
   dataDir: string;
   logContent: boolean;
@@ -254,10 +362,17 @@ export function loadEnv(env: NodeJS.ProcessEnv = process.env): Env {
     if (!value.startsWith(prefix)) throw new Error(`${key} should start with "${prefix}".`);
     return value;
   };
+  const hasPersona = Boolean(env.PERSONA_SLACK_BOT_TOKEN || env.PERSONA_SLACK_APP_TOKEN);
   return {
     slackBotToken: required("SLACK_BOT_TOKEN", "xoxb-"),
     slackAppToken: required("SLACK_APP_TOKEN", "xapp-"),
     slackUserToken: env.SLACK_USER_TOKEN || undefined,
+    persona: hasPersona
+      ? {
+          slackBotToken: required("PERSONA_SLACK_BOT_TOKEN", "xoxb-"),
+          slackAppToken: required("PERSONA_SLACK_APP_TOKEN", "xapp-"),
+        }
+      : undefined,
     configFile: env.AGENT_CONFIG || "config/agent.yaml",
     dataDir: env.DATA_DIR || "data",
     logContent: env.LOG_CONTENT === "1",

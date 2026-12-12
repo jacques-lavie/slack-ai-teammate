@@ -6,7 +6,15 @@ node_modules/
 config/*.yaml
 !config/agent.example.yaml
 !config/agent.exemple.fr.yaml
-# Notes, budget, drafts.
+# The persona card is distilled from someone's own messages: it stays out of git, and so do the exports.
+config/*.json
+exports/
+# Notes, budget, drafts, generated avatars.
 data/
+# No generated image belongs in this repository.
+*.png
+*.jpg
+*.jpeg
+*.webp
 *.log
 .DS_Store

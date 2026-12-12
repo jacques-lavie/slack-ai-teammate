@@ -1,8 +1,29 @@
 # slack-ai-teammate
 
-An AI teammate for Slack: a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails.
+An AI teammate for Slack: a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. And, if you want it, a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most.
 
 [Version française](README.md)
+
+An invented thread, at Acme, to show what that looks like:
+
+> **Léa** Idea: we open the customer chat on Sundays. A lot of orders stall that day. LucIA, FlorIAn: débattez-en.
+>
+> **LucIA** [thèse] It holds. Sunday is 18 % of visits, and of the baskets abandoned that day, 4 in 10 were left after a question nobody answered, nearly always about delivery times or returns. I would open the chat from 10 to 6, on a rota.
+>
+> **FlorIAn** [antithèse] A chat open on Sundays is a Sunday closed for someone on the team. Put "answer on Monday before 10" under the questions that keep coming back: the customer wants to know they were read, not that someone is on watch.
+>
+> **LucIA** [synthèse] Conceded: I counted the visits, not the Sundays. Delivery times and returns are answered by a page as well as by a person. I withdraw the rota.\
+> To decide: the page alone, or the page and a trial chat one Sunday a month with volunteers. In the second case, it is for the support team to say whether it wants it.
+
+"Débattez-en" is French for "debate it": it is what a person writes to ask for a debate. LucIA is the business agent: she is the one with the access and the figures. FlorIAn is the founder persona: it has only the thread in front of it, and a way of working. It had one reply left; having nothing to add, it stayed silent, and the thread stops there. Nobody decided in the team's place. More annotated threads are in [`examples/`](examples/README.md).
+
+## Why make agents debate?
+
+- One agent alone gives a plausible answer, and a plausible answer is not discussed: it is followed.
+- Two agents with opposite angles, one holding the figures, the other the founder's eye, bring out the objection before the team has lost a week.
+- The last line of the debate says what is left to decide, and what the choice changes for the people who will carry it out.
+- The caps keep the thread readable: two replies per agent, 420 characters each, silence by default, and no possible loop since the code hands out the turns.
+- The humans always decide. An agent gives a view, never a decision.
 
 ## What it does
 
@@ -10,6 +31,9 @@ An AI teammate for Slack: a first name, a character, a way of writing tuned to t
 - **Tuned to the leader.** You give the MBTI type of the person who leads the team. The code turns it into writing rules: write the way they like to read, and cover what they tend to leave aside. The four letters are never sent to the model, so it cannot quote them.
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
+- **On the team's side.** Every agent carries the same rule: serve the company and the people who work in it, weigh both, and say so when they pull apart. See [Useful, and on the team's side](#useful-and-on-the-teams-side).
+- **The founder's eye, without the founder.** A second, optional agent takes its character from the way the founder writes and works. It gives a view on ideas, has no tools, decides nothing and never speaks in the founder's name. See [Founder persona](#founder-persona).
+- **Short debates.** The two agents can answer each other in a thread: thèse, antithèse, synthèse, then the thread goes back to the people. See [Agent debates](#agent-debates).
 
 It is a single Node process, connected to Slack over Socket Mode (no public URL to expose) and to the Claude API through the official SDK.
 
@@ -48,15 +72,22 @@ You need Node 20 or later, a Slack workspace where you can create an app, and an
 
 The example starts in **listen-only** mode (`behavior.mode: listen`): the agent reads, thinks, and writes what it would have answered to `data/drafts.jsonl` without posting anything. Read a few drafts, adjust the voice, then switch to `on`.
 
+To watch a debate before creating anything, with no Slack and no key:
+
+```bash
+npm run demo:debate
+```
+
 ## The agent's card
 
 | Field | What goes in it |
 |---|---|
-| `name` | A first name. One that hints at what it is works well (AIden, LucIA). |
+| `name` | A first name. By default, a French first name that carries "IA" in capitals (LucIA, FlorIAn): see [The French touch](#the-french-touch). An English one works just as well (AIden). Without `name`, the first free name of the list is used. |
 | `role` | One sentence in the first person: what it does. A narrow role beats a broad one. |
 | `whenToAsk` | One sentence: when to come to it. |
 | `character` | A few words, as a colleague would describe it. |
 | `voice` | In the second person: how it speaks. |
+| `voicePack`, `voiceIntensity` | Optional: a ready-made voice, `french-touch`, at `discret` or `marque` strength. |
 | `examples` | Two to four requests it handles well. They are used in its introduction. |
 | `expertise` | Optional: the domain knowledge it should bring. |
 | `never` | What it never does or comments on. |
@@ -96,6 +127,24 @@ Three notes:
 - `people` gives a style to other team members. It applies when they are the ones asking.
 - MBTI is used here as a shorthand for communication preferences. It is not a validated tool for predicting behaviour, and the agent is told never to mention a profile, a type or a test.
 
+## Useful, and on the team's side
+
+One rule is common to every agent, whatever its card. It is injected as is in every prompt the code builds (the agent's, the persona's, the debate's), and a test fails if one of them goes out without it. The text is in [`src/principle.ts`](src/principle.ts).
+
+- **The company and the people, both, every time.** Facing an idea or a trade-off, the agent weighs the company's interest (margin, customer, deadline) and the interest of each person it lands on (their workload, their time, their autonomy, what they learn from it, the credit for their work).
+- **Say so when the two pull apart.** Never settle it silently for one side.
+- **Leave the team stronger, not dependent.** Show the way when it helps: where the information lives, how to do it again without the agent.
+- **Leave the decision to the person whose job it is,** and the credit to whoever did the work.
+- **Never monitor, rate, rank or compare colleagues, and never lecture.**
+
+What it changes, on the same question:
+
+> **Without the rule.** Yes, move all of support to a reply within the hour: it is what customers ask for.
+>
+> **With it.** For customers, yes. For the team, it is someone on call through every break, and the two pull in opposite directions. It is for Nora, who holds the rota, to say what is sustainable.
+
+In a debate, the last word also says what the decision changes for the people who will carry it out. And a persona card is rejected if it talks about monitoring people, ranking employees or putting them under pressure. A whole thread on this theme: [`examples/04-agency-fast-revisions.md`](examples/04-agency-fast-revisions.md).
+
 ## Access
 
 | Tool | What it does | For whom | Human go-ahead |
@@ -114,6 +163,8 @@ Three notes:
 | MCP servers | Calendar, CRM, database... | Admins by default | Not possible, see below |
 
 Each line can be changed under `access.tools`: `enabled`, `audience` (`everyone` or `admins`) and `approval` (`auto`, `ask` for a confirmation by the requester, `admin` for one by an admin).
+
+This access is the main agent's. The founder persona has none of it, and in a debate neither agent has any tool.
 
 ### Guardrails
 
@@ -137,13 +188,15 @@ Sorting happens first without a model. A message reaches the agent only through 
 
 For the last two routes, the model gives its confidence from 0 to 100 and the code decides: below `minConfidence` (80 by default) nothing is posted, with at most `maxPerHour` unprompted replies per hour and `maxPerThread` per thread. The `ambient` route is off as long as `behavior.ambient.channels` is empty.
 
+Messages from another agent come through none of these routes: they are ignored, like those of any bot.
+
 ## Modes and budget
 
 - `behavior.mode`: `off` (does nothing), `listen` (reads, thinks and drafts; posts nothing, saves no note, joins no channel), `on`.
 - `budget.dailyUsd`: above it, no more model calls until the next day (UTC). The agent says so once per thread, with a fixed sentence. From 80 %, only messages addressed to it are handled.
 - `behavior.maxReplyChars`: 900 by default. The agent is told the limit, and the code cuts at the end of a sentence if it is exceeded.
 
-Cost is estimated from the tokens used and the prices in `model.pricing` (by default those of Claude Opus 5.5). It is an estimate: check the actual bill in the Anthropic console.
+Cost is estimated from the tokens used and the prices in `model.pricing` (by default those of Claude Opus 5.5). It is an estimate: check the actual bill in the Anthropic console. The mode and the budget are shared by the agent, the persona and the debates.
 
 ## Dry run
 
@@ -152,6 +205,285 @@ npm run dry-run -- "Where do we stand on the supplier contract?"
 ```
 
 Prints what the agent would post, without Slack. `--route ambient` simulates a message nobody addressed to it, `--as U0123ABCDEF` a given person, `--config path.yaml` another card. This run calls the API, so it costs a few cents.
+
+## Founder persona
+
+### What it is for
+
+In a small team, many ideas wait for "what the founder will say". The persona is a second agent that brings the founder's way of looking at an idea right away: the question asked first, the simpler version looked for, what it takes to be convinced. The team gets the objection at noon instead of on Thursday, and the founder only settles what deserves settling.
+
+It is not the founder. It has another name (Florian, FlorIAn), it says so, and it decides nothing.
+
+### Building the card from your own exports
+
+1. **Gather messages sent by the founder**, and only those, in an `exports/` folder (ignored by git): chat or e-mail exports as `.txt`, `.md`, `.json` or `.csv`. When an export names the author of each message, `--author` keeps only theirs. At least thirty are needed; a few hundred make a better card.
+2. **Measure, sending nothing.**
+
+   ```bash
+   npm run distill-persona -- --in exports/ --stats-only
+   ```
+
+   Message length, punctuation, share of questions, how a message opens and closes: all of it is computed on your machine.
+3. **See what would go to the model**, without sending it:
+
+   ```bash
+   npm run distill-persona -- --in exports/ --show-request
+   ```
+
+4. **Produce the card.**
+
+   ```bash
+   npm run distill-persona -- --in exports/ --founder Florian
+   ```
+
+   The model receives the figures and a sample of messages in which names, amounts, links, addresses and numbers were masked. It writes the card; the code checks it. A card that fails is not written, and the command exits with an error listing each offending passage.
+5. **Review.** The card is written to `config/persona.json` (ignored by git) with `"reviewed": false`. Read it, edit it, check it, then set `reviewed` to `true`. The agent refuses to start on a card nobody reviewed.
+
+   ```bash
+   npm run lint-persona
+   ```
+
+Other options: `--out` (where to write), `--language French` (language of the card), `--allow Word,Other` (capitalised words that are not private names: a trade term, a tool), `--config` (for the list of first names and the model).
+
+### What the card holds, and what it cannot hold
+
+| Field | Content |
+|---|---|
+| `name` | The agent's first name, settled by the code: the founder's first name written with "IA" when it has one, else a first name in the same format |
+| `strengths` | Working qualities, and only qualities |
+| `reasoning` | How the founder reasons when an idea is put in front of them |
+| `writing` | How they write, described and never quoted |
+| `convictions` | Convictions about the trade, as general principles |
+| `esprit` | The wit: its register, when yes, when never |
+| `francParler` | Plain speaking: how they say no, without detours |
+| `savoirVivre` | Manners: never at someone's expense; `tu`, `vous` or `auto` in French |
+| `bonSens` | Common sense: the simplest version that holds |
+| `artDeVivre` | The art of living: the taste for work well done, for what is pleasant to live with and not only efficient |
+| `style` | The figures measured on your machine, copied by the code |
+| `reviewed` | `true` once a person has read it |
+
+The rules are written in the prompt given to the model, then checked by code ([`src/privacy.ts`](src/privacy.ts), [`src/persona.ts`](src/persona.ts)). The check rejects:
+
+- an e-mail address, a phone number, a link, an amount, a figure, anything shaped like a token;
+- a run of capitalised words that looks like a proper noun, outside the `--allow` list;
+- a name found in the source messages, or six words in a row taken from them: the card describes, it does not quote, and quotation marks are rejected too;
+- a current or dated affair;
+- family, health, personal money, travel (except in `esprit.never`, which says what is never joked about);
+- a flaw, a reservation, a backhanded compliment;
+- the vocabulary of control: monitoring people, ranking employees, putting them under pressure.
+
+The same check runs every time the agent starts. A complete, invented card is in [`examples/persona.example.json`](examples/persona.example.json).
+
+### Plugging it in
+
+The persona is a second Slack app, with its own name and its own token, in the same process as the main agent.
+
+1. Create the app from [`slack-app-manifest.persona.yaml`](slack-app-manifest.persona.yaml). It asks for fewer rights than the first one: read the thread it is called in, reply, and nothing else.
+2. Put its two tokens in `.env`: `PERSONA_SLACK_BOT_TOKEN` and `PERSONA_SLACK_APP_TOKEN`.
+3. Add the `persona` section to `config/agent.yaml` (it is commented out in the examples), then `npm start`.
+
+```yaml
+persona:
+  file: config/persona.json
+  founder: Florian          # only used to tell the agent who it is not
+  pronouns: he
+  maxReplyChars: 600
+  followThreads: true
+  spontaneous:
+    channels: []            # public channels where it may speak on its own; empty: never
+    minConfidence: 85
+    maxPerDay: 3
+    maxPerThread: 1
+```
+
+### Its guardrails
+
+They are written in its prompt, and the most important ones are doubled by code.
+
+- **It is not the founder** and never speaks in the founder's name. Asked what the founder would decide, it answers that only the founder can say.
+- **A view, never a decision.** "It's approved", "that's how we'll do it", "green light" are forbidden to it. The code removes from a reply any sentence that reads as a verdict; if nothing is left, a fixed sentence says so (`messages.opinionOnly`).
+- **It does not hand out tasks** on an authority it does not have.
+- **No tools, no access to data.** It reasons on the thread it is shown: no channels, no files, no search, no memory, no web. The code gives it an empty toolbox, and no setting fills it.
+- **No invented figure.** It only quotes those already in the thread.
+- **The card's wit, held.** Half a line after the information, never about an incident, a person, an unhappy customer or money owed.
+- **The common rule,** like every agent: on the side of the company and of the team at once.
+
+### Three ways to step in
+
+| Route | When | What it does |
+|---|---|---|
+| `mention`, `name`, `dm` | It is mentioned, called by its first name ("FlorIAn, your view?"), or written to directly | It always answers |
+| `thread_follow` | A new message in a thread it already spoke in | It answers if the follow-up is for it, otherwise it stays silent |
+| `spontaneous` | Nobody called it, and the message looks like an idea, a proposal or a decision to make | It stays silent unless its view changes something |
+
+- **The call by name** is recognised without a model: the name at the start of the message, as a form of address, or followed by a question. Talking about it ("I saw FlorIAn's answer") does not call it. When the agent carries the founder's first name, case matters: "FlorIAn" calls the agent, "Florian" talks about the founder.
+- **On its own,** the filter is local first and costs nothing: at least eight words, a turn of phrase that proposes or decides ("what if", "we could", "I propose", "to decide"...), no incident, no code, no message addressed to someone else. The model is only consulted after that, and it can still choose silence. Its confidence must reach `minConfidence` (85), within `maxPerDay` (3) remarks a day and `maxPerThread` (1) per thread.
+- **Never on its own** in a private channel or in a channel shared with another organisation, whatever the setting. And nowhere as long as `spontaneous.channels` is empty.
+
+Examples: [it speaks up on its own](examples/06-on-its-own.md), [it stays silent, and why](examples/07-silence.md), [it declines to decide in the founder's place](examples/03-saas-annual-discount.md).
+
+## Agent debates
+
+When the main agent and the persona are both there, they can debate in a thread. Debates are off by default (`debate.enabled`).
+
+### How a debate starts
+
+- **A person asks for it** by writing "débattez-en" in the thread (or "debate this", or one of the words in `debate.triggers`). The words must open or close the message, or come with an agent's name: "we will debate it tomorrow" starts nothing. If an agent already answered in the thread, its answer is the thèse and the other one follows; otherwise the main agent gives the thèse.
+- **On their own** (`debate.auto.enabled`), after a substantial answer by one of them to someone who asked for it: the other gets one turn. Once per thread, only in a public channel that is not shared, and only in `on` mode.
+
+### The rules
+
+- **Silence by default.** An agent replies only for a serious objection, a fact that changes the conclusion, or a concession that corrects its own recommendation. It must say which of the three and give its confidence; without a reason, or below `minConfidence`, the code drops the reply.
+- **La trêve (the truce).** As soon as an agent is silent, the debate stops.
+- **No courtesy, no summary of what the other just said, no mention of the other.** The code removes the opening compliment and the mentions.
+- **Short.** At most `maxReplyChars` characters (420), cut cleanly at the end of a sentence.
+- **Le droit de réponse (the right of reply).** `droitDeReponse` replies per agent and per thread (2), counted on disk: asking for another debate in the same thread does not reset the count.
+- **Le mot de la fin (the last word).** The last reply an agent is allowed ends with one line, "To decide: ...", which says what the humans have to decide and what it changes for the people who will carry it out. If the model forgets it, the code writes a fixed line.
+- **A daily cap** (`maxPerDay`, 6), and the shared budget.
+- **No tools.** In a debate, each agent reasons on what is written in the thread. The figures come from the answer that opened the debate.
+- **The persona remains a view**: its verdicts are removed here as elsewhere.
+
+### Why a loop is impossible
+
+Turns are queued by the code, never by Slack. After the reply posted by one agent, the code calls the other, in a loop bounded by `2 × droitDeReponse`. Messages posted by an agent do come back from Slack as events, but bot events stay ignored everywhere: they start neither a reply nor a debate. Whatever the models write, "débattez-en" included, the number of replies cannot exceed the cap. One debate at a time per thread.
+
+### A debate in four replies
+
+This is the scene `npm run demo:debate` replays, as the code renders it.
+
+> **Léa** Idea: we promise free next-day delivery on every order. The two shops we get compared to already do. @LucIA, what do you think?
+>
+> **LucIA** [thèse · 1/2] Worth doing. Over the last 90 days, 38 % of abandoned baskets were left at the delivery step, and the carrier's next-day option adds 1.90 per parcel. I would switch it on for every order and watch conversion for a month.
+>
+> **Léa** Débattez-en.
+>
+> **FlorIAn** [antithèse · 1/2] Promising it on every order means the packing bench runs until the last pick-up every evening, for parcels nobody was waiting for. Offer it above a basket threshold, with an early-afternoon cut-off: customers in a hurry get their speed, and the bench keeps its evenings. A promise that depends on someone staying late is a rota, not a promise.
+>
+> **LucIA** [synthèse · 2/2] Conceded: I priced the carrier, not the bench. With a threshold and a cut-off, the fast option stays where it converts, and the 1.90 is only paid on baskets that can carry it. I withdraw "every order". The month of observation still stands, on the narrower offer.\
+> To decide: the basket threshold and the cut-off hour. It changes the afternoon rota of the packing bench, not its evenings.
+>
+> **FlorIAn** [synthèse · 2/2] One thing the thread does not say yet: who runs the bench. The cut-off only holds if that person sets it, since they know when the last pick-up really leaves.\
+> To decide: who sets the cut-off hour, before anyone sets the threshold. The bench should hear it from the person who decides, not from the product page.
+
+Four replies, and the thread goes back to the people. In the demo's script, FlorIAn opened with a compliment and closed with a mention, LucIA ran past the permitted length, and a fifth reply was ready: the code removed the first two, cut the third at the end of a sentence, and never asked for the last. The labels in square brackets are added here for the reader.
+
+### Settings
+
+```yaml
+debate:
+  enabled: true
+  droitDeReponse: 2      # replies per agent and per thread (1 to 4)
+  maxReplyChars: 420     # beyond it, cut at the end of a sentence
+  maxPerDay: 6           # debates opened per day
+  minConfidence: 75      # below it, the reply is dropped and the debate stops
+  triggers: ["débattez-en", "débattez", "debate this", "debate it"]
+  auto:
+    enabled: false       # debate on their own after a substantial answer
+    minChars: 280        # what a substantial answer is
+```
+
+The defaults are named constants in [`src/debate.ts`](src/debate.ts) (`DEBATE_DEFAULTS`). The label of the last word is set in `messages.motDeLaFin`.
+
+### Rehearsing a debate without posting anything
+
+```bash
+npm run debate-dry-run -- "We should offer free delivery on every order."
+```
+
+Prints what each agent would say, reply by reply, with the reason given, the confidence, the length and the way the debate ends. Nothing is posted or counted. `--thread thread.txt` starts from an existing thread (one "Name: message" line per message), `--first persona` gives the thèse to the persona, `--prompt` prints each agent's debate prompt without calling the API. Without `--prompt`, this run calls the API.
+
+In `listen` mode, a debate asked for in Slack is drafted the same way to `data/drafts.jsonl`, and nothing is posted.
+
+```bash
+npm run demo:debate
+```
+
+replays the scene above with a scripted model: no Slack, no key, no network. The debate code is the real one. Add `-- --fr` for the French version.
+
+## The French touch
+
+This repository takes a side: the agents have wit, and the vocabulary of the debate comes from the French school essay, the dissertation, which goes thèse, antithèse, synthèse. None of it is compulsory.
+
+### The voice
+
+```yaml
+agent:
+  voicePack: french-touch
+  voiceIntensity: discret   # discret (understated) | marque (pronounced)
+```
+
+The voice pack is added to the card's `voice` (and is set separately for the persona, under `persona`). It asks for short replies, a sense of the well-turned phrase, a hint of irony aimed at plans and jargon and never at a person, plain speaking, common sense, and now and then an image from everyday life in France: the morning coffee, the market, the bistro, the lunch break nobody touches. It forbids the heavy cliché (no beret, no baguette, no landmark, no accent written out) and forced franglais: the agent writes whole sentences in the language of the person it answers. At `discret`, the reader notices good writing, not a theme; at `marque`, the voice is recognisable, with one image or one formula per reply at most. Like the rest of the voice, it steps back on an urgent or delicate subject. The text is in [`src/voice.ts`](src/voice.ts).
+
+### Thèse, antithèse, synthèse
+
+> **Hugo** We could replace the Monday meeting with a written report. Débattez-en.
+>
+> **LucIA** [thèse] Yes. The Monday meeting takes an hour for eight people, and the last three were mostly spent reading aloud what was already in the thread. A written report on Friday, and Monday morning given back to everyone.
+>
+> **FlorIAn** [antithèse] Writing replaces the information, not the coffee. Keep a quarter of an hour, standing, for what is stuck: that is where you learn what nobody writes down.
+>
+> **LucIA** [synthèse] Conceded: I was removing the meeting, and with it the one moment people talk to each other. Written report on Friday, a quarter of an hour standing on Monday.\
+> To decide: who writes the report, and whether it rotates. It is one more task for that person, and three quarters of an hour less for everyone.
+
+### First names
+
+By default, an agent with no `name` gets a French first name that carries "IA" (French for "AI"), written in capitals: LucIA, CélIA, ArIAne, FlorIAn, DorIAn... The list is a documented constant, `PRENOMS_FRANCAIS`, in [`src/prenoms.ts`](src/prenoms.ts). The name says what the agent is without a robot emoji, and it still sounds like a colleague's. The persona takes the founder's first name when it lends itself to it (Florian gives FlorIAn), else the one the model proposes if it has this format, else the first free name of the list. The generation prompt asks for this format, and the code checks it.
+
+To change language, give your own list:
+
+```yaml
+prenoms: [AIden, AIlsa, AIsha, CAItlin]
+```
+
+### A short glossary
+
+Identifiers in the code are ASCII, with an English comment next to each French term.
+
+| Term | In the code | What it is |
+|---|---|---|
+| la thèse (the thesis) | `these` | The first position on the idea |
+| l'antithèse (the antithesis) | `antithese` | The objection, or the fact that changes the conclusion |
+| la synthèse (the synthesis) | `synthese` | An agent's last reply, which closes on the last word |
+| la réplique (the reply, as on stage) | `Replique` | One turn in a debate |
+| le droit de réponse (the right of reply) | `droitDeReponse` | How many replies each agent gets per thread |
+| le mot de la fin (the last word) | `motDeLaFin` | The "To decide: ..." line |
+| la trêve (the truce) | `treve` | The end of the debate as soon as an agent has nothing to add |
+| le salon (the drawing room) | `Salon` | The thread where the debate takes place |
+| "débattez-en" (debate it) | `triggers` | What a person writes to ask for a debate |
+| l'esprit (wit) | `esprit` | The card's humour: register, when yes, when never |
+| le franc-parler (plain speaking) | `francParler` | Saying no without detours |
+| le savoir-vivre (manners) | `savoirVivre` | Consideration: never at someone's expense |
+| le bon sens (common sense) | `bonSens` | The simplest version that holds |
+| l'art de vivre (the art of living) | `artDeVivre` | What makes a thing pleasant to live with, not only efficient |
+| le sens de la formule (a way with words) | `voicePack` | The right sentence, the one people repeat at the coffee machine |
+| discret, marqué (understated, pronounced) | `voiceIntensity` | The two strengths of the voice (`discret`, `marque`) |
+| les prénoms (first names) | `prenoms` | The list the code takes a first name from |
+| "À trancher :" (to be settled) | `messages.motDeLaFin` | The French label of the last word, in the French example config |
+
+## Avatars
+
+```bash
+npm run avatar
+```
+
+composes the image prompt from the agent's card: its first name, its gender (`pronouns`), two or three traits taken from `character`, an accent colour.
+
+| Option | Effect |
+|---|---|
+| `--persona` | The founder persona's avatar instead of the agent's |
+| `--style atelier` | `atelier` (default), `studio` or `ligne-claire` |
+| `--accent "deep teal"` | The accent colour, in words or as a hex code |
+| `--traits "calm, quick"` | The traits, instead of those of the card |
+| `--photo portrait.jpg` | Start from a supplied photograph and keep the likeness |
+| `--out data/avatars/lucia.png` | Where to write the image |
+| `--prompt` | Print the prompt and stop |
+
+- **The look, always the same:** half human, half android, elegant and understated. On one side of the face, the temple, the jaw and the neck are brushed graphite metal and ivory ceramic panels separated by fine gold lines, and the iris on that side glows faintly. Tight head-and-shoulders framing, readable as a chat thumbnail, plain very dark background, golden backlight.
+- **The default style, `atelier`:** a semi-realistic portrait painted by hand, visible brushstrokes, light in angular flat planes, lightly inked contours, a warm palette on a night background, gold accents in the manner of Art Nouveau, realistic proportions. `studio` gives an editorial photograph, `ligne-claire` a clear-line drawing with flat colour fills. The styles are described in our own words: the prompt names no work, no studio and no artist, and a test checks it.
+- **The image provider is interchangeable.** The default implementation calls OpenAI's Images API, and only if `OPENAI_API_KEY` is set: it then writes a square 1024 × 1024 PNG under `data/avatars/`. Without a key, the command prints the prompt, to paste in the tool of your choice. `AVATAR_PROVIDER` and `AVATAR_IMAGE_MODEL` change the provider or the model; a provider is a function of a few lines in [`src/avatar.ts`](src/avatar.ts).
+- **No image ships with this repository,** and git ignores the ones you generate. A photograph given with `--photo` is sent to the image provider: only give your own, or that of a person who agrees.
+
+Defaults in the config: `avatar.style` and `avatar.accent`.
 
 ## Adding access
 
@@ -173,18 +505,23 @@ For a service that already exposes an MCP server, a few lines of configuration a
 An agent is one Slack app, one config file and one process. To run several, each with its own role and character:
 
 ```bash
-AGENT_CONFIG=config/aiden.yaml DATA_DIR=data/aiden npm start
+AGENT_CONFIG=config/lucia.yaml DATA_DIR=data/lucia npm start
 ```
 
 Give them roles that do not overlap, and say in `whenToAsk` when to go to the other one.
 
+The founder persona is the exception: it runs in the same process as the agent whose config declares it, because that process is what hands out the turns of a debate. Two agents started separately ignore each other, as they ignore every bot, and do not debate.
+
 ## Where the data goes
 
 - Messages addressed to the agent, the context it reads to answer, and attached images are sent to Anthropic's API.
-- Notes, the spending counter and drafts stay on your machine, under `data/`.
+- The persona and the debates only send the thread they take place in, with no file and no image.
+- Notes, the spending counter, the debate counters and drafts stay on your machine, under `data/`.
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.
-- The app's Home tab tells team members that the agent is an AI and where their messages go. Tell them yourself as well, and check what your legal framework requires before opening broad read access.
+- **Persona card.** The exports do not leave your machine, and the statistics are computed there. What goes to Anthropic's API: those figures, and a sample of at most 300 messages in which names, amounts, links, addresses and numbers were masked. The masking is automatic and does not replace your judgement: `--show-request` shows exactly what would be sent, and nothing obliges you to include an export. `exports/` and `config/persona.json` are ignored by git.
+- **Avatars.** The image prompt, and the photograph if you give one, are sent to the image provider, and only if its key is set.
+- The app's Home tab tells team members that the agent is an AI and where their messages go. The persona's also says that it is not the founder. Tell them yourself as well, and check what your legal framework requires before opening broad read access.
 
 ## Limits
 
@@ -193,6 +530,11 @@ Give them roles that do not overlap, and say in `whenToAsk` when to go to the ot
 - Pending go-ahead requests are lost if the process restarts.
 - Only text files and images are read. No PDF.
 - When the model declines a request, the API may hand it to a fallback model (`model.fallbacks`). That fallback is billed at its own rate, which the budget estimate does not distinguish.
+- A persona describes a way of working. It knows nothing of what the founder thinks about a given matter, and its card is worth what the source messages and the review that followed are worth.
+- The privacy check on the card spots shapes (capitals, digits, turns of phrase). It reports too much rather than too little, and it does not replace the review.
+- The "looks like an idea" filter knows French and English. In another language, the persona only steps in when called.
+- In a debate, no agent can go and check a figure: for that, ask the main agent outside the debate.
+- A debate takes place between two agents, in a channel. Not in a direct message.
 
 ## Tests
 
@@ -204,7 +546,7 @@ npm test
 npm run typecheck
 ```
 
-The tests run without Slack or an API key: Slack is simulated, and the SDK's tool loop talks to a fake local server.
+The tests run without Slack or an API key: Slack is simulated, the model is simulated, and the SDK's tool loop talks to a fake local server. Among other things they cover the privacy check on the card, the "looks like an idea" filter, the call by name, the caps and the turn order of a debate, the impossibility of a loop, the sentence cut, the presence of the common rule in every prompt, the format of the first names and the image prompt.
 
 ## License
 

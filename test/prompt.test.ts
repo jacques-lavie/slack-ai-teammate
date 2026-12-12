@@ -51,8 +51,8 @@ test("no leader profile, no leader section", () => {
 });
 
 test("scope decides whether the style is the house style or reserved for the leader", () => {
-  const everyone = buildSystemPrompt(makeConfig({ leader: { mbti: "INTJ", scope: "everyone" } }), caps);
-  const leaderOnly = buildSystemPrompt(makeConfig({ leader: { mbti: "INTJ", scope: "leader" } }), caps);
+  const everyone = buildSystemPrompt(makeConfig({ leader: { mbti: "ISFJ", scope: "everyone" } }), caps);
+  const leaderOnly = buildSystemPrompt(makeConfig({ leader: { mbti: "ISFJ", scope: "leader" } }), caps);
   assert.match(everyone, /it is the house style/);
   assert.match(leaderOnly, /only when you are answering that person/);
 });
@@ -63,7 +63,7 @@ test("leader notes take precedence over the type", () => {
 });
 
 test("the system prompt is stable, so it can be cached", () => {
-  const config = makeConfig({ leader: { mbti: "ENTP" } });
+  const config = makeConfig({ leader: { mbti: "ENFJ" } });
   assert.equal(buildSystemPrompt(config, caps), buildSystemPrompt(config, caps));
   assert.ok(!/\d{4}-\d{2}-\d{2}/.test(buildSystemPrompt(config, caps)), "no date in the system prompt");
 });

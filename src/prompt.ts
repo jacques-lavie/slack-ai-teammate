@@ -1,7 +1,9 @@
 import type { Config } from "./config.js";
 import { frameFor, renderFrame } from "./mbti.js";
 import type { Note } from "./memory.js";
+import { TEAM_PRINCIPLE } from "./principle.js";
 import type { Route } from "./router.js";
+import { voicePackLines } from "./voice.js";
 
 const NEVER_NAME_IT =
   "This describes a way of working, it is not a label. Never mention it, never name a personality " +
@@ -34,12 +36,11 @@ function leaderSection(config: Config): string | undefined {
 }
 
 /**
- * The system prompt. It depends only on the config, so it is identical from one message
- * to the next and can be cached. Everything that changes (date, channel, who is asking,
- * notes) goes in the user turn.
+ * Who the agent is: its card, its voice, the people it writes for. This is the part of the
+ * system prompt that a debate keeps, with the rules of the debate in place of the rest.
  */
-export function buildSystemPrompt(config: Config, capabilities: { search: boolean; web: boolean; mcp: string[] }): string {
-  const { agent, company, behavior } = config;
+export function buildIdentity(config: Config): string {
+  const { agent, company } = config;
   const sections: string[] = [];
 
   sections.push(
@@ -71,6 +72,7 @@ export function buildSystemPrompt(config: Config, capabilities: { search: boolea
       "# Your voice",
       `Character: ${agent.character.trim()}`,
       agent.voice.trim(),
+      ...voicePackLines(agent.voicePack, agent.voiceIntensity),
       "Rules for the voice, which always come after being right and being useful:",
       "- The information comes first, in few words. The voice is a light touch on top of it.",
       "- At most one touch of character per message, and none when the subject is urgent or delicate: " +
@@ -83,6 +85,18 @@ export function buildSystemPrompt(config: Config, capabilities: { search: boolea
 
   const leader = leaderSection(config);
   if (leader) sections.push(leader);
+
+  return sections.join("\n\n");
+}
+
+/**
+ * The system prompt. It depends only on the config, so it is identical from one message
+ * to the next and can be cached. Everything that changes (date, channel, who is asking,
+ * notes) goes in the user turn.
+ */
+export function buildSystemPrompt(config: Config, capabilities: { search: boolean; web: boolean; mcp: string[] }): string {
+  const { agent, behavior } = config;
+  const sections: string[] = [buildIdentity(config), TEAM_PRINCIPLE];
 
   sections.push(
     [
@@ -187,9 +201,9 @@ export interface TurnInput {
 }
 
 /** Profile fields are free text: keep them from breaking out of an attribute. */
-const attr = (value: string): string => value.replace(/["<>\n]/g, " ").trim();
+export const attr = (value: string): string => value.replace(/["<>\n]/g, " ").trim();
 
-function formatNow(now: Date, timezone: string): string {
+export function formatNow(now: Date, timezone: string): string {
   const fmt = new Intl.DateTimeFormat("en-GB", {
     timeZone: timezone,
     weekday: "long",

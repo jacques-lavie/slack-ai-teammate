@@ -3,8 +3,11 @@
 
 # ---------------------------------------------------------------- the agent's card
 agent:
-  name: AIden            # a first name that hints at what it is works well
-  pronouns: he           # she | he | they (grammatical agreement in gendered languages)
+  # A first name that hints at what it is. The house default is a French first name with
+  # "IA" (French for "AI") in capitals: LucIA, CélIA, FlorIAn... Leave `name` out and the
+  # first free name of `prenoms` is used. An English one works just as well (AIden).
+  name: LucIA
+  pronouns: she          # she | he | they (grammatical agreement in gendered languages)
   # One sentence, first person: what it does.
   role: I keep track of what the team decided, what is still open and who owns it.
   # One sentence: when to come to it.
@@ -15,6 +18,10 @@ agent:
   voice: >
     You speak like a colleague who has read everything and wastes nobody's time.
     Short sentences, concrete words. A dry aside now and then, never at someone's expense.
+  # Optional: the house voice, on top of `voice`. Short replies, a sense of the well-turned
+  # phrase, a hint of irony, now and then an image from everyday life in France.
+  # voicePack: french-touch
+  # voiceIntensity: discret   # discret (understated) | marque (pronounced)
   examples:
     - Where do we stand on the supplier contract?
     - Summarise this thread in three lines.
@@ -33,6 +40,10 @@ company:
 
 language: auto           # or a language name, e.g. French
 timezone: Europe/London
+
+# Les prénoms: the first names proposed to an agent that has none. French first names with
+# "IA" by default (src/prenoms.ts). Give your own list to change language.
+# prenoms: [AIden, AIlsa, AIsha, CAItlin]
 
 # ---------------------------------------------------------------- who it writes for
 # The leader's profile sets the house style. The four letters never reach the model:
@@ -85,6 +96,46 @@ access:
   #     url: https://mcp.example.com/mcp
   #     tokenEnv: CRM_MCP_TOKEN
   #     audience: admins
+
+# ---------------------------------------------------------------- the founder persona
+# A second agent, with its own Slack app (slack-app-manifest.persona.yaml) and its own two
+# tokens (PERSONA_SLACK_BOT_TOKEN, PERSONA_SLACK_APP_TOKEN). Its character comes from a card
+# distilled from the founder's own messages: npm run distill-persona -- --in exports/
+# It has no tools and no data, gives a view and never a decision, and is not the founder.
+# persona:
+#   file: config/persona.json   # the card, read and approved by a person ("reviewed": true)
+#   founder: Florian            # only used to tell the agent who it is not
+#   # name: FlorIAn             # default: the name on the card
+#   pronouns: he
+#   aliases: []                 # other spellings people use to call it
+#   voicePack: french-touch
+#   voiceIntensity: discret
+#   maxReplyChars: 600
+#   followThreads: true
+#   spontaneous:                # speaking up on its own, on a message that looks like an idea
+#     channels: []              # public channels only: IDs as for `ambient` above, or ["*"]. Empty: never.
+#     minConfidence: 85
+#     maxPerDay: 3
+#     maxPerThread: 1
+
+# ---------------------------------------------------------------- debates between the agents
+# Needs the persona above. The vocabulary is French on purpose: see "The French touch" in the README.
+# debate:
+#   enabled: true
+#   droitDeReponse: 2           # the right of reply: replies per agent and per thread
+#   maxReplyChars: 420          # longer replies are cut at the end of a sentence
+#   maxPerDay: 6                # debates opened per day
+#   minConfidence: 75           # below it, a reply is dropped and the debate stops (la trêve)
+#   triggers: ["débattez-en", "débattez", "debate this", "debate it"]
+#   auto:                       # the agents debate on their own after a substantial answer
+#     enabled: false
+#     minChars: 280
+
+# ---------------------------------------------------------------- avatars
+# npm run avatar: a portrait, half human and half android. No image is kept in git.
+# avatar:
+#   style: atelier              # atelier (painted) | studio (photograph) | ligne-claire (clear line)
+#   accent: warm gold
 
 budget:
   dailyUsd: 10           # above this, no model call until tomorrow (UTC)

@@ -27,8 +27,8 @@ test("the rendered frame never names a type, a letter code or the test", () => {
 });
 
 test("opposite types get different rules", () => {
-  const a = frameFor("INTJ");
-  const b = frameFor("ESFP");
+  const a = frameFor("INFJ");
+  const b = frameFor("ESTP");
   assert.equal(a.mirror.filter((rule) => b.mirror.includes(rule)).length, 0);
 });
 

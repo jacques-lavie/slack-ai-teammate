@@ -6,7 +6,12 @@ import { createAgentRunner } from "./agent.js";
 import { APPROVE_ACTION, Approvals, DECLINE_ACTION } from "./approvals.js";
 import { Budget } from "./budget.js";
 import { loadConfig, loadDotEnv, loadEnv } from "./config.js";
+import { claimed, Debate, type Debater } from "./debate.js";
+import { buildPersonaIdentity, enforceOpinionOnly, isCalledByName, PersonaAgent, sharesFounderName } from "./founder.js";
+import { DailyCap } from "./humanize.js";
 import { Memory, type Note } from "./memory.js";
+import { loadPersona } from "./persona.js";
+import { buildIdentity } from "./prompt.js";
 import type { IncomingMessage, SlackFileRef } from "./router.js";
 import { SlackDirectory, Visibility } from "./slack.js";
 import { JsonStore } from "./store.js";
@@ -73,6 +78,90 @@ async function main(): Promise<void> {
 
   const dir = new SlackDirectory(app.client, identity.url);
   const approvals = new Approvals(app.client, config.messages);
+  // One budget and one model client for every agent of the process.
+  const budget = new Budget(
+    new JsonStore<Record<string, number>>(path.join(env.dataDir, "budget.json"), () => ({})),
+    config.budget.dailyUsd,
+    config.budget.addressedOnlyAt,
+  );
+  // Credentials come from the environment: ANTHROPIC_API_KEY, or an `ant auth login` profile.
+  const runAgent = createAgentRunner(new Anthropic());
+  const daily = new DailyCap(
+    new JsonStore<Record<string, Record<string, number>>>(path.join(env.dataDir, "daily.json"), () => ({})),
+  );
+
+  // Optional: the founder persona, a second Slack app in the same process. The two agents
+  // run side by side so that their turns in a debate are queued by this code, never by Slack.
+  let personaApp: InstanceType<typeof App> | undefined;
+  let persona: PersonaAgent | undefined;
+  let debate: Debate | undefined;
+  let personaBotId: string | undefined;
+  let personaNames: string[] = [];
+  // The agent may bear the founder's own first name: then only its exact spelling calls it.
+  let personaExact = false;
+  const hold: { debate?: Debate } = {};
+  if (config.persona) {
+    if (!env.persona) {
+      throw new Error("The config has a `persona` section: set PERSONA_SLACK_BOT_TOKEN and PERSONA_SLACK_APP_TOKEN.");
+    }
+    const card = loadPersona(path.resolve(config.persona.file));
+    personaApp = new App({
+      token: env.persona.slackBotToken,
+      appToken: env.persona.slackAppToken,
+      socketMode: true,
+      logLevel: LogLevel.WARN,
+    });
+    const personaIdentity = await personaApp.client.auth.test();
+    if (!personaIdentity.user_id || !personaIdentity.url) throw new Error("Slack auth.test returned no identity for the persona.");
+    personaBotId = personaIdentity.user_id;
+    if (personaBotId === botUserId) throw new Error("The persona needs its own Slack app: both tokens belong to the same bot.");
+    const mainNames = [config.agent.name];
+    personaExact = sharesFounderName(config, card);
+    persona = new PersonaAgent({
+      config,
+      card,
+      slack: personaApp.client,
+      botUserId: personaBotId,
+      dir: new SlackDirectory(personaApp.client, personaIdentity.url),
+      budget,
+      threads: new JsonStore<string[]>(path.join(env.dataDir, "persona-threads.json"), () => []),
+      daily,
+      runAgent,
+      dataDir: env.dataDir,
+      logContent: env.logContent,
+      siblings: [botUserId],
+      calledElsewhere: (msg) => msg.text.includes(`<@${botUserId}>`) || isCalledByName(msg.text, mainNames),
+      onReply: (reply) => void hold.debate?.afterReply(reply),
+    });
+    personaNames = [persona.name, ...config.persona.aliases];
+
+    if (config.debate.enabled) {
+      const debaters: Debater[] = [
+        { name: config.agent.name, botUserId, identity: buildIdentity(config), slack: app.client },
+        {
+          name: persona.name,
+          botUserId: personaBotId,
+          identity: buildPersonaIdentity(config, card),
+          slack: personaApp.client,
+          // A view, never a decision: the rule holds in a debate too.
+          guard: (text) => enforceOpinionOnly(text).text,
+        },
+      ];
+      debate = new Debate({
+        config,
+        debaters,
+        runAgent,
+        budget,
+        salons: new JsonStore<Record<string, Record<string, number>>>(path.join(env.dataDir, "salons.json"), () => ({})),
+        daily,
+        dir,
+        dataDir: env.dataDir,
+        logContent: env.logContent,
+      });
+      hold.debate = debate;
+    }
+  }
+
   const teammate = new Teammate({
     config,
     slack: app.client,
@@ -86,28 +175,58 @@ async function main(): Promise<void> {
       allowSharedChannels: config.behavior.allowSharedChannels,
     }),
     memory: new Memory(new JsonStore<Note[]>(path.join(env.dataDir, "notes.json"), () => [])),
-    budget: new Budget(
-      new JsonStore<Record<string, number>>(path.join(env.dataDir, "budget.json"), () => ({})),
-      config.budget.dailyUsd,
-      config.budget.addressedOnlyAt,
-    ),
+    budget,
     approvals,
     threads: new JsonStore<string[]>(path.join(env.dataDir, "threads.json"), () => []),
-    // Credentials come from the environment: ANTHROPIC_API_KEY, or an `ant auth login` profile.
-    runAgent: createAgentRunner(new Anthropic()),
+    runAgent,
     dataDir: env.dataDir,
     logContent: env.logContent,
+    siblings: personaBotId ? [personaBotId] : [],
+    calledElsewhere: personaBotId
+      ? (msg) => msg.text.includes(`<@${personaBotId}>`) || isCalledByName(msg.text, personaNames, { exactCase: personaExact })
+      : undefined,
+    onReply: (reply) => void hold.debate?.afterReply(reply),
   });
 
+  // A request for a debate ("débattez-en") is taken by the debate; everything else goes to
+  // the agent. Messages written by bots, the other agent included, start nothing in either.
+  const dispatch = async (event: unknown, agent: { handle: (msg: IncomingMessage) => Promise<unknown> }): Promise<void> => {
+    const msg = toIncoming(event as Record<string, unknown>);
+    if (!msg) return;
+    if (debate && claimed(await debate.onMessage(msg))) return;
+    await agent.handle(msg);
+  };
+
   // A mention in a channel arrives twice (app_mention and message): the pipeline dedupes.
-  app.event("app_mention", async ({ event }) => {
-    const msg = toIncoming(event as unknown as Record<string, unknown>);
-    if (msg) await teammate.handle(msg);
-  });
-  app.event("message", async ({ event }) => {
-    const msg = toIncoming(event as unknown as Record<string, unknown>);
-    if (msg) await teammate.handle(msg);
-  });
+  app.event("app_mention", ({ event }) => dispatch(event, teammate));
+  app.event("message", ({ event }) => dispatch(event, teammate));
+
+  if (personaApp && persona && personaBotId) {
+    const self = persona;
+    const selfId = personaBotId;
+    personaApp.event("app_mention", ({ event }) => dispatch(event, self));
+    personaApp.event("message", ({ event }) => dispatch(event, self));
+    personaApp.event("member_joined_channel", async ({ event, client }) => {
+      if (event.user !== selfId) return;
+      if (config.behavior.mode !== "on" || !config.behavior.introduceOnJoin) return;
+      if (config.access.denyChannels.includes(event.channel)) return;
+      await client.chat.postMessage({ channel: event.channel, text: self.introduction() });
+    });
+    personaApp.event("app_home_opened", async ({ event, client }) => {
+      if (event.tab !== "home") return;
+      await client.views.publish({
+        user_id: event.user,
+        view: {
+          type: "home",
+          blocks: [
+            { type: "header", text: { type: "plain_text", text: self.name } },
+            { type: "section", text: { type: "mrkdwn", text: self.introduction() } },
+            { type: "context", elements: [{ type: "mrkdwn", text: config.messages.disclosure.replace("{name}", self.name) }] },
+          ],
+        },
+      });
+    });
+  }
 
   // Introduce itself once when it is added to a channel.
   app.event("member_joined_channel", async ({ event, client }) => {
@@ -153,11 +272,14 @@ async function main(): Promise<void> {
   }
 
   await app.start();
+  await personaApp?.start();
   console.log(
     JSON.stringify({
       at: new Date().toISOString(),
       event: "started",
       agent: config.agent.name,
+      ...(persona ? { persona: persona.name } : {}),
+      debate: Boolean(debate),
       mode: config.behavior.mode,
       model: config.model.id,
       search: Boolean(userSlack),
@@ -166,6 +288,7 @@ async function main(): Promise<void> {
 
   const stop = async (): Promise<void> => {
     await app.stop();
+    await personaApp?.stop();
     process.exit(0);
   };
   process.on("SIGINT", () => void stop());

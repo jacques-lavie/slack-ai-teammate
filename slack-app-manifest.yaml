@@ -1,7 +1,7 @@
 # Create the Slack app from this file: api.slack.com/apps > Create New App > From a manifest.
 # Rename the app and the bot to your agent's first name.
 display_information:
-  name: AIden
+  name: LucIA
   description: AI teammate. Mention me or send me a message.
   background_color: "#1f2937"
 features:
@@ -10,7 +10,7 @@ features:
     messages_tab_enabled: true
     messages_tab_read_only_enabled: false
   bot_user:
-    display_name: AIden
+    display_name: LucIA
     always_online: true
 oauth_config:
   scopes:
