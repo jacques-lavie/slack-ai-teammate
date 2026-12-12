@@ -1,7 +1,7 @@
 {
   "name": "slack-ai-teammate",
   "version": "0.1.0",
-  "description": "A humanized AI teammate for Slack: a name, a character, a voice tuned to the leader's MBTI profile, broad but guarded access to tools, a founder persona, and short debates between agents.",
+  "description": "A humanized AI teammate for Slack: a name, a character, empathy by default, a voice tuned to the leader's MBTI profile, guarded access to tools, a founder persona, short debates between agents, and thirteen ready-made agents to hire.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -17,6 +17,7 @@
     "debate-dry-run": "tsx scripts/debate-dry-run.ts",
     "demo:debate": "tsx scripts/demo-debate.ts",
     "avatar": "tsx scripts/generate-avatar.ts",
+    "archetype": "tsx scripts/archetype.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"
   },

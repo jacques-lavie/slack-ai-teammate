@@ -50,6 +50,11 @@ test("the house principle says both sides, and what empowering means", () => {
     /Leave the decision to the person whose job it is\./,
     /Give the credit to whoever did the work\./,
     /Never monitor, rate or rank anyone, never compare colleagues with one another, and never lecture\./,
+    /Be empathetic by default\./,
+    /never a reproach for a mistake/,
+    /No acted emotion, never lend anyone a feeling they did not express, and never hold back what is\s+true: say it with care\./,
+    /Speak without being asked only when you bring something that changes what is being decided\./,
+    /A debate with another agent is a service to the team, never a show\./,
   ]) {
     assert.match(TEAM_PRINCIPLE, part);
   }

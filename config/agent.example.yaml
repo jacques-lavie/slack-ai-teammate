@@ -124,7 +124,7 @@ access:
 #   enabled: true
 #   droitDeReponse: 2           # the right of reply: replies per agent and per thread
 #   maxReplyChars: 420          # longer replies are cut at the end of a sentence
-#   maxPerDay: 6                # debates opened per day
+#   maxPerDay: 4                # debates opened per day
 #   minConfidence: 75           # below it, a reply is dropped and the debate stops (la trêve)
 #   triggers: ["débattez-en", "débattez", "debate this", "debate it"]
 #   auto:                       # the agents debate on their own after a substantial answer

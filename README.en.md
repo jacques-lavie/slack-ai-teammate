@@ -2,6 +2,8 @@
 
 An AI teammate for Slack: a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. And, if you want it, a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most.
 
+**Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
+
 [Version française](README.md)
 
 An invented thread, at Acme, to show what that looks like:
@@ -31,6 +33,8 @@ An invented thread, at Acme, to show what that looks like:
 - **Tuned to the leader.** You give the MBTI type of the person who leads the team. The code turns it into writing rules: write the way they like to read, and cover what they tend to leave aside. The four letters are never sent to the model, so it cannot quote them.
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
+- **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
+- **Thirteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
 - **On the team's side.** Every agent carries the same rule: serve the company and the people who work in it, weigh both, and say so when they pull apart. See [Useful, and on the team's side](#useful-and-on-the-teams-side).
 - **The founder's eye, without the founder.** A second, optional agent takes its character from the way the founder writes and works. It gives a view on ideas, has no tools, decides nothing and never speaks in the founder's name. See [Founder persona](#founder-persona).
 - **Short debates.** The two agents can answer each other in a thread: thèse, antithèse, synthèse, then the thread goes back to the people. See [Agent debates](#agent-debates).
@@ -136,6 +140,9 @@ One rule is common to every agent, whatever its card. It is injected as is in ev
 - **Leave the team stronger, not dependent.** Show the way when it helps: where the information lives, how to do it again without the agent.
 - **Leave the decision to the person whose job it is,** and the credit to whoever did the work.
 - **Never monitor, rate, rank or compare colleagues, and never lecture.**
+- **Empathetic by default.** Before it answers, the agent reads in the message the state of the person (in a hurry, worried, tired, annoyed, pleased with their work) and answers what they need now. That empathy shows in the tone, the order and what it spares them, not in stock phrases: no acted emotion, no feeling lent to someone who did not express it, and the truth told all the same, with care.
+- **Speak without being asked only when it changes the decision.** A colleague who comments on everything stops being read.
+- **Debate without excess.** A debate between agents is a service to the team, never a show: short, and over as soon as nothing new is being said.
 
 What it changes, on the same question:
 
@@ -339,7 +346,7 @@ When the main agent and the persona are both there, they can debate in a thread.
 - **Short.** At most `maxReplyChars` characters (420), cut cleanly at the end of a sentence.
 - **Le droit de réponse (the right of reply).** `droitDeReponse` replies per agent and per thread (2), counted on disk: asking for another debate in the same thread does not reset the count.
 - **Le mot de la fin (the last word).** The last reply an agent is allowed ends with one line, "To decide: ...", which says what the humans have to decide and what it changes for the people who will carry it out. If the model forgets it, the code writes a fixed line.
-- **A daily cap** (`maxPerDay`, 6), and the shared budget.
+- **A daily cap** (`maxPerDay`, 4), and the shared budget.
 - **No tools.** In a debate, each agent reasons on what is written in the thread. The figures come from the answer that opened the debate.
 - **The persona remains a view**: its verdicts are removed here as elsewhere.
 
@@ -374,7 +381,7 @@ debate:
   enabled: true
   droitDeReponse: 2      # replies per agent and per thread (1 to 4)
   maxReplyChars: 420     # beyond it, cut at the end of a sentence
-  maxPerDay: 6           # debates opened per day
+  maxPerDay: 4           # debates opened per day
   minConfidence: 75      # below it, the reply is dropped and the debate stops
   triggers: ["débattez-en", "débattez", "debate this", "debate it"]
   auto:
@@ -500,6 +507,51 @@ add(
 
 For a service that already exposes an MCP server, a few lines of configuration are enough (`access.mcpServers`). For an internal read-only API, `access.http`.
 
+## Ready-made agents
+
+Thirteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
+
+| Command | First name | Role | Speaks up on its own when… |
+|---|---|---|---|
+| `ergonome` | ArIAne | Ergonomist, PhD in Feng Shui and in Western ergonomics | a layout or a screen is going to tire the people who use it |
+| `chief-happiness-officer` | FélicIA | Chief Happiness Officer | a decision adds load to someone who is not in the thread, or a win goes unnoticed |
+| `macro-economiste` | ChristIAn | Macroeconomist | a decision rests on an unstated assumption about rates, inflation or demand |
+| `chief-productivity-officer` | DorIAn | Chief Productivity Officer | a step, a tool or a meeting is about to be added where removing something would do |
+| `chief-chaos-officer` | ElIAs | Chief Chaos Officer | a plan is about to be adopted and nobody has said how it could fail |
+| `professeur-de-francais` | MarIAnne | French teacher | a text is going out to customers with a mistake that would embarrass its author |
+| `specialiste-polynesie-francaise` | TIAre | French Polynesia specialist | the talk turns to French Polynesia and a fact is wrong or a custom overlooked |
+| `chief-sciences-humaines` | SophIA | Chief Humanities Officer | a decision assumes a behaviour that research contradicts |
+| `comptable` | VIAnney | Accountant | a figure does not add up, or the effect on cash is forgotten |
+| `secretaire-de-direction` | FabIAn | Executive assistant | a decision is taken without an owner or a date |
+| `designer` | LivIA | Designer | what is about to be published will not be readable |
+| `juriste` | OrIAne | Legal counsel | a commitment is being made in a thread and nobody read it as one |
+| `analyste-de-donnees` | JulIA | Data analyst | a number is wrong, or a conclusion rests on too little data |
+
+The first eight are the house roles, the last five the classics. The commands are in French, on purpose.
+
+```bash
+npm run archetype -- list
+```
+
+```bash
+npm run archetype -- show ergonome
+```
+
+```bash
+npm run archetype -- new ergonome
+```
+
+The last command writes `config/ariane.yaml`: the full card, which you read and edit until it sounds like a colleague of yours (`--name` changes the first name, `--language` the language, `--out` the file). Then create its Slack app and start it like any agent; see [Several agents](#several-agents).
+
+What every card carries, on top of a role and a voice:
+
+- **One single reason to speak without being called.** It is the last column of the table. Outside that situation, the agent stays silent. The settings that come with it are tight on purpose: a confidence of at least 85 out of 100, one unprompted reply per thread, two per hour.
+- **A way of leaving people stronger.** The ergonomist gives the rule that lets you check the next room alone; the accountant shows where the figure is read; the Chief Chaos Officer teaches the team the pre-mortem question.
+- **What it never does.** The ergonomist does not present Feng Shui as science, the Chief Happiness Officer measures nobody's mood, the Chief Productivity Officer times no employee, the legal counsel does not replace the lawyer.
+- **A French first name that carries "IA",** like every default name of the house, and a colour for its avatar.
+
+An agent born from a card starts in `listen` mode: it thinks, posts nothing, and its drafts go to `data/drafts.jsonl`. You read them, then you switch to `on`. The cards are in [`src/archetypes.ts`](src/archetypes.ts): add your own.
+
 ## Several agents
 
 An agent is one Slack app, one config file and one process. To run several, each with its own role and character:
@@ -550,4 +602,4 @@ The tests run without Slack or an API key: Slack is simulated, the model is simu
 
 ## License
 
-MIT.
+MIT. Free and open source: use it, change it, sell what you build with it.

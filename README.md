@@ -2,6 +2,8 @@
 
 Un collègue IA dans Slack : un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Et, si vous le voulez, un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus.
 
+**Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
+
 [English version](README.en.md)
 
 Un fil inventé, chez Acme, pour voir ce que cela donne :
@@ -31,6 +33,8 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Réglé sur le dirigeant.** Vous donnez le type MBTI de la personne qui dirige l'équipe. Le code en tire des règles d'écriture : écrire comme elle aime lire, et couvrir ce qu'elle laisse de côté. Les quatre lettres ne sont jamais transmises au modèle, qui ne peut donc pas les citer.
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
+- **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
+- **Treize agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
 - **Du côté de l'équipe.** Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, peser les deux, et le dire quand elles tirent en sens contraire. Voir [Utile, et du côté de l'équipe](#utile-et-du-côté-de-léquipe).
 - **Le regard du fondateur, sans le fondateur.** Un second agent, facultatif, tire son caractère de la façon d'écrire et de travailler du fondateur. Il donne un avis sur les idées, n'a aucun outil, ne décide rien et ne parle jamais en son nom. Voir [Persona du fondateur](#persona-du-fondateur).
 - **Des débats courts.** Les deux agents peuvent se répondre dans un fil : thèse, antithèse, synthèse, puis la main revient aux humains. Voir [Débats entre agents](#débats-entre-agents).
@@ -136,6 +140,9 @@ Une règle est commune à tous les agents, quelle que soit leur fiche. Elle est 
 - **Rendre l'équipe plus forte, pas dépendante.** Montrer le chemin quand c'est utile : où se trouve l'information, comment refaire sans lui.
 - **Laisser la décision à la personne dont c'est le rôle,** et le crédit à celle qui a fait le travail.
 - **Jamais surveiller, noter, classer ni comparer des collègues, et jamais faire la morale.**
+- **Empathe par défaut.** Avant de répondre, l'agent lit dans le message l'état de la personne (pressée, inquiète, fatiguée, agacée, contente de son travail) et répond à ce dont elle a besoin maintenant. Cette empathie se voit dans le ton, l'ordre et ce qu'il lui épargne, pas dans des formules : aucune émotion jouée, aucun sentiment prêté à quelqu'un qui ne l'a pas exprimé, et la vérité dite quand même, avec égards.
+- **Parler sans y être invité seulement quand cela change la décision.** Un collègue qui commente tout n'est plus lu.
+- **Débattre sans excès.** Un débat entre agents est un service rendu à l'équipe, jamais un spectacle : court, et clos dès que plus rien de neuf ne se dit.
 
 Ce que cela change, sur une même question :
 
@@ -339,7 +346,7 @@ Quand l'agent principal et le persona sont là tous les deux, ils peuvent débat
 - **Court.** `maxReplyChars` caractères au plus (420), coupés proprement en fin de phrase.
 - **Le droit de réponse.** `droitDeReponse` répliques par agent et par fil (2), comptées sur disque : redemander un débat dans le même fil ne remet pas le compteur à zéro.
 - **Le mot de la fin.** La dernière réplique permise à un agent se termine par une ligne, « À trancher : … », qui dit ce que les humains ont à décider et ce que cela change pour ceux qui l'exécuteront. Si le modèle l'oublie, le code écrit une ligne fixe.
-- **Un plafond par jour** (`maxPerDay`, 6), et le budget commun.
+- **Un plafond par jour** (`maxPerDay`, 4), et le budget commun.
 - **Aucun outil.** Dans un débat, chacun raisonne sur ce qui est écrit dans le fil. Les chiffres viennent de la réponse qui a ouvert le débat.
 - **Le persona reste un avis** : ses verdicts sont retirés ici comme ailleurs.
 
@@ -374,7 +381,7 @@ debate:
   enabled: true
   droitDeReponse: 2      # répliques par agent et par fil (1 à 4)
   maxReplyChars: 420     # au-delà, coupe en fin de phrase
-  maxPerDay: 6           # débats ouverts par jour
+  maxPerDay: 4           # débats ouverts par jour
   minConfidence: 75      # en dessous, la réplique est jetée et le débat s'arrête
   triggers: ["débattez-en", "débattez", "debate this", "debate it"]
   auto:
@@ -499,6 +506,51 @@ add(
 
 Pour un service qui expose déjà un serveur MCP, quelques lignes dans la configuration suffisent (`access.mcpServers`). Pour une API interne en lecture, `access.http`.
 
+## Les agents types
+
+Treize fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
+
+| Commande | Prénom | Rôle | Prend la parole de lui-même quand… |
+|---|---|---|---|
+| `ergonome` | ArIAne | Ergonome, docteure en Feng Shui et en ergonomie occidentale | un aménagement ou un écran va fatiguer ceux qui s'en servent |
+| `chief-happiness-officer` | FélicIA | Chief Happiness Officer | une décision ajoute de la charge à quelqu'un qui n'est pas dans le fil, ou une réussite passe inaperçue |
+| `macro-economiste` | ChristIAn | Macro-économiste | une décision repose sur une hypothèse de taux, d'inflation ou de demande que personne n'a dite |
+| `chief-productivity-officer` | DorIAn | Chief Productivity Officer | on s'apprête à ajouter une étape, un outil ou une réunion là où il suffirait d'en retirer |
+| `chief-chaos-officer` | ElIAs | Chief Chaos Officer | un plan va être adopté sans que personne ait dit comment il peut échouer |
+| `professeur-de-francais` | MarIAnne | Professeur de français | un texte part chez des clients avec une faute qui gênerait son auteur |
+| `specialiste-polynesie-francaise` | TIAre | Spécialiste de la Polynésie française | on parle de la Polynésie et un fait est faux, ou un usage va être oublié |
+| `chief-sciences-humaines` | SophIA | Chief des sciences humaines | une décision suppose un comportement que la recherche contredit |
+| `comptable` | VIAnney | Comptable | un chiffre ne tombe pas juste, ou l'effet sur la trésorerie est oublié |
+| `secretaire-de-direction` | FabIAn | Secrétaire de direction | une décision est prise sans responsable ni date |
+| `designer` | LivIA | Designer | ce qui va être publié ne sera pas lisible |
+| `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
+| `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
+
+Les huit premiers sont les rôles maison, les cinq derniers les classiques.
+
+```bash
+npm run archetype -- list
+```
+
+```bash
+npm run archetype -- show ergonome
+```
+
+```bash
+npm run archetype -- new ergonome
+```
+
+La dernière commande écrit `config/ariane.yaml` : la fiche complète, que vous relisez et corrigez jusqu'à ce qu'elle ressemble à un collègue de chez vous (`--name` change le prénom, `--language` la langue, `--out` le fichier). Créez ensuite son app Slack et lancez-le comme n'importe quel agent ; voir [Plusieurs agents](#plusieurs-agents).
+
+Ce que chaque fiche porte, en plus du rôle et de la voix :
+
+- **Une seule raison de parler sans qu'on l'appelle.** C'est la dernière colonne du tableau. Hors de cette situation, l'agent se tait. Les réglages qui l'accompagnent sont volontairement serrés : confiance d'au moins 85 sur 100, une intervention par fil, deux par heure.
+- **Une façon de rendre les gens plus forts.** L'ergonome donne la règle qui permet de vérifier la pièce suivante seul ; le comptable montre où se lit le chiffre ; le Chief Chaos Officer apprend à l'équipe la question du pré-mortem.
+- **Ce qu'il ne fait jamais.** L'ergonome ne présente pas le Feng Shui comme une science, la Chief Happiness Officer ne mesure le moral de personne, le Chief Productivity Officer ne chronomètre aucun salarié, la juriste ne remplace pas l'avocat.
+- **Un prénom français qui porte « IA »,** comme tous les prénoms par défaut de la maison, et une couleur pour son avatar.
+
+Un agent né d'une fiche démarre en mode `listen` : il réfléchit, n'écrit rien, et ses brouillons vont dans `data/drafts.jsonl`. Vous les lisez, puis vous passez à `on`. Les fiches sont dans [`src/archetypes.ts`](src/archetypes.ts) : ajoutez les vôtres.
+
 ## Plusieurs agents
 
 Un agent est une app Slack, un fichier de configuration et un processus. Pour en faire tourner plusieurs, chacun avec son rôle et son caractère :
@@ -549,4 +601,4 @@ Les tests tournent sans Slack ni clé API : Slack est simulé, le modèle est si
 
 ## Licence
 
-MIT.
+MIT. Libre et gratuit : utilisez-le, modifiez-le, vendez ce que vous en faites.

@@ -42,7 +42,7 @@ export const DEBATE_DEFAULTS = {
   /** Longest réplique, in characters. Cut at the end of a sentence. */
   maxReplyChars: 420,
   /** Debates opened per day (UTC), all salons together. */
-  maxPerDay: 6,
+  maxPerDay: 4,
   /** Below this confidence a réplique is dropped, and the debate ends in a trêve. */
   minConfidence: 75,
   /** Le mot de la fin (the last word): its longest length, in characters. */
