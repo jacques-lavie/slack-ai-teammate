@@ -1,7 +1,7 @@
 {
   "name": "slack-ai-teammate",
   "version": "0.1.0",
-  "description": "A humanized AI teammate for Slack: a first name that says IA, empathy by default, a founder persona, short debates between agents, thirteen ready-made agents to hire, and a Shadow IA that stands in for a member on leave.",
+  "description": "la.vie: humanized AI teammates for Slack, and experimentally for Microsoft Teams and Mattermost. A first name that says IA, empathy by default, a founder persona, short debates between agents, fifteen ready-made agents to hire, a Shadow IA that stands in for a member on leave, and a salon of 112 guests from Nietzsche to La Fontaine.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -11,6 +11,9 @@
   "scripts": {
     "start": "tsx src/index.ts",
     "dev": "tsx watch src/index.ts",
+    "start:mattermost": "tsx src/mattermost.ts",
+    "start:teams": "tsx src/teams.ts",
+    "platform-id": "tsx scripts/platform-id.ts",
     "dry-run": "tsx scripts/dry-run.ts",
     "distill-persona": "tsx scripts/distill-persona.ts",
     "lint-persona": "tsx scripts/lint-persona.ts",
@@ -19,6 +22,8 @@
     "avatar": "tsx scripts/generate-avatar.ts",
     "archetype": "tsx scripts/archetype.ts",
     "shadow": "tsx scripts/shadow.ts",
+    "salon": "tsx scripts/salon.ts",
+    "productiviste": "tsx scripts/productiviste.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"
   },

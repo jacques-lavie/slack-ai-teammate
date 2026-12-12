@@ -4,6 +4,7 @@ import { z } from "zod";
 import { AVATAR_STYLES } from "./avatar.js";
 import { DEBATE_DEFAULTS } from "./debate.js";
 import { MBTI_TYPES } from "./mbti.js";
+import { GUEST_FAMILIES } from "./invites/types.js";
 import { isHousePrenom, PRENOMS_FRANCAIS, proposePrenom } from "./prenoms.js";
 import { VOICE_INTENSITIES, VOICE_PACKS } from "./voice.js";
 
@@ -23,6 +24,13 @@ const signature = (fallback: string) =>
   z
     .string()
     .refine((s) => s.includes("{name}") && s.includes("{member}"), "must contain {name} and {member}")
+    .default(fallback);
+
+/** A sentence the code signs every guest message with: it must carry the guest's name, followed by "IA". */
+const guestSignature = (fallback: string) =>
+  z
+    .string()
+    .refine((s) => s.includes("{name} IA"), 'must contain "{name} IA"')
     .default(fallback);
 
 const toolPolicy = z
@@ -259,6 +267,32 @@ const configSchema = z
       .strict()
       .optional(),
 
+    /**
+     * Le salon: guests a team invites for one subject. "Invite Nietzsche", "qu'en dirait Sun Tzu ?":
+     * an AI answers with a reading of the thread through that author's work, under the name
+     * "Nietzsche IA", and leaves. A guest has no tools and reads nothing but the thread.
+     * Closed unless `enabled: true`. See "npm run salon -- list".
+     */
+    salon: z
+      .object({
+        enabled: z.boolean().default(false),
+        /** The families let in: auteurs, ecoles, fiction, mbti, pays. Default: all of them. */
+        families: z.array(z.enum(GUEST_FAMILIES)).default([...GUEST_FAMILIES]),
+        /** Or only these guests, by slug. When set, `families` is ignored. */
+        only: z.array(z.string().min(1)).default([]),
+        /** How many guests one message may invite. They answer in the order they are named. */
+        maxGuestsPerMessage: z.number().int().min(1).max(3).default(2),
+        /** Replies per day (UTC), all guests together. */
+        maxPerDay: z.number().int().min(0).default(30),
+        /** Replies of one guest in one thread, per day. */
+        maxPerThread: z.number().int().min(0).default(4),
+        maxReplyChars: z.number().int().min(200).max(3500).default(700),
+        /** Guests stay out of channels shared with another organisation unless this is true. */
+        allowSharedChannels: z.boolean().default(false),
+      })
+      .strict()
+      .optional(),
+
     /** Debates between the agents of this process, in a thread. Short by construction. */
     debate: z
       .object({
@@ -365,6 +399,18 @@ const configSchema = z
         shadowHandover: z
           .string()
           .default("Welcome back. While you were away, {name}, your Shadow IA, answered {count} message(s) addressed to you:"),
+        /** The first line of every message of a guest of le salon. Written by the code, never by the model. */
+        salonSignature: guestSignature("_{name} IA · an AI reading this through the works of {name}. A pastiche, never a quotation._"),
+        /** The same, for an author who is alive: the guest never speaks as them. */
+        salonSignatureLiving: guestSignature(
+          "_{name} IA · an AI applying the published method of {name}, who is alive and has said none of this._",
+        ),
+        /** The same, for a character of fiction. {work} and {author} name where it comes from. */
+        salonSignatureFiction: guestSignature(
+          "_{name} IA · an AI in the manner of a character of {work}, by {author}. Fiction, and no line of the original._",
+        ),
+        /** The same, for a school of thought. */
+        salonSignatureSchool: guestSignature("_{name} IA · an AI applying the theses of a school of thought. A reading, not a verdict._"),
         /** Le mot de la fin: what opens the last line of a debate. */
         motDeLaFin: z.string().default("To decide:"),
         /** The last line when the agent wrote none. */

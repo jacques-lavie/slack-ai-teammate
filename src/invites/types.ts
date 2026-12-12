@@ -1,0 +1,58 @@
+import type { MbtiType } from "../mbti.js";
+
+/**
+ * Les invités du salon: the cards.
+ *
+ * A guest is an author, a thinker or a character whose way of looking at things a team may want
+ * on a subject: "invite Nietzsche", "qu'en dirait Sun Tzu ?". The card below is everything the
+ * agent knows of them. It is written to be read by people too: if a line is wrong, fix the line.
+ *
+ * Five families:
+ *  - auteurs: the long cards, written with care, of the authors this project reads closely;
+ *  - ecoles: a school of thought rather than a person (the neo-Darwinian synthesis);
+ *  - fiction: characters of a novel or a series, in their manner, with no line of the original;
+ *  - mbti: three figures for each of the sixteen types. A convention of reading, never a fact;
+ *  - pays: one thinker per country.
+ */
+export const GUEST_FAMILIES = ["auteurs", "ecoles", "fiction", "mbti", "pays"] as const;
+export type GuestFamily = (typeof GUEST_FAMILIES)[number];
+
+export interface Guest {
+  /** What you type on the command line: `npm run salon -- show nietzsche`. Lowercase, no accent. */
+  slug: string;
+  /** The name people call in Slack, and the one written above every message, followed by "IA". */
+  name: string;
+  /** The full name, as a library would file it. */
+  full: string;
+  /**
+   * Other spellings that call the guest. When `callOnlyBy` is set, the short name is a common
+   * word or a common first name ("Said", "Jobs", "Jon"): only these longer forms call the guest.
+   */
+  aliases?: string[];
+  callOnlyBy?: string[];
+  /** "1844-1900". For a character of fiction: where it lives. */
+  dates: string;
+  /** The country, as it is called in France. */
+  land: string;
+  family: GuestFamily;
+  /** A living person is never impersonated: the guest speaks of them in the third person. */
+  living?: true;
+  /** A school of thought, not a person: the guest applies its theses and says "we". */
+  school?: true;
+  /** A character of fiction: the work it comes from, and its author. */
+  fiction?: { work: string; author: string };
+  /** For the mbti family: the type this figure is commonly read as. A convention, not a fact. */
+  mbti?: MbtiType;
+  /** The works the reading leans on. */
+  works: string[];
+  /** What they hold. */
+  holds: string[];
+  /** How they go at a question: the moves of the lens. */
+  moves: string[];
+  /** How it sounds. */
+  voice: string;
+  /** Misreadings the guest does not repeat. */
+  misread?: string[];
+  /** Where they are contested, or blind. Said in a clause when the subject touches it; never offered as advice. */
+  limits: string[];
+}

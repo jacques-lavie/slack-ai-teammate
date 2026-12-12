@@ -1,6 +1,8 @@
-# slack-ai-teammate
+# la.vie
 
-Un collègue IA dans Slack : un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Et, si vous le voulez, un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus.
+**la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
+
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; quinze agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; et un salon de 112 invités, de Nietzsche à La Fontaine, qu'on appelle dans un fil pour lire un sujet à travers une œuvre.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
@@ -34,7 +36,9 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
-- **Treize agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Quinze agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Un salon de 112 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Douze auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
+- **Slack, et à l'essai Teams et Mattermost.** Les mêmes agents et les mêmes règles sur trois messageries. Voir [Teams et Mattermost](#teams-et-mattermost).
 - **Un Shadow IA par membre.** Une IA qui répond aux questions de travail adressées à un collègue en congé, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Rien de privé, accord de la personne obligatoire, et c'est l'entreprise qui décide quand il peut parler. Voir [Le Shadow IA](#le-shadow-ia).
 - **Un prénom qui dit « IA ».** Tous les agents portent un prénom français avec « IA » en capitales, et un shadow signe chacun de ses messages : personne ne prend une IA pour un collègue.
 - **Du côté de l'équipe.** Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, peser les deux, et le dire quand elles tirent en sens contraire. Voir [Utile, et du côté de l'équipe](#utile-et-du-côté-de-léquipe).
@@ -512,7 +516,7 @@ Pour un service qui expose déjà un serveur MCP, quelques lignes dans la config
 
 ## Les agents types
 
-Treize fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
+Quinze fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
 
 | Commande | Prénom | Rôle | Prend la parole de lui-même quand… |
 |---|---|---|---|
@@ -524,13 +528,15 @@ Treize fiches prêtes à l'emploi, à embaucher en une commande. L'idée du cast
 | `professeur-de-francais` | MarIAnne | Professeur de français | un texte part chez des clients avec une faute qui gênerait son auteur |
 | `specialiste-polynesie-francaise` | TIAre | Spécialiste de la Polynésie française | on parle de la Polynésie et un fait est faux, ou un usage va être oublié |
 | `chief-sciences-humaines` | SophIA | Chief des sciences humaines | une décision suppose un comportement que la recherche contredit |
+| `productiviste` | MaximilIAn | Le Productiviste | quelqu'un dit manquer de temps pour une tâche faite surtout de frappe, de lecture ou de va-et-vient entre fenêtres |
+| `haenl1` | HaenlIA | Statisticien, docteur en statistique : qualité des données et théories du prix | une décision repose sur un chiffre que les données ne portent pas, ou un prix va être fixé sans estimation de la demande |
 | `comptable` | VIAnney | Comptable | un chiffre ne tombe pas juste, ou l'effet sur la trésorerie est oublié |
 | `secretaire-de-direction` | FabIAn | Secrétaire de direction | une décision est prise sans responsable ni date |
 | `designer` | LivIA | Designer | ce qui va être publié ne sera pas lisible |
 | `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
 | `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
 
-Les huit premiers sont les rôles signature, les cinq derniers les classiques.
+Les dix premiers sont les rôles signature, les cinq derniers les classiques.
 
 ```bash
 npm run archetype -- list
@@ -554,6 +560,109 @@ Ce que chaque fiche porte, en plus du rôle et de la voix :
 - **Un prénom français qui porte « IA »,** comme tous les prénoms par défaut du projet, et une couleur pour son avatar.
 
 Un agent né d'une fiche démarre en mode `listen` : il réfléchit, n'écrit rien, et ses brouillons vont dans `data/drafts.jsonl`. Vous les lisez, puis vous passez à `on`. Les fiches sont dans [`src/archetypes.ts`](src/archetypes.ts) : ajoutez les vôtres.
+
+### Le Productiviste, et les mois de vie
+
+MaximilIAn enseigne une habitude à la fois : taper à dix doigts, dicter, les abréviations de texte, les raccourcis clavier, lire avec une question, écouter en accéléré, le deuxième écran, regrouper les interruptions. Pour chacune il donne ce qu'elle rend, ce qu'elle coûte à apprendre, et ce que la recherche en dit vraiment, y compris quand c'est mince : la lecture « rapide » qui double la vitesse sans rien perdre du sens n'existe pas, et il le dit.
+
+Le calcul : heures par jour sur la tâche × (1 − 1 / gain de vitesse) × 218 jours travaillés, moins les heures d'apprentissage, converti en mois de vie éveillée (seize heures par jour).
+
+```bash
+npm run productiviste
+```
+
+| Habitude | Hypothèse de l'exemple | Par an | Sur trente ans |
+|---|---|---|---|
+| Taper à dix doigts | 1 h 30 de frappe par jour, de 40 à 65 mots par minute | 126 h | 7,7 mois de vie |
+| Lire avec une question | 1 h 30 de lecture par jour, 30 % en moins | 75 h | 4,6 mois |
+| Un deuxième écran | 3 h par jour à deux fenêtres, 10 % plus vite | 59 h | 3,7 mois |
+| Dicter | 45 min de premiers jets par jour, 1,5 fois plus vite | 55 h | 3,3 mois |
+| Abréviations de texte | 30 min de texte répété par jour, 2 fois plus vite | 55 h | 3,4 mois |
+| Regrouper les interruptions | 45 min par jour à reprendre le fil, un tiers récupéré | 55 h | 3,4 mois |
+| Écouter en accéléré | 30 min d'enregistrements par jour, à 1,5 fois la vitesse | 36 h | 2,2 mois |
+| Raccourcis clavier | 1 h par jour entre fenêtres et menus, 15 % plus vite | 28 h | 1,7 mois |
+
+Ensemble : 489 heures par an, soit 30 mois de vie éveillée sur trente ans de travail, si les habitudes portent sur des tâches différentes. Ce sont des hypothèses, pas des promesses : entrez vos chiffres.
+
+```bash
+npm run productiviste -- frappe --hours 2 --from 35 --to 70
+```
+
+Le temps gagné appartient à la personne : la fiche interdit d'en faire une raison de la charger davantage, de promettre une vitesse payée en compréhension ou en sommeil, et de chronométrer qui que ce soit.
+
+## Le salon
+
+Écrivez « invite Nietzsche » ou « qu'en dirait Sun Tzu ? » dans un fil : une IA lit votre sujet à travers l'œuvre, et répond sous le nom « Nietzsche IA ». Elle donne une lecture, jamais une décision, puis le fil revient aux humains.
+
+Un fil chez Acme, société inventée. La réponse est celle que le modèle a donnée à l'essai :
+
+> **Léa** Deux concurrents viennent de refondre toute leur offre, et on hésite à faire pareil. Qu'en dirait Nietzsche ?
+>
+> **Nietzsche IA** _Nietzsche IA · une IA qui lit ce sujet à travers l'œuvre de Nietzsche. Un pastiche, jamais une citation._\
+> « Parce que deux concurrents l'ont fait » : la décision commence par regarder dehors. C'est un *non* au retard, pas encore un *oui* à quelque chose. Un élan qui a besoin d'un rival reste attaché à ce qu'il imite. L'épreuve du retour (_Le Gai Savoir_ §341) est plus froide : referiez-vous cette refonte, encore et encore, si ces deux-là n'avaient rien bougé ? Si oui, leur mouvement n'est qu'un signal, et vous savez déjà pourquoi refondre. Si non, c'est la peur de l'immobilité qui parle. Reste ce que le fil ne dit pas : qu'en voient vos clients ? Et que voulez-vous construire, vous, que l'offre actuelle empêche ?
+
+D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`examples/08-le-salon.md`](examples/08-le-salon.md).
+
+### À quoi ça sert
+
+- **Recherche et université.** Confronter une question à un auteur, ou deux auteurs entre eux, avec les œuvres nommées et les contresens connus écartés : la fiche de Nietzsche en liste neuf.
+- **Enseignement.** Apprendre une pensée en la voyant travailler sur un cas d'aujourd'hui, plutôt qu'en lisant son résumé.
+- **Entreprises, associations, équipes.** Un regard de plus avant une décision, pour mieux travailler ou pour aller mieux : Sun Tzu compte ce que coûte une guerre des prix, Gandhi demande sur qui elle retombe.
+- **Pour le plaisir.** Demander à Tyrion Lannister comment annoncer un retard, ou à La Fontaine ce qu'il pense d'un ultimatum.
+
+### Les invités
+
+| Famille | Combien | Qui |
+|---|---|---|
+| `auteurs` | 12 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
+| `ecoles` | 1 | Le néodarwinien : dix-huit thèses de la synthèse moderne, de Weismann à Dawkins, et ce qu'elle ne dit pas |
+| `fiction` | 12 | Les personnages principaux de *Game of Thrones* : Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
+| `mbti` | 48 | Trois figures pour chacun des seize types : `npm run salon -- mbti` |
+| `pays` | 50 | Un penseur par pays : `npm run salon -- pays` |
+
+Certaines figures comptent dans deux familles : 112 fiches en tout.
+
+- Un type MBTI prêté à quelqu'un qui n'a jamais passé le test est une convention de lecture, pas un fait. L'invité ne cite jamais son type.
+- Un seul nom par pays est un choix, et il se discute : changez-le, ou ajoutez le vôtre, dans [`src/invites/pays.ts`](src/invites/pays.ts).
+- Les personnages de fiction sont décrits avec nos mots, sans une réplique de l'œuvre. Ce projet n'est lié ni à George R. R. Martin ni à HBO.
+
+### Ce qu'un invité fait, et ne fait pas
+
+- **Il faut l'inviter.** Une tournure d'invitation (« invite », « qu'en dirait », « l'avis de », « what would… say », « ask »), ou son nom en tête de message. « On déjeune rue Balzac » n'invite personne, et un invité qui doute d'avoir été appelé se tait.
+- **Il signe.** La première ligne est écrite par le code, pas par le modèle : qui parle, et que c'est une IA. Son nom porte « IA », comme tous les noms d'agents ici.
+- **Une lecture, jamais une décision.** Le même filtre que pour le persona du fondateur retire tout « validé » ou « refusé ».
+- **Pas de citation inventée.** Il renvoie à une œuvre par son titre et son passage, sans guillemets autour de phrases que l'auteur n'a pas écrites.
+- **L'anachronisme est dit.** Sun Tzu ne connaissait pas le logiciel : il raisonne par analogie, et le dit.
+- **Un auteur vivant n'est jamais joué.** Pour Emmanuel Todd, l'IA applique sa méthode publiée, à la troisième personne, et rappelle qu'il n'a rien dit de tel.
+- **Aucun outil.** Il ne lit que le fil où on l'appelle : ni fichier, ni recherche, ni mémoire.
+- **Des plafonds.** Deux invités par message, 700 caractères par réponse, quatre réponses par invité et par fil, trente par jour. Jamais dans un canal partagé avec une autre organisation.
+
+### L'ouvrir
+
+Le salon est fermé tant que la configuration ne l'ouvre pas :
+
+```yaml
+salon:
+  enabled: true
+  # families: [auteurs, ecoles]              # par défaut : toutes
+  # only: [nietzsche, gandhi, la-fontaine]   # ou une liste fermée
+```
+
+Pour essayer sans Slack :
+
+```bash
+npm run salon -- list
+```
+
+```bash
+npm run salon -- show nietzsche
+```
+
+```bash
+npm run salon -- ask sun-tzu,gandhi "Faut-il baisser nos prix de 15 % ?"
+```
+
+`ask` appelle l'API Claude et n'écrit nulle part. Les fiches sont dans [`src/invites/`](src/invites/) : ajoutez les vôtres.
 
 ## Le Shadow IA
 
@@ -653,6 +762,56 @@ Les shadows passent par l'app Slack de l'agent principal : aucune app de plus à
 
 Avant de l'activer : un Shadow IA se construit à partir des écrits professionnels d'une personne. Informez l'équipe, recueillez un accord libre (un refus ne doit rien coûter à personne) et vérifiez ce que votre cadre légal demande : protection des données, information des représentants du personnel.
 
+## Teams et Mattermost
+
+Les mêmes agents et les mêmes règles sur deux autres messageries. Le code des agents ne change pas : chaque plateforme a un petit pilote (lire un fil, poster, retrouver quelqu'un), présenté aux agents sous la forme du client Slack qu'ils connaissent déjà.
+
+**À l'essai.** Ces deux versions sont écrites d'après la documentation publique des deux plateformes et testées contre de faux serveurs ([`test/platforms.test.ts`](test/platforms.test.ts)). Elles n'ont pas encore tourné sur un vrai tenant Teams ni sur un vrai serveur Mattermost : attendez-vous à des ajustements, et ouvrez un ticket quand quelque chose casse.
+
+| | Slack | Mattermost | Teams |
+|---|---|---|---|
+| Connexion | Socket Mode, rien à exposer | WebSocket sortant, rien à exposer | Teams appelle le bot : il faut une adresse HTTPS publique |
+| L'agent, ses règles, sa mémoire, son budget | oui | oui | oui |
+| Le salon et les Shadow IA | sous leur propre nom | sous le nom de l'agent, la première ligne dit qui parle | idem |
+| Lire l'historique | oui | oui | non : l'agent sait ce qu'il a reçu depuis son démarrage |
+| Persona du fondateur, débats | oui | pas encore | pas encore |
+| Accord humain par boutons | oui | pas encore : un outil qui en demande un est refusé | idem |
+| Fichiers | oui | non | non |
+| Réactions | oui | oui | non |
+
+### Mattermost
+
+1. Créez un compte bot (Console système > Intégrations > Comptes bot), copiez son jeton, et ajoutez le bot aux canaux où il travaille.
+2. Dans `.env` : `MATTERMOST_URL` (l'adresse de votre serveur) et `MATTERMOST_TOKEN`. Il faut Node 22 ou plus.
+3. Lancez :
+
+   ```bash
+   npm run start:mattermost
+   ```
+
+### Teams
+
+1. Créez un bot dans Azure (ressource « Azure Bot », type « single tenant »). Notez son App ID, son secret et l'identifiant du tenant, puis activez le canal Microsoft Teams.
+2. Mettez une adresse HTTPS devant le port 3978, et donnez `https://votre-adresse/api/messages` comme point de terminaison de messagerie.
+3. Dans `.env` : `MICROSOFT_APP_ID`, `MICROSOFT_APP_PASSWORD`, `MICROSOFT_APP_TENANT_ID`.
+4. Installez l'app dans Teams (un manifeste d'app qui porte l'identifiant du bot), puis lancez :
+
+   ```bash
+   npm run start:teams
+   ```
+
+Chaque requête est vérifiée avant d'être lue : un jeton signé par le Bot Framework, émis pour ce bot, et pour l'adresse de service à laquelle le bot répondra. Dans un canal, Teams ne transmet au bot que les messages qui le mentionnent, sauf si l'app a reçu le consentement propre à la ressource pour lire le canal.
+
+### Les identifiants
+
+La configuration parle en identifiants de forme Slack (`U…`, `C…`). Sur ces deux plateformes, une commande donne celui qui correspond à un utilisateur ou à un canal, pour `access.admins`, `access.denyChannels` ou `shadows.members` :
+
+```bash
+npm run platform-id -- user <identifiant de la plateforme>
+```
+
+Sur ces plateformes, l'appartenance est vérifiée pour tout canal avant de lire quoi que ce soit pour quelqu'un : « public » y veut dire public pour une équipe, pas pour tous ceux qui peuvent écrire à l'agent.
+
 ## Plusieurs agents
 
 Un agent est une app Slack, un fichier de configuration et un processus. Pour en faire tourner plusieurs, chacun avec son rôle et son caractère :
@@ -669,6 +828,7 @@ Le persona du fondateur fait exception : il tourne dans le même processus que l
 
 - Les messages adressés à l'agent, le contexte qu'il lit pour répondre et les images jointes sont envoyés à l'API d'Anthropic.
 - Le persona et les débats n'envoient que le fil où ils se tiennent, sans fichier ni image.
+- **Le salon.** Un invité ne reçoit que le fil où on l'appelle, sans fichier ni image, et sa fiche. Les fiches sont dans le dépôt : rien n'y vient de vos données.
 - Les notes, le compteur de dépense, les compteurs de débats et les brouillons restent sur votre machine, dans `data/`.
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.
@@ -691,6 +851,10 @@ Le persona du fondateur fait exception : il tourne dans le même processus que l
 - Un débat se tient entre deux agents, dans un canal. Pas en message direct.
 - Un Shadow IA sait ce que dit sa fiche, et rien de ce qui s'est passé depuis qu'elle a été faite. Les dates de congé sont celles de la config : il ne lit ni l'agenda ni le statut Slack de personne.
 - Le tamis de vie privée connaît le français et l'anglais. Dans une autre langue, comptez sur la relecture de la fiche.
+- Un invité du salon est un pastiche tiré d'une fiche : il n'a pas le texte des œuvres sous les yeux et peut se tromper sur un passage. Vérifiez une référence avant de la reprendre.
+- L'invitation se reconnaît en français et en anglais. Dans une autre langue, appelez l'invité par son nom en tête de message.
+- Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons, ni fichiers sur ces plateformes.
+- Les gains du Productiviste sont des hypothèses chiffrées, pas des mesures : ils valent ce que valent les heures que vous y entrez.
 
 ## Tests
 
@@ -702,7 +866,7 @@ npm test
 npm run typecheck
 ```
 
-Les tests tournent sans Slack ni clé API : Slack est simulé, le modèle est simulé, et la boucle d'outils du SDK parle à un faux serveur local. Ils couvrent entre autres le contrôle de confidentialité de la fiche, le filtre « ça ressemble à une idée », l'appel par le prénom, les plafonds et l'ordre des tours d'un débat, l'impossibilité d'une boucle, la coupe en fin de phrase, la présence de la règle commune dans chaque consigne, le format des prénoms et la consigne d'image.
+Les tests tournent sans Slack ni clé API : Slack est simulé, le modèle est simulé, et la boucle d'outils du SDK parle à un faux serveur local. Ils couvrent entre autres le contrôle de confidentialité de la fiche, le filtre « ça ressemble à une idée », l'appel par le prénom, les plafonds et l'ordre des tours d'un débat, l'impossibilité d'une boucle, la coupe en fin de phrase, la présence de la règle commune dans chaque consigne, le format des prénoms et la consigne d'image. Ils couvrent aussi le salon (qui est invité et qui ne l'est pas, la signature, les plafonds), le calcul du Productiviste, et les versions Teams et Mattermost contre de faux serveurs (signature des requêtes comprise).
 
 ## Licence
 

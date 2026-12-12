@@ -1,0 +1,475 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import type { AgentInput, AgentResult } from "../src/agent.js";
+import { Budget, emptyUsage } from "../src/budget.js";
+import type { Config } from "../src/config.js";
+import { DailyCap } from "../src/humanize.js";
+import { findGuest, GUEST_FAMILIES, GUESTS, guestsOf, MBTI_TRIOS, MBTI_TYPES, PENSEUR_PAR_PAYS, penseurDe, trio } from "../src/invites/index.js";
+import { TEAM_PRINCIPLE } from "../src/principle.js";
+import type { IncomingMessage } from "../src/router.js";
+import {
+  buildGuestSystemPrompt,
+  buildGuestTurn,
+  callNames,
+  findInvitations,
+  guestLabel,
+  guestSignature,
+  loadGuests,
+  SalonDesk,
+  SalonError,
+} from "../src/salon.js";
+import { SlackDirectory } from "../src/slack.js";
+import { MemoryStore } from "../src/store.js";
+import { fakeSlack, makeConfig, type FakeSlackOptions } from "./helpers.js";
+
+const invited = (text: string, max = 2): string[] => findInvitations(text, GUESTS, max).map((i) => i.guest.slug);
+const guest = (slug: string) => {
+  const found = GUESTS.find((g) => g.slug === slug);
+  assert.ok(found, `no guest ${slug}`);
+  return found;
+};
+
+// ---------------------------------------------------------------- the catalogue
+
+test("every guest has a complete card, and no two share a slug", () => {
+  assert.equal(new Set(GUESTS.map((g) => g.slug)).size, GUESTS.length);
+  for (const g of GUESTS) {
+    assert.match(g.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, g.slug);
+    assert.ok(GUEST_FAMILIES.includes(g.family), g.slug);
+    for (const field of ["works", "holds", "moves", "limits"] as const) {
+      assert.ok(g[field].length > 0 && g[field].every((line) => line.trim().length > 10), `${g.slug}.${field}`);
+    }
+    assert.ok(g.voice.trim().length > 20, `${g.slug}.voice`);
+    assert.ok(g.dates && g.land && g.full, g.slug);
+    // The program adds "IA" to the name: a card never carries it.
+    assert.doesNotMatch(g.name, /\bIA\b/, g.slug);
+  }
+});
+
+test("the long cards are the authors: Nietzsche is read in depth", () => {
+  const authors = guestsOf("auteurs").map((g) => g.slug);
+  assert.deepEqual(authors, [
+    "nietzsche",
+    "gandhi",
+    "emmanuel-todd",
+    "balzac",
+    "bougainville",
+    "sun-tzu",
+    "la-fontaine",
+    "mauss",
+    "sauvy",
+    "druon",
+    "oscar-wilde",
+    "napoleon",
+  ]);
+  const n = guest("nietzsche");
+  assert.ok(n.holds.length >= 12 && n.moves.length >= 6 && (n.misread?.length ?? 0) >= 6);
+  const card = [...n.works, ...n.holds, ...(n.misread ?? [])].join(" ");
+  for (const needle of ["ressentiment", "eternal recurrence", "Amor fati", "Perspectivism", "ascetic ideal", "§341", "not a nihilist", "sister"]) {
+    assert.ok(card.includes(needle), needle);
+  }
+});
+
+test("a living author is flagged, fiction names its work, a school is a school", () => {
+  assert.deepEqual(GUESTS.filter((g) => g.living).map((g) => g.slug), ["emmanuel-todd"]);
+  for (const g of guestsOf("fiction")) assert.ok(g.fiction?.work && g.fiction.author, g.slug);
+  assert.equal(guestsOf("fiction").length, 12);
+  assert.deepEqual(guestsOf("ecoles").map((g) => [g.slug, g.school]), [["neodarwinien", true]]);
+  assert.ok(guest("neodarwinien").holds.length >= 15);
+});
+
+test("three figures for each of the sixteen types, forty-eight in all", () => {
+  const all = MBTI_TYPES.flatMap((type) => MBTI_TRIOS[type].map((slug) => ({ type, slug })));
+  assert.equal(all.length, 48);
+  assert.equal(new Set(all.map((a) => a.slug)).size, 48);
+  for (const { type, slug } of all) assert.equal(guest(slug).mbti, type, slug);
+  for (const type of MBTI_TYPES) assert.equal(trio(type).length, 3);
+  // A type on a card means the card sits in a trio.
+  for (const g of GUESTS.filter((x) => x.mbti)) assert.ok(MBTI_TRIOS[g.mbti!].includes(g.slug), g.slug);
+});
+
+test("one thinker per country, each with a card", () => {
+  const lands = Object.keys(PENSEUR_PAR_PAYS);
+  assert.ok(lands.length >= 50);
+  for (const land of lands) assert.ok(penseurDe(land), land);
+  assert.equal(new Set(Object.values(PENSEUR_PAR_PAYS)).size, lands.length);
+  assert.equal(penseurDe("japon")?.slug, "fukuzawa");
+  assert.equal(penseurDe("Inde")?.slug, "gandhi");
+  assert.equal(penseurDe("Atlantide"), undefined);
+  // Every card of the family is some country's thinker.
+  for (const g of guestsOf("pays")) assert.ok(Object.values(PENSEUR_PAR_PAYS).includes(g.slug), g.slug);
+});
+
+test("no two guests answer to the same name", () => {
+  const seen = new Map<string, string>();
+  for (const g of GUESTS) {
+    for (const name of callNames(g)) {
+      assert.equal(seen.get(name), undefined, `"${name}" calls both ${seen.get(name)} and ${g.slug}`);
+      seen.set(name, g.slug);
+    }
+  }
+});
+
+test("a guest is found by slug, name or full name", () => {
+  assert.equal(findGuest("nietzsche")?.slug, "nietzsche");
+  assert.equal(findGuest("Sun Tzu")?.slug, "sun-tzu");
+  assert.equal(findGuest("Jean de La Fontaine")?.slug, "la-fontaine");
+  assert.equal(findGuest("néodarwinisme")?.slug, "neodarwinien");
+  assert.equal(findGuest("nobody at all"), undefined);
+});
+
+// ---------------------------------------------------------------- who is invited
+
+test("an invitation takes an invitation: a name alone invites nobody", () => {
+  assert.deepEqual(invited("Invite Nietzsche sur ce sujet"), ["nietzsche"]);
+  assert.deepEqual(invited("Qu'en dirait Sun Tzu ?"), ["sun-tzu"]);
+  assert.deepEqual(invited("J'aimerais l'avis de La Fontaine là-dessus"), ["la-fontaine"]);
+  assert.deepEqual(invited("What would Darwin say about this pricing page?"), ["darwin"]);
+  assert.deepEqual(invited("Ask Machiavelli."), ["machiavel"]);
+  assert.deepEqual(invited("Que dirait le néo-darwinien de notre grille de primes ?"), ["neodarwinien"]);
+
+  assert.deepEqual(invited("On déjeune rue Balzac demain, vers Voltaire"), []);
+  assert.deepEqual(invited("Le livre sur Napoléon est sur mon bureau"), []);
+  assert.deepEqual(invited("Rien à voir, mais j'ai relu Nietzsche cet été"), []);
+  assert.deepEqual(invited(""), []);
+});
+
+test("the name it posts under, or the name at the head of a message, calls a guest", () => {
+  assert.deepEqual(findInvitations("Nietzsche IA, et si on échoue ?", GUESTS).map((i) => [i.guest.slug, i.how]), [["nietzsche", "called"]]);
+  assert.deepEqual(findInvitations("Gandhi : et pour l'équipe de nuit ?", GUESTS).map((i) => [i.guest.slug, i.how]), [["gandhi", "called"]]);
+  assert.deepEqual(findInvitations("Et Balzac, tu suivrais quel argent ?", GUESTS).map((i) => i.how), ["called"]);
+  assert.deepEqual(findInvitations("invite Tolstoy", GUESTS).map((i) => i.how), ["invited"]);
+});
+
+test("two guests are invited in the order they are named, and no more than allowed", () => {
+  assert.deepEqual(invited("What would Kant and Darwin say?"), ["kant", "darwin"]);
+  assert.deepEqual(invited("Invite Sun Tzu, Gandhi et Napoléon"), ["sun-tzu", "gandhi"]);
+  assert.deepEqual(invited("Invite Sun Tzu, Gandhi et Napoléon", 3), ["sun-tzu", "gandhi", "napoleon"]);
+  assert.deepEqual(invited("Invite Napoléon", 1), ["napoleon"]);
+});
+
+test("names that are common words need their long form", () => {
+  assert.deepEqual(invited("jaime bien l'avis de Paul"), []);
+  assert.deepEqual(invited("Qu'en dirait Jaime Lannister ?"), ["jaime"]);
+  assert.deepEqual(invited("On demande l'avis du pasteur de la paroisse"), []);
+  assert.deepEqual(invited("L'avis de Louis Pasteur ?"), ["pasteur"]);
+  assert.deepEqual(invited("Que dirait Washington de ces droits de douane ?"), []);
+  assert.deepEqual(invited("Que dirait George Washington ?"), ["washington"]);
+  assert.deepEqual(invited("L'avis du Ritz sur notre séminaire"), []);
+  assert.deepEqual(invited("Invite César Ritz"), ["cesar-ritz"]);
+  assert.deepEqual(invited("Invite Jon Snow"), ["jon-snow"]);
+});
+
+test("a mention of the agent is not a name, and accents do not matter", () => {
+  assert.deepEqual(invited("<@U0BOT00000> qu'en dirait Napoleon ?"), ["napoleon"]);
+  assert.deepEqual(invited("QU'EN DIRAIT SAINT-EXUPÉRY ?"), ["saint-exupery"]);
+  assert.deepEqual(invited("invite Thich Nhat Hanh"), ["thich-nhat-hanh"]);
+});
+
+// ---------------------------------------------------------------- what a guest is told
+
+test("a guest's prompt carries its card, the rules and the team principle", () => {
+  const config = makeConfig({ company: { name: "Atelier Nord" } });
+  const prompt = buildGuestSystemPrompt(config, guest("nietzsche"));
+  assert.ok(prompt.includes('You are "Nietzsche IA"'));
+  assert.ok(prompt.includes("Atelier Nord"));
+  assert.ok(prompt.includes("You are an AI. You are not Nietzsche"));
+  assert.ok(prompt.includes("first person, in Nietzsche's manner"));
+  assert.ok(prompt.includes("The recurrence test."));
+  assert.ok(prompt.includes("A reading, never a decision."));
+  assert.ok(prompt.includes("No invented quotation."));
+  assert.ok(prompt.includes("Never @-mention anyone."));
+  assert.ok(prompt.includes("[[silent]]"));
+  assert.ok(prompt.includes(TEAM_PRINCIPLE));
+  assert.ok(prompt.includes("never more than 700 characters"));
+});
+
+test("a living author is never spoken for; fiction is never quoted; a school says we", () => {
+  const config = makeConfig();
+  const todd = buildGuestSystemPrompt(config, guest("emmanuel-todd"));
+  assert.ok(todd.includes("Todd is alive. You never write as them"));
+  assert.ok(todd.includes("third person"));
+  assert.ok(todd.includes("has not spoken on this subject"));
+  assert.ok(!todd.includes("first person, in Todd's manner"));
+
+  const tyrion = buildGuestSystemPrompt(config, guest("tyrion"));
+  assert.ok(tyrion.includes("a character of A Song of Ice and Fire"));
+  assert.ok(tyrion.includes("George R. R. Martin"));
+  assert.ok(tyrion.includes("you never reproduce a line of dialogue"));
+
+  const school = buildGuestSystemPrompt(config, guest("neodarwinien"));
+  assert.ok(school.includes('You say "we" for the school'));
+  assert.ok(school.includes("only an analogy"));
+  assert.ok(!school.includes("You are not Néodarwinien"));
+
+  const typed = buildGuestSystemPrompt(config, guest("mozart"));
+  assert.ok(typed.includes("never name a personality type in a message"));
+  assert.ok(!buildGuestSystemPrompt(config, guest("nietzsche")).includes("personality type"));
+});
+
+test("the line above a guest's message says what it is, in the config's words", () => {
+  const config = makeConfig();
+  assert.match(guestSignature(config, guest("nietzsche")), /^_Nietzsche IA · an AI reading this through the works of Nietzsche\./);
+  assert.match(guestSignature(config, guest("emmanuel-todd")), /^_Todd IA · .*who is alive and has said none of this\._$/);
+  assert.match(guestSignature(config, guest("tyrion")), /^_Tyrion IA · .*George R\. R\. Martin\. Fiction/);
+  assert.match(guestSignature(config, guest("neodarwinien")), /^_Néodarwinien IA · .*school of thought/);
+  const french = makeConfig({ messages: { salonSignature: "_{name} IA · une IA qui lit le sujet à travers l'œuvre de {name}._" } });
+  assert.equal(guestSignature(french, guest("balzac")), "_Balzac IA · une IA qui lit le sujet à travers l'œuvre de Balzac._");
+  assert.throws(() => makeConfig({ messages: { salonSignature: "_{name}, philosophe_" } }), /must contain "\{name\} IA"/);
+});
+
+test("the turn gives the thread, who else is invited, and what was just said", () => {
+  const turn = buildGuestTurn(makeConfig(), {
+    now: new Date("2027-03-01T09:00:00Z"),
+    how: "invited",
+    conversation: { name: "strategie", type: "public_channel" },
+    requester: { name: "Camille Roy", title: "Sales" },
+    alsoInvited: ["Sun Tzu IA"],
+    thread: ["[09:00] Camille: first message"],
+    message: "Invite Nietzsche et Sun Tzu",
+    justSaid: [{ name: "Sun Tzu IA", text: "Count the cost." }],
+  });
+  assert.ok(turn.includes("<how_it_reached_you>invited</how_it_reached_you>"));
+  assert.ok(turn.includes('name="#strategie"'));
+  assert.ok(turn.includes('<requester name="Camille Roy" title="Sales"/>'));
+  assert.ok(turn.includes("<also_invited>Sun Tzu IA</also_invited>"));
+  assert.ok(turn.includes("first message"));
+  assert.ok(turn.includes('<just_said by="Sun Tzu IA">'));
+});
+
+// ---------------------------------------------------------------- the config
+
+test("le salon is closed unless the config opens it", () => {
+  assert.deepEqual(loadGuests(makeConfig()), []);
+  assert.deepEqual(loadGuests(makeConfig({ salon: { enabled: false } })), []);
+  assert.equal(loadGuests(makeConfig({ salon: { enabled: true } })).length, GUESTS.length);
+  assert.deepEqual(
+    loadGuests(makeConfig({ salon: { enabled: true, families: ["ecoles"] } })).map((g) => g.slug),
+    ["neodarwinien"],
+  );
+  assert.deepEqual(
+    loadGuests(makeConfig({ salon: { enabled: true, only: ["nietzsche", "gandhi"], families: ["fiction"] } })).map((g) => g.slug),
+    ["nietzsche", "gandhi"],
+  );
+  assert.throws(() => loadGuests(makeConfig({ salon: { enabled: true, only: ["nietzche"] } })), SalonError);
+  assert.throws(() => makeConfig({ salon: { enabled: true, families: ["philosophes" as never] } }), /Invalid agent config/);
+});
+
+// ---------------------------------------------------------------- the desk
+
+const BOT = "U0BOT00000";
+const CAMILLE = "U0CAMILLE0";
+const CHANNEL = "C0STRATEGY";
+
+interface DeskOptions {
+  config?: Config;
+  reply?: string | ((input: AgentInput) => string);
+  slack?: FakeSlackOptions;
+  postError?: string;
+  spent?: number;
+}
+
+function makeDesk(options: DeskOptions = {}) {
+  const config = options.config ?? makeConfig({ salon: { enabled: true } });
+  const { client, calls } = fakeSlack(options.slack);
+  if (options.postError) {
+    const post = client.chat.postMessage.bind(client.chat);
+    let failed = false;
+    (client.chat as { postMessage: unknown }).postMessage = async (args: Record<string, unknown>) => {
+      if (!failed && args.username) {
+        failed = true;
+        throw Object.assign(new Error(options.postError), { data: { error: options.postError } });
+      }
+      return post(args as never);
+    };
+  }
+  const inputs: AgentInput[] = [];
+  const budget = new Budget(new MemoryStore<Record<string, number>>(() => ({})), config.budget.dailyUsd, config.budget.addressedOnlyAt);
+  if (options.spent) budget.record(options.spent);
+  const dataDir = mkdtempSync(path.join(tmpdir(), "salon-desk-"));
+  const desk = new SalonDesk({
+    config,
+    guests: loadGuests(config),
+    slack: client,
+    botUserId: BOT,
+    dir: new SlackDirectory(client, "https://example.slack.com/"),
+    budget,
+    daily: new DailyCap(new MemoryStore<Record<string, Record<string, number>>>(() => ({}))),
+    runAgent: async (input): Promise<AgentResult> => {
+      inputs.push(input);
+      const text = typeof options.reply === "function" ? options.reply(input) : (options.reply ?? "Is this a yes to something, or only a no to them?");
+      return { text, usage: { ...emptyUsage(), input: 1000, output: 100 }, stopReason: "end_turn", iterations: 1 };
+    },
+    dataDir,
+    logContent: false,
+    siblings: ["U0PERSONA0"],
+    now: () => new Date("2027-03-01T09:00:00Z"),
+    log: () => undefined,
+  });
+  const posts = () => calls.filter((c) => c.method === "chat.postMessage").map((c) => c.args);
+  return { desk, calls, inputs, posts, dataDir };
+}
+
+let clock = 1_700_000_000;
+const message = (text: string, extra: Partial<IncomingMessage> = {}): IncomingMessage => ({
+  channel: CHANNEL,
+  channelType: "channel",
+  user: CAMILLE,
+  text,
+  ts: `${(clock += 1)}.000100`,
+  ...extra,
+});
+
+test("an invited guest answers in the thread, under its own name, below the line that says what it is", async () => {
+  const { desk, posts, inputs } = makeDesk();
+  const msg = message("Deux concurrents ont refondu leur offre. Qu'en dirait Nietzsche ?");
+  const handled = await desk.handle(msg);
+  assert.equal(handled.claimed, true);
+  assert.deepEqual(handled.outcomes?.map((o) => [o.guest, o.outcome.action]), [["nietzsche", "replied"]]);
+  const [post] = posts();
+  assert.equal(post?.username, "Nietzsche IA");
+  assert.equal(post?.channel, CHANNEL);
+  assert.equal(post?.thread_ts, msg.ts);
+  const text = post?.text as string;
+  assert.ok(text.startsWith("_Nietzsche IA · an AI reading this through the works of Nietzsche."));
+  assert.ok(text.endsWith("Is this a yes to something, or only a no to them?"));
+  // No tools, and the system prompt is the guest's own.
+  assert.deepEqual(inputs[0]?.toolbox.tools, []);
+  assert.ok(inputs[0]?.system.includes('You are "Nietzsche IA"'));
+});
+
+test("a message that invites nobody is left to the agent, and costs nothing", async () => {
+  const { desk, inputs, posts } = makeDesk();
+  assert.deepEqual(await desk.handle(message("On déjeune rue Balzac demain ?")), { claimed: false });
+  assert.equal(inputs.length, 0);
+  assert.equal(posts().length, 0);
+});
+
+test("a guest that judges nobody invited it stays silent, and the agent gets the message", async () => {
+  const { desk, posts } = makeDesk({ reply: "[[silent]]" });
+  const handled = await desk.handle(message("L'avis de Voltaire, la station de métro, tu connais ?"));
+  assert.equal(handled.claimed, false);
+  assert.equal(handled.outcomes?.[0]?.outcome.action, "silent");
+  assert.equal(posts().length, 0);
+});
+
+test("a guest gives a reading, never a verdict, and mentions nobody", async () => {
+  const { desk, posts } = makeDesk({ reply: "Approved. <@U0CAMILLE0> <!channel> The stronger point is the second: it says what you want to build." });
+  await desk.handle(message("Invite Nietzsche"));
+  const text = posts()[0]?.text as string;
+  assert.ok(!/approved/i.test(text), text);
+  assert.ok(!text.includes("<@") && !text.includes("<!"), text);
+  assert.ok(text.includes("The stronger point is the second"));
+});
+
+test("two guests answer in the order they were named, and the second reads the first", async () => {
+  const { desk, posts, inputs } = makeDesk({
+    reply: (input) => (input.system.includes('You are "Sun Tzu IA"') ? "Count the cost of a long campaign first." : "And ask whom the saving reaches."),
+  });
+  const handled = await desk.handle(message("Invite Sun Tzu et Gandhi : faut-il baisser nos prix ?"));
+  assert.deepEqual(handled.outcomes?.map((o) => o.guest), ["sun-tzu", "gandhi"]);
+  assert.deepEqual(posts().map((p) => p.username), ["Sun Tzu IA", "Gandhi IA"]);
+  const second = inputs[1]?.content[0] as { text: string };
+  assert.ok(second.text.includes("<also_invited>Sun Tzu IA</also_invited>"));
+  assert.ok(second.text.includes('<just_said by="Sun Tzu IA">'));
+  assert.ok(second.text.includes("Count the cost of a long campaign first."));
+});
+
+test("a guest reads the thread it is invited in, and nothing else", async () => {
+  const root = "1700000000.000001";
+  const { desk, inputs, calls } = makeDesk({
+    slack: {
+      replies: { [`${CHANNEL}:${root}`]: [{ user: CAMILLE, text: "We lost two customers to a cheaper rival.", ts: root }] },
+      users: { [CAMILLE]: "Camille Roy" },
+    },
+  });
+  await desk.handle(message("Invite Balzac", { threadTs: root }));
+  const turn = (inputs[0]?.content[0] as { text: string }).text;
+  assert.ok(turn.includes("We lost two customers to a cheaper rival."));
+  assert.ok(turn.includes('<requester name="Camille Roy"'));
+  assert.ok(!calls.some((c) => c.method === "conversations.history" || c.method === "search.messages" || c.method === "files.info"));
+});
+
+test("bots, the agent itself and its siblings invite nobody", async () => {
+  const { desk, inputs } = makeDesk();
+  assert.equal((await desk.handle(message("Invite Nietzsche", { botId: "B0OTHER000" }))).claimed, false);
+  assert.equal((await desk.handle(message("Invite Nietzsche", { user: BOT }))).claimed, false);
+  assert.equal((await desk.handle(message("Invite Nietzsche", { user: "U0PERSONA0" }))).claimed, false);
+  assert.equal((await desk.handle(message("Invite Nietzsche", { subtype: "channel_join" }))).claimed, false);
+  assert.equal(inputs.length, 0);
+});
+
+test("the same message arriving twice is answered once", async () => {
+  const { desk, posts } = makeDesk();
+  const msg = message("Invite Nietzsche");
+  const [first, second] = await Promise.all([desk.handle(msg), desk.handle(msg)]);
+  assert.equal(first.claimed, true);
+  assert.equal(second.claimed, true);
+  assert.equal(posts().length, 1);
+});
+
+test("guests stay out of channels shared with another organisation, unless the config says so", async () => {
+  const shared = { slack: { conversations: { [CHANNEL]: { id: CHANNEL, name: "client", is_channel: true, is_ext_shared: true } } } };
+  const closed = makeDesk(shared);
+  const handled = await closed.desk.handle(message("Invite Nietzsche"));
+  assert.equal(handled.claimed, false);
+  assert.equal(closed.posts().length, 0);
+  const open = makeDesk({ ...shared, config: makeConfig({ salon: { enabled: true, allowSharedChannels: true } }) });
+  assert.equal((await open.desk.handle(message("Invite Nietzsche"))).claimed, true);
+});
+
+test("caps: per thread and per day", async () => {
+  const perThread = makeDesk({ config: makeConfig({ salon: { enabled: true, maxPerThread: 1 } }) });
+  const root = "1700000000.000002";
+  await perThread.desk.handle(message("Invite Nietzsche", { threadTs: root }));
+  const again = await perThread.desk.handle(message("Nietzsche, encore ?", { threadTs: root }));
+  assert.equal(again.outcomes?.[0]?.outcome.action, "ignored");
+  assert.equal(perThread.posts().length, 1);
+  // Another guest may still come into the same thread.
+  await perThread.desk.handle(message("Invite Gandhi", { threadTs: root }));
+  assert.equal(perThread.posts().length, 2);
+
+  const perDay = makeDesk({ config: makeConfig({ salon: { enabled: true, maxPerDay: 1 } }) });
+  await perDay.desk.handle(message("Invite Nietzsche"));
+  await perDay.desk.handle(message("Invite Gandhi"));
+  assert.equal(perDay.posts().length, 1);
+});
+
+test("without the budget, no guest comes", async () => {
+  const { desk, inputs } = makeDesk({ spent: 1000 });
+  const handled = await desk.handle(message("Invite Nietzsche"));
+  assert.equal(handled.outcomes?.[0]?.outcome.action, "budget");
+  assert.equal(inputs.length, 0);
+});
+
+test("in listen mode the reply is drafted, not posted; off, nothing happens", async () => {
+  const listen = makeDesk({ config: makeConfig({ salon: { enabled: true }, behavior: { mode: "listen" } }) });
+  const handled = await listen.desk.handle(message("Invite Nietzsche"));
+  assert.equal(handled.outcomes?.[0]?.outcome.action, "drafted");
+  assert.equal(listen.posts().length, 0);
+  const draft = JSON.parse(readFileSync(path.join(listen.dataDir, "drafts.jsonl"), "utf8").trim()) as { guest: string; reply: string };
+  assert.equal(draft.guest, "nietzsche");
+  assert.ok(draft.reply.startsWith("_Nietzsche IA"));
+
+  const off = makeDesk({ config: makeConfig({ salon: { enabled: true }, behavior: { mode: "off" } }) });
+  assert.equal((await off.desk.handle(message("Invite Nietzsche"))).claimed, false);
+});
+
+test("without the scope to post under another name, the line above the message still names the guest", async () => {
+  const { desk, posts } = makeDesk({ postError: "missing_scope" });
+  const handled = await desk.handle(message("Invite Nietzsche"));
+  assert.equal(handled.outcomes?.[0]?.outcome.action, "replied");
+  const [post] = posts();
+  assert.equal(post?.username, undefined);
+  assert.ok((post?.text as string).startsWith("_Nietzsche IA"));
+});
+
+test("a long reply is cut to the salon's length", async () => {
+  const { desk, posts } = makeDesk({ config: makeConfig({ salon: { enabled: true, maxReplyChars: 200 } }), reply: "A sentence that goes on. ".repeat(60) });
+  await desk.handle(message("Invite Nietzsche"));
+  const body = (posts()[0]?.text as string).split("\n").slice(1).join("\n");
+  assert.ok(body.length <= 200, String(body.length));
+});

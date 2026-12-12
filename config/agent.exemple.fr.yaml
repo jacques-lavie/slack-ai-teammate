@@ -79,6 +79,22 @@ access:
 #   shadowSignatureAway: "_{name} · Shadow IA de {member}, en congé jusqu'au {until}. Une IA : rien ici n'engage {member}._"
 #   shadowHandover: "Bon retour. Pendant ton absence, {name}, ton Shadow IA, a répondu à {count} message(s) qui t'étaient adressés :"
 
+# Le salon : des invités que l'équipe appelle pour un sujet (« invite Nietzsche », « qu'en dirait
+# Sun Tzu ? »). Ils lisent le fil, donnent une lecture, jamais une décision : npm run salon -- list
+# salon:
+#   enabled: true
+#   families: [auteurs, ecoles, fiction, mbti, pays]
+#   only: []                    # ou une liste fermée : [nietzsche, gandhi, la-fontaine]
+#   maxGuestsPerMessage: 2
+#   maxReplyChars: 700
+#   maxPerThread: 4             # par invité et par fil
+#   maxPerDay: 30
+# messages:
+#   salonSignature: "_{name} IA · une IA qui lit ce sujet à travers l'œuvre de {name}. Un pastiche, jamais une citation._"
+#   salonSignatureLiving: "_{name} IA · une IA qui applique la méthode publiée de {name}, qui est en vie et n'a rien dit de tout cela._"
+#   salonSignatureFiction: "_{name} IA · une IA à la manière d'un personnage de {work}, de {author}. Fiction, sans une réplique de l'original._"
+#   salonSignatureSchool: "_{name} IA · une IA qui applique les thèses d'une école de pensée. Une lecture, pas un verdict._"
+
 # Les débats entre agents (il faut la persona ci-dessus).
 # debate:
 #   enabled: true

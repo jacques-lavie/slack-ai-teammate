@@ -1,6 +1,8 @@
-# slack-ai-teammate
+# la.vie
 
-An AI teammate for Slack: a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. And, if you want it, a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most.
+**la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
+
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; fifteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; and a salon of 112 guests, from Nietzsche to La Fontaine, whom you call into a thread to read a subject through a body of work.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
@@ -34,7 +36,9 @@ An invented thread, at Acme, to show what that looks like:
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
-- **Thirteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **Fifteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **A salon of 112 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Twelve authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country. A reading, never a decision. See [Le salon](#le-salon).
+- **Slack, and experimentally Teams and Mattermost.** The same agents and the same rules on three chat platforms. See [Teams and Mattermost](#teams-and-mattermost).
 - **A Shadow IA for each member.** An AI that answers the work questions addressed to a colleague on leave, from their work messages and from what they chose to share. Nothing private, the person's consent is required, and the company decides when it may speak. See [Shadow IA](#shadow-ia).
 - **A first name that says "IA".** Every agent bears a French first name with "IA" in capitals, and a shadow signs each of its messages: nobody takes an AI for a colleague.
 - **On the team's side.** Every agent carries the same rule: serve the company and the people who work in it, weigh both, and say so when they pull apart. See [Useful, and on the team's side](#useful-and-on-the-teams-side).
@@ -513,7 +517,7 @@ For a service that already exposes an MCP server, a few lines of configuration a
 
 ## Ready-made agents
 
-Thirteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
+Fifteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
 
 | Command | First name | Role | Speaks up on its own when… |
 |---|---|---|---|
@@ -525,13 +529,15 @@ Thirteen cards, ready to use, hired in one command. The idea behind the cast: a 
 | `professeur-de-francais` | MarIAnne | French teacher | a text is going out to customers with a mistake that would embarrass its author |
 | `specialiste-polynesie-francaise` | TIAre | French Polynesia specialist | the talk turns to French Polynesia and a fact is wrong or a custom overlooked |
 | `chief-sciences-humaines` | SophIA | Chief Humanities Officer | a decision assumes a behaviour that research contradicts |
+| `productiviste` | MaximilIAn | The Productivist | someone says they lack the time for a task that is mostly typing, reading or switching windows |
+| `haenl1` | HaenlIA | Statistician, PhD in statistics: data quality and pricing theory | a decision rests on a figure the data cannot support, or a price is about to be set with no estimate of demand |
 | `comptable` | VIAnney | Accountant | a figure does not add up, or the effect on cash is forgotten |
 | `secretaire-de-direction` | FabIAn | Executive assistant | a decision is taken without an owner or a date |
 | `designer` | LivIA | Designer | what is about to be published will not be readable |
 | `juriste` | OrIAne | Legal counsel | a commitment is being made in a thread and nobody read it as one |
 | `analyste-de-donnees` | JulIA | Data analyst | a number is wrong, or a conclusion rests on too little data |
 
-The first eight are the house roles, the last five the classics. The commands are in French, on purpose.
+The first ten are the house roles, the last five the classics. The commands are in French, on purpose.
 
 ```bash
 npm run archetype -- list
@@ -555,6 +561,112 @@ What every card carries, on top of a role and a voice:
 - **A French first name that carries "IA",** like every default name of the house, and a colour for its avatar.
 
 An agent born from a card starts in `listen` mode: it thinks, posts nothing, and its drafts go to `data/drafts.jsonl`. You read them, then you switch to `on`. The cards are in [`src/archetypes.ts`](src/archetypes.ts): add your own.
+
+### The Productivist, and the months of life
+
+MaximilIAn teaches one habit at a time: touch typing, dictation, text snippets, keyboard shortcuts, reading with a purpose, faster listening, a second screen, batching interruptions. For each one he gives what it returns, what it costs to learn, and what research really says about it, including when the evidence is thin: there is no "speed reading" that doubles the speed and keeps all the meaning, and he says so.
+
+The arithmetic: hours a day on the task × (1 − 1 / speed-up) × 218 working days, minus the hours spent learning, converted into months of waking life (sixteen hours a day).
+
+```bash
+npm run productiviste
+```
+
+| Habit | The example's assumption | A year | Over thirty years |
+|---|---|---|---|
+| Touch typing | 1.5 h of typing a day, from 40 to 65 words a minute | 126 h | 7.7 months of life |
+| Reading with a purpose | 1.5 h of reading a day, 30% saved | 75 h | 4.6 months |
+| A second screen | 3 h a day on two-window work, 10% faster | 59 h | 3.7 months |
+| Dictation | 45 min of first drafts a day, 1.5 times faster | 55 h | 3.3 months |
+| Text snippets | 30 min of repeated text a day, twice as fast | 55 h | 3.4 months |
+| Batching interruptions | 45 min a day lost to picking the thread up again, a third recovered | 55 h | 3.4 months |
+| Faster listening | 30 min of recordings a day, at 1.5 times their speed | 36 h | 2.2 months |
+| Keyboard shortcuts | 1 h a day between windows and menus, 15% faster | 28 h | 1.7 months |
+
+Together: 489 hours a year, or 30 months of waking life over thirty years of work, when the habits bear on different tasks. These are assumptions, not promises: enter your own figures.
+
+```bash
+npm run productiviste -- frappe --hours 2 --from 35 --to 70
+```
+
+The time won belongs to the person: the card forbids turning it into a reason to load them with more, promising a speed paid for in comprehension or sleep, and timing anyone.
+
+## Le salon
+
+Write "invite Nietzsche" or "what would Sun Tzu say?" in a thread: an AI reads your subject through the works and answers under the name "Nietzsche IA". It gives a reading, never a decision, and the thread goes back to the people.
+
+A thread at Acme, an invented company. The replies are the ones the model gave in a trial run:
+
+> **Sam** We are thinking of cutting our prices by 15% to answer a cheaper rival. Invite Sun Tzu and Gandhi.
+>
+> **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
+> A 15% cut meets the rival on the ground they chose. Cheapness is their strong point, and you would be attacking it head-on. […] What can they not afford to do at their price: service, reliability, trust? That is where you are full. […] A rival is a competitor, not an enemy, and the customer is neither. Which ground do you want this contest decided on?
+>
+> **Gandhi IA** _Gandhi IA · an AI reading this through the works of Gandhi. A pastiche, never a quotation._\
+> I would test the means before the end. If every seller answers a cut with a deeper cut, where does the 15% finally land? Often on the people who make and serve […] My friend Sun Tzu counts the cost in months. I would also count it in people. […] Whose shoulders should this 15% rest on?
+
+The whole thread, and others with a character of fiction or a school of thought, are in [`examples/08-le-salon.md`](examples/08-le-salon.md).
+
+### What it is for
+
+- **Research and universities.** Put a question to an author, or two authors to each other, with the works named and the known misreadings kept out: Nietzsche's card lists nine of them.
+- **Teaching.** Learn a body of thought by watching it work on a case of today, rather than by reading its summary.
+- **Companies, associations, teams.** One more pair of eyes before a decision, to work better or to be better: Sun Tzu counts what a price war costs, Gandhi asks on whom it falls.
+- **For fun.** Ask Tyrion Lannister how to announce a delay, or La Fontaine what he makes of an ultimatum.
+
+### The guests
+
+| Family | How many | Who |
+|---|---|---|
+| `auteurs` | 12 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
+| `ecoles` | 1 | The neo-Darwinian: eighteen theses of the modern synthesis, from Weismann to Dawkins, and what it does not say |
+| `fiction` | 12 | The main characters of *Game of Thrones*: Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
+| `mbti` | 48 | Three figures for each of the sixteen types: `npm run salon -- mbti` |
+| `pays` | 50 | One thinker per country: `npm run salon -- pays` |
+
+Some figures count in two families: 112 cards in all.
+
+- An MBTI type lent to someone who never took the test is a convention of reading, not a fact. A guest never names its type.
+- One name per country is a choice, and it can be argued with: change it, or add yours, in [`src/invites/pays.ts`](src/invites/pays.ts).
+- The characters of fiction are described in our own words, with no line of the original. This project is not affiliated with George R. R. Martin or HBO.
+
+### What a guest does, and does not do
+
+- **It has to be invited.** An inviting phrase ("invite", "what would… say", "ask", « qu'en dirait », « l'avis de »), or its name at the head of a message. "Lunch on rue Balzac" invites nobody, and a guest that doubts it was called stays silent.
+- **It signs.** The first line is written by the code, not by the model: who is speaking, and that it is an AI. Its name carries "IA", like every agent's name here.
+- **A reading, never a decision.** The filter used for the founder persona removes any "approved" or "rejected".
+- **No invented quotation.** It points to a work by its title and passage, with no quotation marks around sentences the author never wrote.
+- **Anachronism is said.** Sun Tzu knew nothing of software: it reasons by analogy, and says so.
+- **A living author is never impersonated.** For Emmanuel Todd, the AI applies his published method, in the third person, and recalls that he said none of it.
+- **No tools.** It reads the thread it is called in, and nothing else: no file, no search, no memory.
+- **Caps.** Two guests per message, 700 characters per reply, four replies per guest and per thread, thirty a day. Never in a channel shared with another organisation.
+
+### Opening it
+
+Le salon is closed until the config opens it:
+
+```yaml
+salon:
+  enabled: true
+  # families: [auteurs, ecoles]              # default: all of them
+  # only: [nietzsche, gandhi, la-fontaine]   # or a closed list
+```
+
+To try it without Slack:
+
+```bash
+npm run salon -- list
+```
+
+```bash
+npm run salon -- show nietzsche
+```
+
+```bash
+npm run salon -- ask sun-tzu,gandhi "Should we cut our prices by 15%?"
+```
+
+`ask` calls the Claude API and posts nowhere. The cards are in [`src/invites/`](src/invites/): add yours.
 
 ## Shadow IA
 
@@ -654,6 +766,56 @@ Shadows go through the main agent's Slack app: no extra app to create. With the 
 
 Before you switch it on: a Shadow IA is built from what a person wrote at work. Tell the team, ask for consent that is freely given (a refusal must cost nobody anything), and check what your legal framework requires: data protection, and informing staff representatives.
 
+## Teams and Mattermost
+
+The same agents and the same rules on two other chat platforms. The agents' code does not change: each platform gets a small driver (read a thread, post, look someone up), presented to the agents as the Slack client they already know.
+
+**Experimental.** Both versions were written from the two platforms' public documentation and tested against fake servers ([`test/platforms.test.ts`](test/platforms.test.ts)). They have not yet run against a live Teams tenant or a live Mattermost server: expect adjustments, and open an issue when something breaks.
+
+| | Slack | Mattermost | Teams |
+|---|---|---|---|
+| Connection | Socket Mode, nothing to expose | Outgoing WebSocket, nothing to expose | Teams calls the bot: a public HTTPS address is needed |
+| The agent, its rules, its memory, its budget | yes | yes | yes |
+| Le salon and the Shadow IA | under their own name | under the agent's name, the first line says who speaks | same |
+| Reading history | yes | yes | no: the agent knows what it received since it started |
+| Founder persona, debates | yes | not yet | not yet |
+| Human go-ahead by buttons | yes | not yet: a tool that needs one is refused | same |
+| Files | yes | no | no |
+| Reactions | yes | yes | no |
+
+### Mattermost
+
+1. Create a bot account (System Console > Integrations > Bot Accounts), copy its token, and add the bot to the channels where it works.
+2. In `.env`: `MATTERMOST_URL` (your server's address) and `MATTERMOST_TOKEN`. Node 22 or later is needed.
+3. Start it:
+
+   ```bash
+   npm run start:mattermost
+   ```
+
+### Teams
+
+1. Create a bot in Azure (an "Azure Bot" resource, single tenant). Note its App ID, its secret and the tenant ID, then enable the Microsoft Teams channel.
+2. Put an HTTPS address in front of port 3978, and give `https://your-address/api/messages` as the messaging endpoint.
+3. In `.env`: `MICROSOFT_APP_ID`, `MICROSOFT_APP_PASSWORD`, `MICROSOFT_APP_TENANT_ID`.
+4. Install the app in Teams (an app manifest that carries the bot's ID), then start it:
+
+   ```bash
+   npm run start:teams
+   ```
+
+Every request is checked before it is read: a token signed by the Bot Framework, issued for this bot, and for the service address the bot will answer to. In a channel, Teams gives a bot only the messages that mention it, unless the app was granted the resource-specific consent to read the channel.
+
+### Identifiers
+
+The config speaks in Slack-shaped IDs (`U…`, `C…`). On these two platforms, one command gives the ID that stands for a user or a channel, for `access.admins`, `access.denyChannels` or `shadows.members`:
+
+```bash
+npm run platform-id -- user <the platform's own ID>
+```
+
+On these platforms, membership is checked for every channel before anything is read for someone: "public" there means public to one team, not to everyone who can write to the agent.
+
 ## Several agents
 
 An agent is one Slack app, one config file and one process. To run several, each with its own role and character:
@@ -670,6 +832,7 @@ The founder persona is the exception: it runs in the same process as the agent w
 
 - Messages addressed to the agent, the context it reads to answer, and attached images are sent to Anthropic's API.
 - The persona and the debates only send the thread they take place in, with no file and no image.
+- **Le salon.** A guest receives only the thread it is called in, with no file and no image, and its card. The cards are in the repository: nothing in them comes from your data.
 - Notes, the spending counter, the debate counters and drafts stay on your machine, under `data/`.
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.
@@ -692,6 +855,10 @@ The founder persona is the exception: it runs in the same process as the agent w
 - A debate takes place between two agents, in a channel. Not in a direct message.
 - A Shadow IA knows what its card says, and nothing that happened since the card was made. Leave dates are those written in the config: it does not read anyone's calendar or Slack status.
 - The private-life sieve knows French and English words. In another language, rely on the review of the card.
+- A guest of the salon is a pastiche drawn from a card: it does not have the text of the works in front of it and can be wrong about a passage. Check a reference before you reuse it.
+- An invitation is recognised in French and in English. In another language, call the guest by name at the head of the message.
+- The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates, no go-ahead by buttons and no files on these platforms.
+- The Productivist's gains are assumptions with figures, not measurements: they are worth what the hours you enter are worth.
 
 ## Tests
 
@@ -703,7 +870,7 @@ npm test
 npm run typecheck
 ```
 
-The tests run without Slack or an API key: Slack is simulated, the model is simulated, and the SDK's tool loop talks to a fake local server. Among other things they cover the privacy check on the card, the "looks like an idea" filter, the call by name, the caps and the turn order of a debate, the impossibility of a loop, the sentence cut, the presence of the common rule in every prompt, the format of the first names and the image prompt.
+The tests run without Slack or an API key: Slack is simulated, the model is simulated, and the SDK's tool loop talks to a fake local server. Among other things they cover the privacy check on the card, the "looks like an idea" filter, the call by name, the caps and the turn order of a debate, the impossibility of a loop, the sentence cut, the presence of the common rule in every prompt, the format of the first names and the image prompt. They also cover le salon (who is invited and who is not, the signature, the caps), the Productivist's arithmetic, and the Teams and Mattermost versions against fake servers (request signatures included).
 
 ## License
 

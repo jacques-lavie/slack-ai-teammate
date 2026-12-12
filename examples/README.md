@@ -1,6 +1,6 @@
 # Examples
 
-Seven invented threads and one invented persona card. The company is always Acme, in a different trade each time; the business agent is LucIA, the founder persona is FlorIAn (the founder is called Florian). No real company, person or figure appears here.
+Eight invented settings and one invented persona card. The company is always Acme, in a different trade each time; the business agent is LucIA, the founder persona is FlorIAn (the founder is called Florian). No real company, person or figure appears here.
 
 Read one, and you have the idea: an agent that knows the trade gives a position, an agent with the founder's eye objects, and the thread ends on one line that says what the people have to decide.
 
@@ -13,6 +13,7 @@ Read one, and you have the idea: an agent that knows the trade gives a position,
 | [`05-restaurant-phone-bookings.md`](05-restaurant-phone-bookings.md) | Restaurant | A figure read too fast, corrected by the agent that quoted it |
 | [`06-on-its-own.md`](06-on-its-own.md) | Bike workshops | The persona speaks up without being asked, once, then leaves the thread to the people |
 | [`07-silence.md`](07-silence.md) | Online shop | Seven moments where the persona or the debate stayed silent, and which rule decided |
+| [`08-le-salon.md`](08-le-salon.md) | Several | Guests called into a thread: two authors answering each other, a fable, a school of thought, a living author kept in the third person, a character of fiction |
 | [`persona.example.json`](persona.example.json) | | A complete persona card, with the French fields, as `npm run distill-persona` would write it and a person would approve it |
 
 ## How to read a thread

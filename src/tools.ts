@@ -147,6 +147,7 @@ export function buildTools(ctx: ToolContext): Toolbox {
     }
     const outcome = await ctx.approvals.request({ channel, threadTs, approvers, title, preview });
     if (outcome === "approved") return undefined;
+    if (outcome === "unavailable") return "Not done: on this platform there is no way yet to ask a human for a go-ahead.";
     return outcome === "declined"
       ? "Not done: the request was declined."
       : "Not done: nobody answered the approval request in time.";

@@ -2,7 +2,8 @@ import { randomBytes } from "node:crypto";
 import type { WebClient } from "@slack/web-api";
 import type { Config } from "./config.js";
 
-export type ApprovalOutcome = "approved" | "declined" | "expired";
+/** unavailable: this platform has no way yet to ask a human for a go-ahead. */
+export type ApprovalOutcome = "approved" | "declined" | "expired" | "unavailable";
 
 export interface ApprovalRequest {
   /** Where the request is posted. */

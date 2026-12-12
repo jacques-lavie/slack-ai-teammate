@@ -131,6 +131,19 @@ access:
 #     enabled: false
 #     minChars: 280
 
+# ---------------------------------------------------------------- le salon
+# Guests the team calls in for one subject ("invite Nietzsche", "what would Sun Tzu say?").
+# They read the thread and give a reading, never a decision. See them all: npm run salon -- list
+# salon:
+#   enabled: true
+#   families: [auteurs, ecoles, fiction, mbti, pays]
+#   only: []                    # or a closed list: [nietzsche, gandhi, la-fontaine]
+#   maxGuestsPerMessage: 2
+#   maxReplyChars: 700
+#   maxPerThread: 4             # per guest and per thread
+#   maxPerDay: 30
+#   allowSharedChannels: false
+
 # ---------------------------------------------------------------- les Shadow IA
 # An AI stand-in for a member of the team, built from their own work messages and from what
 # they chose to share: npm run shadow -- distill --user U0123ABCDEF --in exports/

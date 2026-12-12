@@ -11,6 +11,7 @@ import { buildPersonaIdentity, enforceOpinionOnly, isCalledByName, PersonaAgent,
 import { DailyCap } from "./humanize.js";
 import { Memory, type Note } from "./memory.js";
 import { loadPersona } from "./persona.js";
+import { loadGuests, SalonDesk } from "./salon.js";
 import { loadShadows, ShadowDesk, type HandoverItem } from "./shadow.js";
 import { buildIdentity } from "./prompt.js";
 import type { IncomingMessage, SlackFileRef } from "./router.js";
@@ -209,25 +210,47 @@ async function main(): Promise<void> {
         })
       : undefined;
 
-  // A request for a debate ("débattez-en") is taken by the debate; a message for a shadow is
-  // taken by the shadow; everything else goes to the agent. Messages written by bots, the
-  // other agent included, start nothing in any of them.
+  // Optional: le salon, the guests a team invites for one subject ("invite Nietzsche"). They post
+  // through the main app, under their own name followed by "IA", and read only the thread.
+  const guests = loadGuests(config);
+  const salonDesk =
+    guests.length > 0
+      ? new SalonDesk({
+          config,
+          guests,
+          slack: app.client,
+          botUserId,
+          dir,
+          budget,
+          daily,
+          runAgent,
+          dataDir: env.dataDir,
+          logContent: env.logContent,
+          siblings: personaBotId ? [personaBotId] : [],
+        })
+      : undefined;
+
+  // A request for a debate ("débattez-en") is taken by the debate; an invitation is taken by the
+  // guest; a message for a shadow is taken by the shadow; everything else goes to the agent.
+  // Messages written by bots, the other agent included, start nothing in any of them.
   const dispatch = async (
     event: unknown,
     agent: { handle: (msg: IncomingMessage) => Promise<unknown> },
     desk?: ShadowDesk,
+    salon?: SalonDesk,
   ): Promise<void> => {
     const msg = toIncoming(event as Record<string, unknown>);
     if (!msg) return;
     if (debate && claimed(await debate.onMessage(msg))) return;
+    if (salon && (await salon.handle(msg)).claimed) return;
     if (desk && (await desk.handle(msg)).claimed) return;
     await agent.handle(msg);
   };
 
   // A mention in a channel arrives twice (app_mention and message): the pipeline dedupes.
-  // The shadows listen on the main app only, so that a message reaches them once.
-  app.event("app_mention", ({ event }) => dispatch(event, teammate, shadowDesk));
-  app.event("message", ({ event }) => dispatch(event, teammate, shadowDesk));
+  // The shadows and the guests listen on the main app only, so that a message reaches them once.
+  app.event("app_mention", ({ event }) => dispatch(event, teammate, shadowDesk, salonDesk));
+  app.event("message", ({ event }) => dispatch(event, teammate, shadowDesk, salonDesk));
 
   if (personaApp && persona && personaBotId) {
     const self = persona;
