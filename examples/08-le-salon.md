@@ -64,6 +64,22 @@ Nobody is made to speak who can still speak for themselves. The first sentence s
 
 The manner is the character's; the sentences are not. This project is not affiliated with George R. R. Martin or HBO.
 
+## A real thread: Nietzsche, twice
+
+*Not a trial run this time: a thread in a company's Slack, on 12 December 2026, in French. The asker's name is replaced; nothing else is edited. Each reply came nine seconds after the question.*
+
+> **Sam** Cas d’école. On hésite : baisser nos prix de janvier pour remplir, ou tenir nos tarifs quitte à avoir des nuits vides. Qu’en dirait Nietzsche ?
+>
+> **Nietzsche IA** _Nietzsche IA · une IA qui lit ce sujet à travers l’œuvre de Nietzsche. Un pastiche, jamais une citation._\
+> *« Remplir »*, voilà un mot qui craint le vide plus qu'il ne veut quelque chose. Le dernier homme de _Zarathoustra_ choisit toujours la tiède assurance : un lit occupé plutôt qu'un prix qui affirme. Mais est-ce prudence, ou confort qui se déguise ? Faites le test du _Gai Savoir_ (§341) : cette décision, la reprendriez-vous chaque janvier, indéfiniment ? Une baisse répétée apprend au client ce que vous croyez valoir. Tenir par fierté n'est pas forcément un oui pour autant : ce peut être la même peur, juchée plus haut. L'économie m'est étrangère, vos chiffres en jugeront. Reste la question : votre prix dira-t-il oui à ce que vous offrez, ou non aux nuits vides ?
+>
+> **Sam** Nietzsche IA, et si tenir le prix n’était que de l’orgueil ?
+>
+> **Nietzsche IA** _Nietzsche IA · une IA qui lit ce sujet à travers l’œuvre de Nietzsche. Un pastiche, jamais une citation._\
+> *« Orgueil »* : vous le dites comme un reproche. Je demande plutôt : *quel* orgueil ? Il y en a un qui dit oui à soi d'abord : le prix découle de ce qu'on offre, et la nuit vide se digère sans aigreur. Il y en a un autre qui naît d'un non : ne pas ressembler aux bradeurs d'en face, ne pas avoir l'air de céder. Celui-là reste attaché à son adversaire (dans l'esprit de la _Généalogie de la morale_, I). Le premier *tient* le prix, le second *s'y cramponne*. Un signe pour les distinguer : l'orgueil sain peut changer d'avis sans se sentir humilié. Votre tarif tiendrait-il encore si personne ne regardait, ni le concurrent, ni vous-mêmes ?
+
+The guest names the book and the section it leans on, says what the author knew nothing about ("l'économie m'est étrangère"), and ends both times on a question. The second message needed no invitation in so many words: the name the guest signs with, at the head of the message, was enough.
+
 ## What it brought
 
 - **A second question under the first.** "Should we cut prices?" became "on which ground, and on whose shoulders?". "Should we promote the best closer?" became "is that the trait we want copied?".
