@@ -11,7 +11,7 @@ Autour de l'agent principal, selon ce que vous activez : un second agent qui por
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
-**Le site** : [la-vie-ia.vercel.app](https://la-vie-ia.vercel.app) résume ce dépôt en exemples, et ouvre une salle d'essai où poser une question à un agent ou à un invité.
+**Le site** : [lavie.app](https://lavie.app) résume ce dépôt en exemples, et ouvre une salle d'essai où poser une question à un agent ou à un invité.
 
 [English version](README.en.md)
 
@@ -1031,13 +1031,15 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 
 ## Le site
 
-[la-vie-ia.vercel.app](https://la-vie-ia.vercel.app) se construit à partir de ce dépôt : les textes sont dans `site/content.mjs`, et tout ce qui se compte ou se liste (invités, agents types, familles, disciplines) est lu dans les README et dans le code, pour qu'une page ne dise rien que le dépôt ne dit pas.
+[lavie.app](https://lavie.app) se construit à partir de ce dépôt : les textes sont dans `site/content.mjs`, et tout ce qui se compte ou se liste (invités, agents types, familles, disciplines) est lu dans les README et dans le code, pour qu'une page ne dise rien que le dépôt ne dit pas.
 
 ```bash
 npm run site
 ```
 
-La commande écrit `.vercel/output`, tel que Vercel le déploie : deux pages (français et anglais) et une fonction, la salle d'essai. Cette salle est ouverte à tous, donc plafonnée par le code (`src/demo.ts`) : avant chaque appel au modèle, il lit le registre du jour, y réserve le coût maximal de la réponse, relit, et ne laisse partir l'appel que si la journée tient sous le plafond ; après l'appel, le coût réel remplace la réserve. Si le registre ne répond pas, la salle ferme : rien n'est dépensé. Le registre ne garde qu'une heure, un montant et une empreinte du visiteur valable un jour, jamais un mot de la question.
+La commande écrit `.vercel/output`, tel que Vercel le déploie : deux pages (français et anglais) et deux fonctions, la salle d'essai et le formulaire de contact. Cette salle est ouverte à tous, donc plafonnée par le code (`src/demo.ts`) : avant chaque appel au modèle, il lit le registre du jour, y réserve le coût maximal de la réponse, relit, et ne laisse partir l'appel que si la journée tient sous le plafond ; après l'appel, le coût réel remplace la réserve. Si le registre ne répond pas, la salle ferme : rien n'est dépensé. Le registre ne garde qu'une heure, un montant et une empreinte du visiteur valable un jour, jamais un mot de la question.
+
+Le formulaire de contact (`src/contact.ts`) envoie chaque message par e-mail et ne le conserve pas. L'adresse qui les reçoit n'est écrite ni sur une page ni dans ce dépôt : la fonction la lit dans ses réglages, `CONTACT_TO`, avec l'expéditeur autorisé `CONTACT_FROM` et la clé du service d'envoi `RESEND_API_KEY`. Sans ces trois réglages, le formulaire répond qu'il est fermé. Trois messages par visiteur et par jour, cent cinquante par jour en tout, et un champ invisible que seuls les robots remplissent.
 
 ## Tests
 

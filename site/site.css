@@ -154,6 +154,19 @@ details.families p { padding: 12px 18px; font-size: 14px; color: var(--muted); }
 .demo .notice { margin: 0; padding: 14px 18px; font-size: 15px; background: var(--yellow-bg); color: var(--yellow); border-bottom: 1px solid var(--line); }
 .demo .thread:empty { display: none; }
 .fine { margin-top: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--muted); max-width: 80ch; }
+/* Contact */
+.contact form { margin-top: 36px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; max-width: 760px; }
+.contact label.field { display: grid; gap: 6px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.contact label.wide, .contact .send { grid-column: 1 / -1; }
+.contact input, .contact textarea { width: 100%; font: 16px/1.45 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid #d6d5d1; border-radius: 6px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.contact textarea { resize: vertical; min-height: 148px; }
+.contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.contact .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact .send { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.contact .state { margin: 0; font-size: 15px; color: var(--muted); }
+.contact .state[data-kind="yes"] { color: var(--green); }
+.contact .state[data-kind="no"] { color: var(--red); }
+.contact .notice { margin-top: 28px; padding: 14px 18px; font-size: 15px; background: var(--yellow-bg); color: var(--yellow); border-radius: 6px; max-width: 760px; }
 [hidden] { display: none !important; }
 
 /* Agents, disciplines, rules, steps */
@@ -204,7 +217,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .section { padding: 72px 0; }
   .hero { padding: 64px 0; }
   .g4, .g3, .g2, .steps { grid-template-columns: minmax(0, 1fr); }
-  .demo form { grid-template-columns: minmax(0, 1fr); }
+  .demo form, .contact form { grid-template-columns: minmax(0, 1fr); }
   .stats b { font-size: 36px; }
   .msg { padding: 10px 14px; }
   .wrap { padding: 0 18px; }

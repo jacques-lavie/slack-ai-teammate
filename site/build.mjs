@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Builds the site: two pages (French at /, English at /en) and the function of the trial room.
+ * Builds the site: two pages (French at /, English at /en) and two functions, the trial room and the contact form.
  *
  *   npm run site        writes .vercel/output, in the layout Vercel deploys as it is
  *
@@ -159,7 +159,7 @@ export function render(lang, { readme, debates, data }) {
   const nav = `<a class="skip" href="#main">${text(t.nav.skip)}</a>
 <header class="nav"><div class="wrap">
 <a class="brand" href="${t.self}">la.vie</a>
-<nav><a href="#exemples">${text(t.nav.examples)}</a><a href="#essai">${text(t.nav.live)}</a><a href="#agents">${text(t.nav.agents)}</a><a href="#disciplines">${text(t.nav.disciplines)}</a><a href="#installer">${text(t.nav.start)}</a></nav>
+<nav><a href="#entreprise">${text(t.nav.company)}</a><a href="#exemples">${text(t.nav.examples)}</a><a href="#essai">${text(t.nav.live)}</a><a href="#agents">${text(t.nav.agents)}</a><a href="#disciplines">${text(t.nav.disciplines)}</a><a href="#installer">${text(t.nav.start)}</a></nav>
 <div class="side"><a class="lang" href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a><a class="btn small" href="${REPO}">${text(t.nav.github)}</a></div>
 </div></header>`;
 
@@ -178,6 +178,14 @@ export function render(lang, { readme, debates, data }) {
 ${p ? `<p class="lead">${text(p)}</p>` : ""}
 ${body}
 </div></section>`;
+
+  // A use, as a card: who it is for, what it does, what holds it, where the README says more.
+  const useCard = (c) => `<div class="card reveal"><span class="tag${c.tone ? ` t-${c.tone}` : ""}">${text(c.tag)}</span><h3>${text(c.title)}</h3><p>${fill(c.html)}</p>
+${c.list ? `<dl>${c.list.map(([k, v]) => `<dt>${text(k)}</dt><dd>${text(v)}</dd>`).join("")}</dl>` : ""}
+${(c.cmds ?? []).map((x) => cmd(t, x.cmd, x.note)).join("")}
+<p class="more">${readmeLink(c.link)}</p></div>`;
+
+  const company = section("entreprise", text(t.company.kicker), t.company.h, t.company.p, `<div class="grid g2">${t.company.cards.map(useCard).join("")}</div>`);
 
   const uses = section(
     "usages",
@@ -287,14 +295,7 @@ ${a.slug === "chief-chaos-officer" ? `<p class="chaos" lang="fr"><span lang="${l
     text(t.more.kicker),
     t.more.h,
     "",
-    `<div class="grid g2">${t.more.cards
-      .map(
-        (c) => `<div class="card reveal"><span class="tag">${text(c.tag)}</span><h3>${text(c.title)}</h3><p>${fill(c.html)}</p>
-${c.list ? `<dl>${c.list.map(([k, v]) => `<dt>${text(k)}</dt><dd>${text(v)}</dd>`).join("")}</dl>` : ""}
-${(c.cmds ?? []).map((x) => cmd(t, x.cmd, x.note)).join("")}
-<p class="more">${readmeLink(c.link)}</p></div>`,
-      )
-      .join("")}</div>`,
+    `<div class="grid g3">${t.more.cards.map(useCard).join("")}</div>`,
   );
 
   const rules = section(
@@ -315,14 +316,32 @@ ${(c.cmds ?? []).map((x) => cmd(t, x.cmd, x.note)).join("")}
       .join("")}</div>`,
   );
 
+  const k = t.contact;
+  const contact = section(
+    "contact",
+    text(k.kicker),
+    k.h,
+    k.p,
+    `<noscript><p class="notice">${text(k.noscript)}</p></noscript>
+<form id="contact-form" class="reveal" hidden novalidate data-language="${lang}" data-min="${data.contact.minMessage}" data-sending="${text(k.sending)}" data-sent="${text(k.sent)}" data-refused="${esc(JSON.stringify(k.refused))}">
+<label class="field"><span>${text(k.name)}</span><input type="text" name="name" maxlength="${data.contact.max.name}" autocomplete="name" required></label>
+<label class="field"><span>${text(k.email)}</span><input type="email" name="email" maxlength="${data.contact.max.email}" autocomplete="email" required></label>
+<label class="field trap" aria-hidden="true"><span>Website</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<label class="field wide"><span>${text(k.message)}</span><textarea name="message" rows="6" maxlength="${data.contact.max.message}" required></textarea></label>
+<div class="send"><button type="submit" class="btn">${text(k.send)}</button><p class="state" id="contact-status" role="status" aria-live="polite"></p></div>
+</form>
+<div class="fine"><p>${text(k.fine)}</p></div>`,
+    "contact",
+  );
+
   const footer = `<footer><div class="wrap">
 <p class="line">${text(t.footer.line)}</p>
 <p>${text(t.footer.note)}</p>
-<nav><a href="${REPO}">${text(t.nav.github)}</a><a href="${gh(README[lang])}">${text(t.footer.readme)}</a><a href="${gh("LICENSE")}">${text(t.footer.license)}</a><a href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a></nav>
+<nav><a href="#contact">${text(t.footer.contact)}</a><a href="${REPO}">${text(t.nav.github)}</a><a href="${gh(README[lang])}">${text(t.footer.readme)}</a><a href="${gh("LICENSE")}">${text(t.footer.license)}</a><a href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a></nav>
 </div></footer>`;
 
   const json = JSON.stringify(demoData).replace(/</g, "\\u003c");
-  const body = `<body>\n${nav}\n<main id="main">\n${[hero, uses, examples, demo, agents, disciplines, more, rules, start].join("\n")}\n</main>\n${footer}\n`;
+  const body = `<body>\n${nav}\n<main id="main">\n${[hero, company, uses, examples, demo, agents, disciplines, more, rules, start, contact].join("\n")}\n</main>\n${footer}\n`;
   const page = `${head}\n${lang === "fr" ? frTypo(body) : body}<script type="application/json" id="demo-data">${json}</script>\n</body>\n</html>\n`;
   return page;
 }
@@ -350,10 +369,8 @@ export async function gather() {
 export async function build() {
   const all = await gather();
   const staticDir = path.join(OUT, "static");
-  const fn = path.join(OUT, "functions", "api", "demo.func");
   await rm(OUT, { recursive: true, force: true });
   await mkdir(path.join(staticDir, "assets"), { recursive: true });
-  await mkdir(fn, { recursive: true });
 
   const asset = async (name, ext) => {
     const content = await readFile(path.join(here, `${name}.${ext}`), "utf8");
@@ -375,23 +392,27 @@ export async function build() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n<url><loc>${SITE}/en</loc></url>\n</urlset>\n`,
   );
 
-  // The trial room: one function, everything it needs in one file.
-  await bundle({
-    entryPoints: [path.join(here, "api", "demo.ts")],
-    bundle: true,
-    format: "esm",
-    platform: "node",
-    target: "node22",
-    outfile: path.join(fn, "index.mjs"),
-    banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
-    legalComments: "none",
-    logLevel: "warning",
-  });
-  await writeFile(path.join(fn, "package.json"), JSON.stringify({ type: "module" }) + "\n");
-  await writeFile(
-    path.join(fn, ".vc-config.json"),
-    JSON.stringify({ runtime: "nodejs22.x", handler: "index.mjs", launcherType: "Nodejs", shouldAddHelpers: false, shouldAddSourcemapSupport: false, maxDuration: 60 }, null, 2) + "\n",
-  );
+  // The trial room and the contact form: one function each, everything it needs in one file.
+  for (const [name, maxDuration] of [["demo", 60], ["contact", 30]]) {
+    const fn = path.join(OUT, "functions", "api", `${name}.func`);
+    await mkdir(fn, { recursive: true });
+    await bundle({
+      entryPoints: [path.join(here, "api", `${name}.ts`)],
+      bundle: true,
+      format: "esm",
+      platform: "node",
+      target: "node22",
+      outfile: path.join(fn, "index.mjs"),
+      banner: { js: "import { createRequire as __createRequire } from 'node:module'; const require = __createRequire(import.meta.url);" },
+      legalComments: "none",
+      logLevel: "warning",
+    });
+    await writeFile(path.join(fn, "package.json"), JSON.stringify({ type: "module" }) + "\n");
+    await writeFile(
+      path.join(fn, ".vc-config.json"),
+      JSON.stringify({ runtime: "nodejs22.x", handler: "index.mjs", launcherType: "Nodejs", shouldAddHelpers: false, shouldAddSourcemapSupport: false, maxDuration }, null, 2) + "\n",
+    );
+  }
 
   await writeFile(
     path.join(OUT, "config.json"),

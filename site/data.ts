@@ -1,4 +1,5 @@
 import { ARCHETYPES } from "../src/archetypes.js";
+import { CONTACT_MAX, CONTACT_MIN_MESSAGE } from "../src/contact.js";
 import { DEMO_LIMITS, DEMO_MAX_QUESTION, DEMO_REPLIES_PER_DEBATE, demoParticipants, type DemoLanguage } from "../src/demo.js";
 import { GUESTS } from "../src/invites/index.js";
 
@@ -8,6 +9,8 @@ import { GUESTS } from "../src/invites/index.js";
  * this file and reads it.
  */
 export const counts = { guests: GUESTS.length, agents: ARCHETYPES.length };
+
+export const contact = { max: CONTACT_MAX, minMessage: CONTACT_MIN_MESSAGE };
 
 export const room = { maxQuestion: DEMO_MAX_QUESTION, perVisitor: DEMO_LIMITS.perVisitorPerDay, replies: DEMO_REPLIES_PER_DEBATE };
 

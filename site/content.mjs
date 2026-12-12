@@ -12,7 +12,7 @@
  */
 
 export const REPO = "https://github.com/jacques-lavie/slack-ai-teammate";
-export const SITE = "https://la-vie-ia.vercel.app";
+export const SITE = "https://lavie.app";
 
 /** The address on Rameau's card (`src/invites/classiques.ts`). A test checks it is still the same. */
 export const RAMEAU_LINK = "https://www.youtube.com/watch?v=TfQJZ76WR0U";
@@ -32,7 +32,7 @@ export const T = {
       description:
         "Des débats courts entre agents, un salon de {guests} invités de Nietzsche à Zeus, {agents} agents types, {disciplines} disciplines : ce que l'on fait avec la.vie, le modèle d'équipe libre et gratuit pour Slack.",
     },
-    nav: { examples: "Exemples", live: "Salle d'essai", agents: "Agents", disciplines: "Disciplines", start: "Installer", github: "GitHub", skip: "Aller au contenu" },
+    nav: { company: "En entreprise", examples: "Exemples", live: "Salle d'essai", agents: "Agents", disciplines: "Disciplines", start: "Installer", github: "GitHub", skip: "Aller au contenu" },
     hero: {
       tag: "Libre et gratuit · licence MIT",
       h1: "C'est la.vie.",
@@ -48,7 +48,56 @@ export const T = {
         ["4", "répliques au plus par débat"],
       ],
     },
-    uses: { kicker: "Usages", h: "À quoi ça sert", p: "Quatre usages, du plus studieux au plus léger." },
+    company: {
+      kicker: "En entreprise",
+      h: "Aider l'entreprise, et donner des moyens à chacun",
+      p: "Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, et le dire quand les deux tirent en sens contraire. Quatre usages concrets, deux de chaque côté.",
+      cards: [
+        {
+          tag: "Pour l'entreprise",
+          tone: "blue",
+          title: "Un Fantôme IA répond pendant les absences",
+          html: "Le fondateur est en déplacement, une collègue est en congé : leur Fantôme IA répond aux questions de travail qu'on leur aurait posées, à partir de leurs messages professionnels et de ce qu'ils ont choisi de partager. Il signe chacun de ses messages, et le retour de vacances commence par une liste de liens, pas par deux cents messages à remonter.",
+          list: [
+            ["Quand il parle", "L'entreprise le décide. Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres."],
+            ["Garde-fou", "Rien de privé n'entre. La personne choisit ce qu'elle partage, relit sa fiche et donne elle-même son accord : sans accord, le fantôme ne démarre pas."],
+          ],
+          link: { t: "Le Fantôme IA dans le README", path: "README.md", hash: "le-fantôme-ia" },
+        },
+        {
+          tag: "Pour l'entreprise",
+          tone: "blue",
+          title: "Le regard du fondateur, sans attendre le fondateur",
+          html: "Dans une petite équipe, beaucoup d'idées attendent « ce qu'en dira le fondateur ». Un second agent apporte tout de suite sa façon de regarder une idée : la question qu'il pose en premier, la version plus simple qu'il cherche, ce qui le convainc. L'équipe a l'objection à midi au lieu de l'avoir jeudi, et le fondateur ne tranche plus que ce qui mérite de l'être.",
+          list: [["Garde-fou", "Ce n'est pas le fondateur : il porte un autre prénom, le dit, n'a aucun outil et ne décide de rien."]],
+          link: { t: "Le persona du fondateur dans le README", path: "README.md", hash: "persona-du-fondateur" },
+        },
+        {
+          tag: "Pour chacun",
+          tone: "green",
+          title: "L'Outilleur dit à chacun quels outils lui iraient",
+          html: "BastIAn part de ce qu'il observe, pas d'un catalogue : une semaine d'agenda, la liste de vos applications, le récit d'une journée, ou vos propres messages quand vous le lui demandez. Il compte ce qui se répète, puis propose trois outils au plus, le plus utile d'abord, avec ce que chacun remplace et ce qu'il coûte en argent et en heures d'apprentissage. Quand le meilleur outil est de n'en ajouter aucun, il le dit.",
+          list: [
+            ["On lui écrit", "« BastIAn, lis mes messages du mois et dis-moi quels outils m'aideraient. »"],
+            ["Garde-fou", "Il ne lit jamais les messages de quelqu'un à la demande d'un autre, responsable compris, et n'en tire aucun jugement sur la personne."],
+          ],
+          link: { t: "L'Outilleur dans le README", path: "README.md", hash: "loutilleur-et-vos-propres-messages" },
+        },
+        {
+          tag: "Pour chacun",
+          tone: "green",
+          title: "Le Psychologue aide chacun à connaître sa façon de travailler",
+          html: "LilIAn propose à chacun, une fois, de passer le questionnaire des seize types. Personne n'y est obligé, et il ne relance pas. À ceux qui le demandent, il écrit ensuite de temps en temps, en message privé, un conseil qui va avec leur type : une langue pour parler du travail, pas une mesure.",
+          list: [["Garde-fou", "Il ne répète un type à personne, direction comprise, n'en devine aucun d'après des messages, et ne laisse jamais un type servir à recruter, évaluer, promouvoir ou écarter."]],
+          link: { t: "Le Psychologue dans le README", path: "README.md", hash: "le-psychologue-et-les-seize-types" },
+        },
+      ],
+    },
+    uses: {
+      kicker: "Le salon",
+      h: "Inviter un auteur dans le fil",
+      p: "« Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et rend une lecture, jamais une décision. Quatre usages, du plus studieux au plus léger.",
+    },
     examples: {
       kicker: "Exemples",
       h: "Huit fils à lire",
@@ -304,19 +353,8 @@ export const T = {
     },
     more: {
       kicker: "Et aussi",
-      h: "Quatre autres usages",
+      h: "Trois autres usages",
       cards: [
-        {
-          tag: "Absences",
-          title: "Un Fantôme IA pour un collègue en congé",
-          html: "Une IA qui répond aux questions de travail adressées à un collègue absent, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Le retour de vacances commence alors par une liste de liens, pas par deux cents messages à remonter.",
-          list: [
-            ["Le code", "Rien de privé n'entre : un message qui touche à la vie privée est écarté sur votre machine, avant tout échantillon."],
-            ["La personne", "Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le fantôme ne démarre pas."],
-            ["L'entreprise", "Elle décide quand il peut parler. Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres."],
-          ],
-          link: { t: "Le Fantôme IA dans le README", path: "README.md", hash: "le-fantôme-ia" },
-        },
         {
           tag: "Sans Slack",
           title: "Une salle dans le navigateur",
@@ -363,8 +401,28 @@ export const T = {
         { t: "L'installer dans Slack", d: "Un espace Slack où vous pouvez créer une app, et une clé API Anthropic. L'agent démarre en écoute seule : relisez quelques brouillons, ajustez la voix, puis laissez-le parler.", link: { t: "Démarrer, pas à pas", path: "README.md", hash: "démarrer" } },
       ],
     },
+    contact: {
+      kicker: "Contact",
+      h: "Nous écrire",
+      p: "Une question, une idée d'invité, un retour d'usage : écrivez-nous, nous lisons tout.",
+      name: "Votre nom",
+      email: "Votre adresse e-mail",
+      message: "Votre message",
+      send: "Envoyer",
+      sending: "Envoi…",
+      sent: "Message envoyé. Merci, nous vous répondons par e-mail.",
+      noscript: "Le formulaire a besoin de JavaScript. À défaut, ouvrez un ticket sur GitHub.",
+      fine: "Votre message part par e-mail et n'est pas conservé sur ce site. Votre adresse ne sert qu'à vous répondre.",
+      refused: {
+        invalid: "Il manque un nom, une adresse e-mail valide ou un message d'au moins {min} caractères.",
+        visitor: "Vous avez déjà écrit plusieurs fois aujourd'hui. Revenez demain.",
+        cap: "Le formulaire a reçu beaucoup de messages aujourd'hui. Revenez demain.",
+        unavailable: "L'envoi n'a pas abouti. Réessayez dans un instant.",
+      },
+    },
     footer: {
       line: "C'est la.vie.",
+      contact: "Contact",
       note: "Ce site résume le dépôt et se construit à partir de son README. En cas d'écart, le dépôt fait foi.",
       license: "Licence MIT",
       readme: "Lire le README",
@@ -380,7 +438,7 @@ export const T = {
       description:
         "Short debates between agents, a salon of {guests} guests from Nietzsche to Zeus, {agents} ready-made agents, {disciplines} disciplines: what people do with la.vie, the free and open-source team model for Slack.",
     },
-    nav: { examples: "Examples", live: "Trial room", agents: "Agents", disciplines: "Disciplines", start: "Install", github: "GitHub", skip: "Skip to content" },
+    nav: { company: "At work", examples: "Examples", live: "Trial room", agents: "Agents", disciplines: "Disciplines", start: "Install", github: "GitHub", skip: "Skip to content" },
     hero: {
       tag: "Free and open source · MIT license",
       h1: "C'est la.vie.",
@@ -396,7 +454,56 @@ export const T = {
         ["4", "replies at most per debate"],
       ],
     },
-    uses: { kicker: "Uses", h: "What it is for", p: "Four uses, from the most studious to the lightest." },
+    company: {
+      kicker: "At work",
+      h: "Help the company, and empower the people in it",
+      p: "Every agent carries the same rule: serve the company and the people who work in it, and say so when the two pull in opposite directions. Four concrete uses, two on each side.",
+      cards: [
+        {
+          tag: "For the company",
+          tone: "blue",
+          title: "A Fantôme IA answers while someone is away",
+          html: "The founder is travelling, a colleague is on leave: their Fantôme IA (<em>fantôme</em> is French for ghost) answers the work questions people would have asked them, from their professional messages and from what they chose to share. It signs every message, and coming back from holiday starts with a list of links, not with two hundred messages to scroll through.",
+          list: [
+            ["When it speaks", "The company decides. By default: at any time for founders, only during leave for members."],
+            ["Safeguard", "Nothing private gets in. The person chooses what they share, reads their card and gives their own agreement: without it, the fantôme does not start."],
+          ],
+          link: { t: "Fantôme IA in the README", path: "README.en.md", hash: "fantôme-ia" },
+        },
+        {
+          tag: "For the company",
+          tone: "blue",
+          title: "The founder's eye, without waiting for the founder",
+          html: "In a small team, many ideas wait for \"what the founder will say\". A second agent brings the founder's way of looking at an idea right away: the question asked first, the simpler version looked for, what it takes to be convinced. The team gets the objection at noon instead of on Thursday, and the founder only settles what deserves settling.",
+          list: [["Safeguard", "It is not the founder: it has another first name, says so, has no tools and decides nothing."]],
+          link: { t: "The founder persona in the README", path: "README.en.md", hash: "founder-persona" },
+        },
+        {
+          tag: "For each person",
+          tone: "green",
+          title: "The Toolsmith tells each person which tools would suit them",
+          html: "BastIAn starts from what he observes, not from a catalogue: a week of calendar, the list of your apps, the story of a day, or your own messages when you ask him to. He counts what repeats, then offers three tools at most, the most useful first, with what each replaces and what it costs in money and in hours to learn. When the best tool is to add none, he says so.",
+          list: [
+            ["You write to him", "\"BastIAn, read my messages of the last month and tell me which tools would help me.\""],
+            ["Safeguard", "He never reads someone's messages at the request of someone else, a manager included, and never turns what he reads into a judgment on the person."],
+          ],
+          link: { t: "The Toolsmith in the README", path: "README.en.md", hash: "the-toolsmith-and-your-own-messages" },
+        },
+        {
+          tag: "For each person",
+          tone: "green",
+          title: "The Psychologist helps each person know how they work",
+          html: "LilIAn invites everyone, once, to take the sixteen-types questionnaire. Nobody has to, and he does not ask twice. To those who ask, he then writes now and then, in a direct message, a piece of advice that fits their type: a language to talk about work, not a measurement.",
+          list: [["Safeguard", "He repeats a type to nobody, a manager included, guesses none from messages, and never lets a type be used to hire, evaluate, promote or exclude."]],
+          link: { t: "The Psychologist in the README", path: "README.en.md", hash: "the-psychologist-and-the-sixteen-types" },
+        },
+      ],
+    },
+    uses: {
+      kicker: "Le salon",
+      h: "Invite an author into the thread",
+      p: "\"Invite Nietzsche\", \"what would Sun Tzu say?\": an AI reads your subject through the work and gives a reading, never a decision. Four uses, from the most studious to the lightest.",
+    },
     examples: {
       kicker: "Examples",
       h: "Eight threads to read",
@@ -652,19 +759,8 @@ export const T = {
     },
     more: {
       kicker: "And also",
-      h: "Four more uses",
+      h: "Three more uses",
       cards: [
-        {
-          tag: "Time off",
-          title: "A Fantôme IA for a colleague on leave",
-          html: "An AI that answers the work questions addressed to an absent colleague, from their professional messages and from what they chose to share. Coming back from holiday then starts with a list of links, not with two hundred messages to scroll through.",
-          list: [
-            ["The code", "Nothing private gets in: a message that touches private life is set aside on your machine, before any sample."],
-            ["The person", "They choose what they share, read the card, correct it, then give their own agreement. Without it, the fantôme does not start."],
-            ["The company", "It decides when the fantôme may speak. By default: at any time for founders, only during leave for members."],
-          ],
-          link: { t: "Fantôme IA in the README", path: "README.en.md", hash: "fantôme-ia" },
-        },
         {
           tag: "Without Slack",
           title: "A room in the browser",
@@ -711,8 +807,28 @@ export const T = {
         { t: "Install it in Slack", d: "A Slack workspace where you can create an app, and an Anthropic API key. The agent starts in listen-only mode: read a few drafts, adjust the voice, then let it speak.", link: { t: "Getting started, step by step", path: "README.en.md", hash: "getting-started" } },
       ],
     },
+    contact: {
+      kicker: "Contact",
+      h: "Write to us",
+      p: "A question, an idea for a guest, something you built with it: write to us, we read everything.",
+      name: "Your name",
+      email: "Your e-mail address",
+      message: "Your message",
+      send: "Send",
+      sending: "Sending…",
+      sent: "Message sent. Thank you, we will answer by e-mail.",
+      noscript: "The form needs JavaScript. Without it, open an issue on GitHub.",
+      fine: "Your message leaves by e-mail and is not kept on this site. Your address is only used to answer you.",
+      refused: {
+        invalid: "A name, a valid e-mail address or a message of at least {min} characters is missing.",
+        visitor: "You have already written several times today. Come back tomorrow.",
+        cap: "The form has received many messages today. Come back tomorrow.",
+        unavailable: "The message could not be sent. Try again in a moment.",
+      },
+    },
     footer: {
       line: "C'est la.vie.",
+      contact: "Contact",
       note: "This site sums up the repository and is built from its README. Where they differ, the repository is right.",
       license: "MIT license",
       readme: "Read the README",

@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ARCHETYPES } from "../src/archetypes.js";
+import { CONTACT_MAX, CONTACT_MIN_MESSAGE } from "../src/contact.js";
 import { GUESTS } from "../src/invites/index.js";
 
 /**
@@ -19,7 +20,7 @@ interface Site {
   frTypo(html: string): string;
 }
 const site = (await import("../site/build.mjs" as string)) as Site;
-const content = (await import("../site/content.mjs" as string)) as { REPO: string; SITE: string; RAMEAU_LINK: string; CHAOS: string; T: Record<"fr" | "en", { demo: { chips: { who: string; other?: string }[] } }> };
+const content = (await import("../site/content.mjs" as string)) as { REPO: string; SITE: string; RAMEAU_LINK: string; CHAOS: string; T: Record<"fr" | "en", { demo: { chips: { who: string; other?: string }[] }; company: { cards: { title: string; list: [string, string][] }[] } }> };
 const all = await site.gather();
 const pages = { fr: site.render("fr", all.fr), en: site.render("en", all.en) };
 
@@ -106,6 +107,41 @@ test("the trial room lists everyone the code can call, and its examples call peo
       assert.ok(data.words.families[family], `no name for the family ${family}`);
     }
   }
+});
+
+test("the top of the page says what a company does with it, before the salon", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const page = pages[lang];
+    const at = (id: string): number => page.indexOf(`<section class="section" id="${id}">`);
+    assert.ok(at("entreprise") > 0 && at("entreprise") < at("usages") && at("usages") < at("exemples"), lang);
+    const company = page.slice(at("entreprise"), at("usages"));
+    assert.equal([...company.matchAll(/class="card reveal"/g)].length, 4);
+    for (const name of ["Fantôme IA", "BastIAn", "LilIAn"]) assert.ok(company.includes(name), `${name} on the ${lang} page`);
+    assert.equal(content.T[lang].company.cards.length, 4);
+    for (const card of content.T[lang].company.cards) assert.ok(card.list.some(([k]) => /^(Garde-fou|Safeguard)$/.test(k)), card.title);
+    assert.ok(page.includes(`<a href="#entreprise">`));
+  }
+});
+
+test("the contact form is on both pages, and the address it writes to is on neither", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const form = /<form id="contact-form"[^>]*>.+?<\/form>/s.exec(pages[lang])?.[0];
+    assert.ok(form, `a form on the ${lang} page`);
+    assert.match(form, new RegExp(`data-language="${lang}"`));
+    assert.match(form, new RegExp(`data-min="${CONTACT_MIN_MESSAGE}"`));
+    assert.match(form, new RegExp(`name="name" maxlength="${CONTACT_MAX.name}"`));
+    assert.match(form, new RegExp(`name="email" maxlength="${CONTACT_MAX.email}"`));
+    assert.match(form, new RegExp(`name="message" rows="6" maxlength="${CONTACT_MAX.message}"`));
+    assert.match(form, /name="website" tabindex="-1"/);
+    assert.doesNotMatch(form, / action=| method=/);
+    const refused = JSON.parse((/data-refused="([^"]+)"/.exec(form)?.[1] ?? "").replace(/&quot;/g, '"').replace(/&amp;/g, "&")) as Record<string, string>;
+    assert.deepEqual(Object.keys(refused).sort(), ["cap", "invalid", "unavailable", "visitor"]);
+    assert.doesNotMatch(pages[lang], /[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+    assert.doesNotMatch(pages[lang], /mailto:/);
+  }
+  // The address is a setting of the function, read when a message arrives. No file of the site names one.
+  assert.match(read("site/api/contact.ts"), /process\.env\.CONTACT_TO/);
+  for (const file of ["site/build.mjs", "site/content.mjs", "site/site.js", "site/data.ts", "src/contact.ts"]) assert.doesNotMatch(read(file), /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, file);
 });
 
 test("French spacing: no-break spaces before the high punctuation, never inside code", () => {

@@ -1,4 +1,4 @@
-// la.vie · the site. Three small things: sections that come in, commands that copy, and the trial room.
+// la.vie · the site. Four small things: sections that come in, commands that copy, the contact form, and the trial room.
 (() => {
   const root = document.documentElement;
 
@@ -30,6 +30,46 @@
         setTimeout(() => (button.textContent = label), 1400);
       } catch {
         /* no clipboard: the command stays selectable */
+      }
+    });
+  }
+
+  // The contact form. The message leaves by mail from the server; the page never knows where to.
+  const contact = document.getElementById("contact-form");
+  if (contact) {
+    const state = document.getElementById("contact-status");
+    const button = contact.querySelector("button[type=submit]");
+    const refused = JSON.parse(contact.dataset.refused || "{}");
+    const min = Number(contact.dataset.min || 0);
+    const field = (name) => contact.elements.namedItem(name);
+    const tell = (message, kind) => {
+      state.textContent = message;
+      state.dataset.kind = kind || "";
+    };
+    const no = (reason) => tell((refused[reason] || refused.unavailable || "").replace("{min}", String(min)), "no");
+    contact.hidden = false;
+    contact.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const body = {
+        language: contact.dataset.language,
+        name: field("name").value.trim(),
+        email: field("email").value.trim(),
+        message: field("message").value.trim(),
+        website: field("website").value,
+      };
+      if (!body.name || !body.email || !field("email").checkValidity() || body.message.length < min) return no("invalid");
+      button.disabled = true;
+      tell(contact.dataset.sending || "");
+      try {
+        const response = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok || !answer.sent) throw new Error(answer.refused || "unavailable");
+        contact.reset();
+        tell(contact.dataset.sent || "", "yes");
+      } catch (error) {
+        no(refused[error.message] ? error.message : "unavailable");
+      } finally {
+        button.disabled = false;
       }
     });
   }

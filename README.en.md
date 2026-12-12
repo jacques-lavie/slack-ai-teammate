@@ -13,7 +13,7 @@ Around the main agent, depending on what you switch on: a second agent that carr
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
-**The site**: [la-vie-ia.vercel.app/en](https://la-vie-ia.vercel.app/en) sums up this repository in examples, and opens a trial room where you can put a question to an agent or to a guest.
+**The site**: [lavie.app/en](https://lavie.app/en) sums up this repository in examples, and opens a trial room where you can put a question to an agent or to a guest.
 
 [Version française](README.md)
 
@@ -1037,13 +1037,15 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 
 ## The site
 
-[la-vie-ia.vercel.app/en](https://la-vie-ia.vercel.app/en) is built from this repository: the words are in `site/content.mjs`, and everything that is counted or listed (guests, ready-made agents, families, disciplines) is read from the READMEs and from the code, so that a page says nothing the repository does not.
+[lavie.app/en](https://lavie.app/en) is built from this repository: the words are in `site/content.mjs`, and everything that is counted or listed (guests, ready-made agents, families, disciplines) is read from the READMEs and from the code, so that a page says nothing the repository does not.
 
 ```bash
 npm run site
 ```
 
-The command writes `.vercel/output`, as Vercel deploys it: two pages (French and English) and one function, the trial room. That room is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the room closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
+The command writes `.vercel/output`, as Vercel deploys it: two pages (French and English) and two functions, the trial room and the contact form. That room is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the room closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
+
+The contact form (`src/contact.ts`) sends each message by e-mail and does not keep it. The address that receives them is written on no page and nowhere in this repository: the function reads it from its settings, `CONTACT_TO`, with the allowed sender `CONTACT_FROM` and the key of the mail service `RESEND_API_KEY`. Without these three settings, the form answers that it is closed. Three messages per visitor per day, a hundred and fifty a day in all, and an invisible field that only robots fill.
 
 ## Tests
 
