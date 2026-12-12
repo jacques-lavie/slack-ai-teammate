@@ -936,15 +936,17 @@ The same agents and the same rules on two other chat platforms. The agents' code
 
 **Experimental.** Both versions were written from the two platforms' public documentation and tested against fake servers ([`test/platforms.test.ts`](test/platforms.test.ts)). They have not yet run against a live Teams tenant or a live Mattermost server: expect adjustments, and open an issue when something breaks.
 
-| | Slack | Mattermost | Teams |
+The table says what this repository's code does on each platform today, not what the platform can do. Where it says "no" or "not yet", the driver written here does not do it.
+
+| What the agent does today | Slack | Mattermost | Teams |
 |---|---|---|---|
-| Connection | Socket Mode, nothing to expose | Outgoing WebSocket, nothing to expose | Teams calls the bot: a public HTTPS address is needed |
+| How it connects to the server | Socket Mode, nothing to expose | A bot account: the process opens a WebSocket out to the server to listen, and calls the REST API (v4) to read and post. No webhook, no slash command, no plugin, nothing to expose | Teams calls the bot: a public HTTPS address is needed |
 | The agent, its rules, its memory, its budget | yes | yes | yes |
 | Le salon and the Fantôme IA | under their own name | under the agent's name, the first line says who speaks | same |
 | Reading history | yes | yes | no: the agent knows what it received since it started |
 | Founder persona, debates | yes | not yet | not yet |
 | Human go-ahead by buttons | yes | not yet: a tool that needs one is refused | same |
-| Files | yes | no | no |
+| Reading the files and images attached to a message | yes | not yet: the agent reads the text of a message, not its attachments | same |
 | Reactions | yes | yes | no |
 
 ### Mattermost
@@ -1028,7 +1030,7 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - The private-life sieve knows French and English words. In another language, rely on the review of the card.
 - A guest of the salon is a pastiche drawn from a card: it does not have the text of the works in front of it and can be wrong about a passage. Check a reference before you reuse it.
 - An invitation is recognised in French and in English. In another language, call the guest by name at the head of the message.
-- The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates, no go-ahead by buttons and no files on these platforms.
+- The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates and no go-ahead by buttons on these platforms, and attached files are not read there.
 - The built-in chat has no accounts and no password: it is made for one computer, not to be exposed on the Internet. Its local path (Ollama) is tested against a fake server only.
 - The yearly poem needs a process that is running on that day: if it is stopped all day, that year's poem is not caught up.
 - The Productivist's gains are assumptions with figures, not measurements: they are worth what the hours you enter are worth.

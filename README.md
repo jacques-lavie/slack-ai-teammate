@@ -930,15 +930,17 @@ Les mêmes agents et les mêmes règles sur deux autres messageries. Le code des
 
 **À l'essai.** Ces deux versions sont écrites d'après la documentation publique des deux plateformes et testées contre de faux serveurs ([`test/platforms.test.ts`](test/platforms.test.ts)). Elles n'ont pas encore tourné sur un vrai tenant Teams ni sur un vrai serveur Mattermost : attendez-vous à des ajustements, et ouvrez un ticket quand quelque chose casse.
 
-| | Slack | Mattermost | Teams |
+Le tableau dit ce que fait le code de ce dépôt sur chaque plateforme aujourd'hui, pas ce que la plateforme sait faire. Là où il dit « non » ou « pas encore », c'est le pilote écrit ici qui ne le fait pas.
+
+| Ce que fait l'agent aujourd'hui | Slack | Mattermost | Teams |
 |---|---|---|---|
-| Connexion | Socket Mode, rien à exposer | WebSocket sortant, rien à exposer | Teams appelle le bot : il faut une adresse HTTPS publique |
+| Comment il se connecte au serveur | Socket Mode, rien à exposer | Un compte bot : le processus ouvre un WebSocket vers le serveur pour écouter, et appelle l'API REST (v4) pour lire et poster. Ni webhook, ni commande slash, ni plugin, rien à exposer | Teams appelle le bot : il faut une adresse HTTPS publique |
 | L'agent, ses règles, sa mémoire, son budget | oui | oui | oui |
 | Le salon et les Fantômes IA | sous leur propre nom | sous le nom de l'agent, la première ligne dit qui parle | idem |
 | Lire l'historique | oui | oui | non : l'agent sait ce qu'il a reçu depuis son démarrage |
 | Persona du fondateur, débats | oui | pas encore | pas encore |
 | Accord humain par boutons | oui | pas encore : un outil qui en demande un est refusé | idem |
-| Fichiers | oui | non | non |
+| Lire les fichiers et les images joints à un message | oui | pas encore : l'agent lit le texte d'un message, pas ses pièces jointes | idem |
 | Réactions | oui | oui | non |
 
 ### Mattermost
@@ -1022,7 +1024,7 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Le tamis de vie privée connaît le français et l'anglais. Dans une autre langue, comptez sur la relecture de la fiche.
 - Un invité du salon est un pastiche tiré d'une fiche : il n'a pas le texte des œuvres sous les yeux et peut se tromper sur un passage. Vérifiez une référence avant de la reprendre.
 - L'invitation se reconnaît en français et en anglais. Dans une autre langue, appelez l'invité par son nom en tête de message.
-- Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons, ni fichiers sur ces plateformes.
+- Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons sur ces plateformes, et les fichiers joints n'y sont pas lus.
 - Le chat intégré n'a ni comptes ni mot de passe : il est fait pour un ordinateur, pas pour être exposé sur Internet. Sa voie locale (Ollama) est testée contre un faux serveur seulement.
 - Le poème annuel demande un processus qui tourne ce jour-là : s'il est arrêté toute la journée, le poème de l'année n'est pas rattrapé.
 - Les gains du Productiviste sont des hypothèses chiffrées, pas des mesures : ils valent ce que valent les heures que vous y entrez.
