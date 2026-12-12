@@ -308,14 +308,14 @@ export const T = {
       cards: [
         {
           tag: "Absences",
-          title: "Un Shadow IA pour un collègue en congé",
+          title: "Un Fantôme IA pour un collègue en congé",
           html: "Une IA qui répond aux questions de travail adressées à un collègue absent, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Le retour de vacances commence alors par une liste de liens, pas par deux cents messages à remonter.",
           list: [
             ["Le code", "Rien de privé n'entre : un message qui touche à la vie privée est écarté sur votre machine, avant tout échantillon."],
-            ["La personne", "Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le shadow ne démarre pas."],
+            ["La personne", "Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le fantôme ne démarre pas."],
             ["L'entreprise", "Elle décide quand il peut parler. Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres."],
           ],
-          link: { t: "Le Shadow IA dans le README", path: "README.md", hash: "le-shadow-ia" },
+          link: { t: "Le Fantôme IA dans le README", path: "README.md", hash: "le-fantôme-ia" },
         },
         {
           tag: "Sans Slack",
@@ -656,14 +656,14 @@ export const T = {
       cards: [
         {
           tag: "Time off",
-          title: "A Shadow IA for a colleague on leave",
+          title: "A Fantôme IA for a colleague on leave",
           html: "An AI that answers the work questions addressed to an absent colleague, from their professional messages and from what they chose to share. Coming back from holiday then starts with a list of links, not with two hundred messages to scroll through.",
           list: [
             ["The code", "Nothing private gets in: a message that touches private life is set aside on your machine, before any sample."],
-            ["The person", "They choose what they share, read the card, correct it, then give their own agreement. Without it, the shadow does not start."],
-            ["The company", "It decides when the shadow may speak. By default: at any time for founders, only during leave for members."],
+            ["The person", "They choose what they share, read the card, correct it, then give their own agreement. Without it, the fantôme does not start."],
+            ["The company", "It decides when the fantôme may speak. By default: at any time for founders, only during leave for members."],
           ],
-          link: { t: "Shadow IA in the README", path: "README.en.md", hash: "shadow-ia" },
+          link: { t: "Fantôme IA in the README", path: "README.en.md", hash: "fantôme-ia" },
         },
         {
           tag: "Without Slack",

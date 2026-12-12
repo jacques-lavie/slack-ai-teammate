@@ -6,7 +6,7 @@
  *
  * Experimental. Known differences with Slack:
  *  - a bot cannot post under another name (the server keeps that for incoming webhooks), so a
- *    guest or a shadow posts as the agent, below the line that says who is speaking;
+ *    guest or a fantôme posts as the agent, below the line that says who is speaking;
  *  - no buttons: a tool that needs a human go-ahead is refused;
  *  - files are not read, and the agent does not join a channel by itself.
  */

@@ -81,6 +81,8 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "druon",
     "oscar-wilde",
     "napoleon",
+    "levi-strauss",
+    "segur",
     "rousseau",
     "tolstoi",
     "rameau",
@@ -530,6 +532,24 @@ test("Rameau and David Lisnard are read in depth", () => {
   assert.deepEqual(invited("Invite Jean-Philippe Rameau"), ["rameau"]);
   // "Un rameau" is also a branch: the word alone, in a sentence that invites nobody, calls nobody.
   assert.deepEqual(invited("On a coupé un rameau du figuier"), []);
+});
+
+test("Lévi-Strauss and the comtesse de Ségur are read in depth, and a name that is also a brand or a street calls nobody by accident", () => {
+  for (const slug of ["levi-strauss", "segur"]) {
+    const g = guest(slug);
+    assert.equal(g.family, "auteurs");
+    assert.ok(g.holds.length >= 10 && g.moves.length >= 6 && g.limits.length >= 4 && g.readFirst, slug);
+    assert.equal(g.living, undefined);
+  }
+  // With or without the accent and the hyphen: the way it is typed on a phone.
+  assert.deepEqual(invited("Qu'en dirait Levi Strauss ?"), ["levi-strauss"]);
+  assert.deepEqual(invited("Invite Claude Lévi-Strauss"), ["levi-strauss"]);
+  assert.deepEqual(invited("Qu'en dirait la comtesse de Ségur ?"), ["segur"]);
+  assert.deepEqual(invited("What would the Countess of Ségur say?"), ["segur"]);
+  // "Ségur" alone is also an avenue and a pay agreement: only the long forms call her.
+  assert.deepEqual(invited("Qu'en dit le Ségur de la santé ?"), []);
+  assert.equal(findGuest("segur")?.slug, "segur");
+  assert.equal(findGuest("Lévi-Strauss")?.slug, "levi-strauss");
 });
 
 test("Rousseau and Tolstoï are read in depth, and still stand for their country", () => {

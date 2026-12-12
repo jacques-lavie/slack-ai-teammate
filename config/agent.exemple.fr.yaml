@@ -72,22 +72,22 @@ access:
 #   spontaneous:
 #     channels: []              # canaux publics seulement ; vide : jamais de lui-même
 
-# Les Shadow IA : une IA qui répond pour un membre de l'équipe, à partir de ses messages de
-# travail et de ce qu'il a choisi de partager (`npm run shadow -- distill --user U... --in exports/`).
-# La personne donne son accord sur sa fiche ; l'entreprise décide ici quand le shadow peut parler.
-# shadows:
+# Les Fantômes IA : une IA qui répond pour un membre de l'équipe, à partir de ses messages de
+# travail et de ce qu'il a choisi de partager (`npm run fantome -- distill --user U... --in exports/`).
+# La personne donne son accord sur sa fiche ; l'entreprise décide ici quand le fantôme peut parler.
+# fantomes:
 #   activation:
 #     founders: always          # always | away | never
 #     members: away             # away : pendant les congés déclarés ci-dessous, et seulement là
 #   members:
 #     - user: U0123ABCDEF
-#       file: data/shadows/U0123ABCDEF.json
+#       file: data/fantomes/U0123ABCDEF.json
 #       away:
 #         - { from: 2027-08-02, to: 2027-08-20 }   # dates incluses
 # messages:
-#   shadowSignature: "_{name} · Shadow IA de {member}. Une IA : rien ici n'engage {member}._"
-#   shadowSignatureAway: "_{name} · Shadow IA de {member}, en congé jusqu'au {until}. Une IA : rien ici n'engage {member}._"
-#   shadowHandover: "Bon retour. Pendant ton absence, {name}, ton Shadow IA, a répondu à {count} message(s) qui t'étaient adressés :"
+#   fantomeSignature: "_{name} · Fantôme IA de {member}. Une IA : rien ici n'engage {member}._"
+#   fantomeSignatureAway: "_{name} · Fantôme IA de {member}, en congé jusqu'au {until}. Une IA : rien ici n'engage {member}._"
+#   fantomeHandover: "Bon retour. Pendant ton absence, {name}, ton Fantôme IA, a répondu à {count} message(s) qui t'étaient adressés :"
 
 # Le salon : des invités que l'équipe appelle pour un sujet (« invite Nietzsche », « qu'en dirait
 # Sun Tzu ? »). Ils lisent le fil, donnent une lecture, jamais une décision : npm run salon -- list

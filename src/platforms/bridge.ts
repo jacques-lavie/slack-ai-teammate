@@ -39,7 +39,7 @@ export interface PlatformMessage {
   channelKind: ChannelKind;
   user?: string;
   isBot?: boolean;
-  /** The name a message was posted under, when it is not its author's (a guest, a shadow). */
+  /** The name a message was posted under, when it is not its author's (a guest, a fantôme). */
   postedAs?: string;
   text: string;
   createdMs: number;

@@ -9,7 +9,7 @@
  *  - in a channel, Teams gives a bot the messages that mention it, and nothing else unless the
  *    app was granted the resource-specific consent to read channel messages;
  *  - a bot cannot read history: the agent knows what it received since it started, no more;
- *  - a bot posts under its own name only: a guest or a shadow is named by the first line;
+ *  - a bot posts under its own name only: a guest or a fantôme is named by the first line;
  *  - no buttons yet, no reactions, no files, and no thread in a personal chat.
  */
 import { createPublicKey, verify as verifySignature } from "node:crypto";

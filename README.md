@@ -7,7 +7,7 @@
 
 **la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
 
-Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; vingt agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 203 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; vingt agents types à embaucher ; un Fantôme IA qui répond pour un collègue en congé ; un salon de 205 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
@@ -44,12 +44,12 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
 - **Vingt agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un Outilleur qui lit vos messages, à votre demande, et vous dit quels outils vous iraient, un Psychologue qui propose le questionnaire des seize types et écrit en privé à ceux qui le demandent, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
-- **Un salon de 203 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Seize auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
+- **Un salon de 205 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Dix-huit auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
 - **Un chat gratuit, sans Slack.** `npm run chat` ouvre une salle dans le navigateur : les invités et les agents y sont tous, deux d'entre eux peuvent débattre entre eux, et le modèle peut tourner sur votre machine, sans clé ni facture. Voir [Le chat](#le-chat).
 - **Des plantes qui préviennent.** En prime, le script qui lit des sondes Ecowitt et écrit quand une plante a soif, avec la dose à verser. Voir [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
 - **Slack, et à l'essai Teams et Mattermost.** Les mêmes agents et les mêmes règles sur trois messageries. Voir [Teams et Mattermost](#teams-et-mattermost).
-- **Un Shadow IA par membre.** Une IA qui répond aux questions de travail adressées à un collègue en congé, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Rien de privé, accord de la personne obligatoire, et c'est l'entreprise qui décide quand il peut parler. Voir [Le Shadow IA](#le-shadow-ia).
-- **Un prénom qui dit « IA ».** Tous les agents portent un prénom français avec « IA » en capitales, et un shadow signe chacun de ses messages : personne ne prend une IA pour un collègue.
+- **Un Fantôme IA par membre.** Une IA qui répond aux questions de travail adressées à un collègue en congé, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Rien de privé, accord de la personne obligatoire, et c'est l'entreprise qui décide quand il peut parler. Voir [Le Fantôme IA](#le-fantôme-ia).
+- **Un prénom qui dit « IA ».** Tous les agents portent un prénom français avec « IA » en capitales, et un fantôme signe chacun de ses messages : personne ne prend une IA pour un collègue.
 - **Du côté de l'équipe.** Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, peser les deux, et le dire quand elles tirent en sens contraire. Voir [Utile, et du côté de l'équipe](#utile-et-du-côté-de-léquipe).
 - **Le regard du fondateur, sans le fondateur.** Un second agent, facultatif, tire son caractère de la façon d'écrire et de travailler du fondateur. Il donne un avis sur les idées, n'a aucun outil, ne décide rien et ne parle jamais en son nom. Voir [Persona du fondateur](#persona-du-fondateur).
 - **Des débats courts.** Les deux agents peuvent se répondre dans un fil : thèse, antithèse, synthèse, puis la main revient aux humains. Voir [Débats entre agents](#débats-entre-agents).
@@ -452,7 +452,7 @@ Le paquet de voix s'ajoute à la `voice` de la fiche (et se règle à part pour 
 
 Par défaut, un agent sans `name` reçoit un prénom français qui contient « IA », écrit en capitales : LucIA, CélIA, ArIAne, FlorIAn, DorIAn… La liste est une constante documentée, `PRENOMS_FRANCAIS`, dans [`src/prenoms.ts`](src/prenoms.ts). Le prénom dit ce qu'est l'agent sans émoticône de robot, et il sonne comme celui d'un collègue. Le persona prend le prénom du fondateur quand il s'y prête (Florian donne FlorIAn), sinon celui que propose le modèle s'il a ce format, sinon le premier prénom libre de la liste. La consigne de génération demande ce format, et le code le vérifie.
 
-**C'est une règle, pas seulement un défaut.** Un agent se distingue d'une personne par son prénom, dans chaque message qu'il signe. Un `name` sans « IA » en capitales (`Julia`, `Max`) est refusé au chargement de la config, pour l'agent, pour le persona et pour chaque Shadow IA. « JulIA » est l'agent, « Julia » la personne.
+**C'est une règle, pas seulement un défaut.** Un agent se distingue d'une personne par son prénom, dans chaque message qu'il signe. Un `name` sans « IA » en capitales (`Julia`, `Max`) est refusé au chargement de la config, pour l'agent, pour le persona et pour chaque Fantôme IA. « JulIA » est l'agent, « Julia » la personne.
 
 Pour changer de langue, donnez votre liste ; les prénoms se prennent alors dans cette liste :
 
@@ -696,7 +696,7 @@ D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`ex
 
 | Famille | Combien | Qui |
 |---|---|---|
-| `auteurs` | 16 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon, Rousseau, Tolstoï, Rameau. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
+| `auteurs` | 18 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon, Claude Lévi-Strauss, la comtesse de Ségur, Rousseau, Tolstoï, Rameau. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
 | `ecoles` | 1 | Le néodarwinien : dix-huit thèses de la synthèse moderne, de Weismann à Dawkins, et ce qu'elle ne dit pas |
 | `fiction` | 12 | Les personnages principaux de *Game of Thrones* : Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Trois figures pour chacun des seize types : `npm run salon -- mbti` |
@@ -707,7 +707,7 @@ D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`ex
 | `nations` | 29 | Des caractères nationaux, caricatures tendres de ce qu'un pays a de meilleur : « qu'en dirait le Français type ? » |
 | `regards` | 6 | Six façons de penser : TDAH, autiste, dyslexique, haut potentiel, hypersensible, et le regard à froid. Jamais un diagnostic |
 
-Certaines figures comptent dans deux familles : 203 fiches en tout.
+Certaines figures comptent dans deux familles : 205 fiches en tout.
 
 - Un type MBTI prêté à quelqu'un qui n'a jamais passé le test est une convention de lecture, pas un fait. L'invité ne cite jamais son type.
 - Un seul nom par pays est un choix, et il se discute : changez-le, ou ajoutez le vôtre, dans [`src/invites/pays.ts`](src/invites/pays.ts).
@@ -806,7 +806,7 @@ npm run chat
 
 Puis ouvrez `http://localhost:3210`. Dans la salle :
 
-- **Tout le monde est là.** Les 203 invités et les vingt agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
+- **Tout le monde est là.** Les 205 invités et les vingt agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
 - **Nietzsche par défaut.** Dans le canal `#salon`, un message qui n'invite personne reçoit sa réponse. Dans les autres canaux, personne ne parle sans être appelé.
 - **Ils débattent entre eux.** Le bouton *Débat* prend deux participants, une question et un à quatre tours ; une liste propose les vingt-sept paires par discipline. À la fin, la question revient aux humains.
 - **Les mêmes garde-fous qu'ailleurs.** La ligne qui dit « IA » est écrite par le code, un avis n'est jamais une décision, un secret est masqué, et un plafond d'appels par jour (300 par défaut) arrête un débat oublié.
@@ -824,41 +824,43 @@ La salle n'écoute que votre ordinateur (`127.0.0.1`), parce qu'elle n'a pas de 
 
 Ce chat est une salle pour essayer et pour jouer, pas une messagerie d'équipe : ni comptes, ni fils, ni recherche. La voie Claude a été essayée en vrai ; la voie locale est testée contre un faux serveur, pas encore contre un vrai Ollama.
 
-## Le Shadow IA
+## Le Fantôme IA
 
-Chaque membre de l'équipe peut avoir son Shadow IA : une IA qui répond aux questions de travail qu'on lui aurait posées, quand on ne peut pas les lui poser. Typiquement pendant ses congés. Le retour de vacances commence alors par une liste de liens, pas par deux cents messages à remonter.
+Chaque membre de l'équipe peut avoir son Fantôme IA : une IA qui répond aux questions de travail qu'on lui aurait posées, quand on ne peut pas les lui poser. Typiquement pendant ses congés. Le retour de vacances commence alors par une liste de liens, pas par deux cents messages à remonter.
+
+Le nom garde son accent partout où il se lit. Dans les commandes, les clés de configuration et les noms de fichiers, il s'écrit sans : `fantome`. Une configuration écrite quand il s'appelait encore Shadow IA (`shadows:`) se charge toujours.
 
 Trois clés, tenues par trois parties différentes :
 
 | Qui | Décide de quoi | Comment c'est tenu |
 |---|---|---|
 | Le code | Rien de privé n'entre | Un message qui touche à la vie privée est écarté sur votre machine avant tout échantillon ; la fiche est relue ligne à ligne par un contrôle après le modèle |
-| La personne | Ce que son Shadow IA sait d'elle | Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le shadow ne démarre pas |
-| L'entreprise | Quand le shadow peut parler | Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres |
+| La personne | Ce que son Fantôme IA sait d'elle | Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le fantôme ne démarre pas |
+| L'entreprise | Quand le fantôme peut parler | Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres |
 
 ### D'où vient la fiche
 
 De deux sources, et de rien d'autre.
 
-**Ses messages de travail.** Soit un dossier d'exports, soit ses messages dans les canaux publics où l'agent est présent (`--slack`). Les canaux privés et les messages directs ne sont jamais lus pour un shadow.
+**Ses messages de travail.** Soit un dossier d'exports, soit ses messages dans les canaux publics où l'agent est présent (`--slack`). Les canaux privés et les messages directs ne sont jamais lus pour un fantôme.
 
-**Ce qu'elle décide de partager.** Un petit fichier qu'elle écrit elle-même, où tout est facultatif : son rôle, ce qu'elle connaît bien, comment elle aime qu'on la sollicite, qui couvre quoi en son absence, son type MBTI si elle le souhaite. Le modèle est dans [`examples/shadow-share.example.yaml`](examples/shadow-share.example.yaml).
+**Ce qu'elle décide de partager.** Un petit fichier qu'elle écrit elle-même, où tout est facultatif : son rôle, ce qu'elle connaît bien, comment elle aime qu'on la sollicite, qui couvre quoi en son absence, son type MBTI si elle le souhaite. Le modèle est dans [`examples/fantome-share.example.yaml`](examples/fantome-share.example.yaml).
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share partage.yaml
+npm run fantome -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share partage.yaml
 ```
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --slack --first-name Julia --share partage.yaml
+npm run fantome -- distill --user U0123ABCDEF --slack --first-name Julia --share partage.yaml
 ```
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --in exports/ --show-request
+npm run fantome -- distill --user U0123ABCDEF --in exports/ --show-request
 ```
 
 La dernière commande affiche ce qui partirait vers le modèle, et s'arrête : à lire avant le premier envoi.
 
-La fiche tient en trois parties : le caractère (la même fiche que le persona du fondateur : des qualités de travail, jamais un défaut), ce que la personne a partagé, et ses dossiers, c'est-à-dire les sujets professionnels qu'elle traite et ce qu'un collègue doit en savoir. Un exemple complet : [`examples/shadow.example.json`](examples/shadow.example.json).
+La fiche tient en trois parties : le caractère (la même fiche que le persona du fondateur : des qualités de travail, jamais un défaut), ce que la personne a partagé, et ses dossiers, c'est-à-dire les sujets professionnels qu'elle traite et ce qu'un collègue doit en savoir. Un exemple complet : [`examples/fantome.example.json`](examples/fantome.example.json).
 
 ### Le travail, et seulement le travail
 
@@ -871,44 +873,44 @@ Les contrôles repèrent des mots et des formes. Ils en signalent trop plutôt q
 
 ### L'accord de la personne
 
-La fiche sort avec `"consent": { "given": false }`. La personne la lit, supprime ou corrige ce qu'elle veut, puis écrit elle-même `"consent": { "given": true, "on": "2027-03-02" }`. Elle peut le retirer quand elle veut : sans accord, le programme refuse de démarrer ce shadow.
+La fiche sort avec `"consent": { "given": false }`. La personne la lit, supprime ou corrige ce qu'elle veut, puis écrit elle-même `"consent": { "given": true, "on": "2027-03-02" }`. Elle peut le retirer quand elle veut : sans accord, le programme refuse de démarrer ce fantôme.
 
 ```bash
-npm run shadow -- lint data/shadows/U0123ABCDEF.json
+npm run fantome -- lint data/fantomes/U0123ABCDEF.json
 ```
 
 ### Quand il peut parler
 
-C'est l'entreprise qui le décide, dans la config. Ni le shadow ni le modèle n'ont leur mot à dire : hors de ses heures, un shadow n'est même pas interrogé.
+C'est l'entreprise qui le décide, dans la config. Ni le fantôme ni le modèle n'ont leur mot à dire : hors de ses heures, un fantôme n'est même pas interrogé.
 
 ```yaml
-shadows:
+fantomes:
   activation:
     founders: always          # always | away | never
     members: away             # away : pendant les congés déclarés, et seulement là
   members:
     - user: U0123ABCDEF
-      file: data/shadows/U0123ABCDEF.json
+      file: data/fantomes/U0123ABCDEF.json
       away:
         - { from: 2027-08-02, to: 2027-08-20 }   # dates incluses, dans le fuseau de la config
     - user: U0456GHIJKL
       role: founder
-      file: data/shadows/U0456GHIJKL.json
+      file: data/fantomes/U0456GHIJKL.json
       # activation: never     # une règle propre à cette personne
 ```
 
 ```bash
-npm run shadow -- status
+npm run fantome -- status
 ```
 
-| Situation | Ce que fait le shadow |
+| Situation | Ce que fait le fantôme |
 |---|---|
 | La personne est en congé et quelqu'un la mentionne avec une question de travail | Il répond dans le fil, ou se tait si ce n'était pas une question (un merci, un message pour information) |
 | On l'appelle par son prénom (« JulIA, où est le guide ? ») | Il répond, s'il a le droit de parler à ce moment-là |
-| La personne est là et son shadow est réglé sur `away` | Rien : la mention est pour elle |
+| La personne est là et son fantôme est réglé sur `away` | Rien : la mention est pour elle |
 | Le message s'adresse à l'agent principal, vient d'un bot, ou arrive dans un canal partagé avec une autre organisation | Rien |
 
-Au retour, le premier message que la personne écrit déclenche un message direct : la liste des fils où son shadow a répondu pour elle, avec qui avait demandé. La liste est ensuite oubliée.
+Au retour, le premier message que la personne écrit déclenche un message direct : la liste des fils où son fantôme a répondu pour elle, avec qui avait demandé. La liste est ensuite oubliée.
 
 ### Ce qu'il ne fait jamais
 
@@ -916,11 +918,11 @@ Au retour, le premier message que la personne écrit déclenche un message direc
 - **Il ne sait rien de sa vie privée,** ni où elle est, ni pourquoi elle est absente, et ne devine pas.
 - **Il n'a aucun outil.** Il lit le fil où on l'appelle et sa fiche. Quand la fiche ne répond pas, il le dit, renvoie vers qui couvre le sujet, et laisse la question dans le fil.
 - **Il ne mentionne personne,** et surtout pas la personne absente.
-- **Il ne se fait pas passer pour elle.** Chaque message s'ouvre sur une ligne écrite par le code, que le modèle ne peut pas retirer : « _JulIA · Shadow IA de Julia, en congé jusqu'au 20 août. Une IA : rien ici n'engage Julia._ » Le texte est réglable (`messages.shadowSignature`, `messages.shadowSignatureAway`), mais la config refuse une signature sans le prénom du shadow.
+- **Il ne se fait pas passer pour elle.** Chaque message s'ouvre sur une ligne écrite par le code, que le modèle ne peut pas retirer : « _JulIA · Fantôme IA de Julia, en congé jusqu'au 20 août. Une IA : rien ici n'engage Julia._ » Le texte est réglable (`messages.fantomeSignature`, `messages.fantomeSignatureAway`), mais la config refuse une signature sans le prénom du fantôme.
 
-Les shadows passent par l'app Slack de l'agent principal : aucune app de plus à créer. Avec la permission facultative `chat:write.customize`, chacun poste sous son propre prénom ; sans elle, la première ligne le nomme quand même. Plafonds par défaut : 3 réponses par fil, 20 par jour pour tous les shadows, 600 caractères.
+Les fantômes passent par l'app Slack de l'agent principal : aucune app de plus à créer. Avec la permission facultative `chat:write.customize`, chacun poste sous son propre prénom ; sans elle, la première ligne le nomme quand même. Plafonds par défaut : 3 réponses par fil, 20 par jour pour tous les fantômes, 600 caractères.
 
-Avant de l'activer : un Shadow IA se construit à partir des écrits professionnels d'une personne. Informez l'équipe, recueillez un accord libre (un refus ne doit rien coûter à personne) et vérifiez ce que votre cadre légal demande : protection des données, information des représentants du personnel.
+Avant de l'activer : un Fantôme IA se construit à partir des écrits professionnels d'une personne. Informez l'équipe, recueillez un accord libre (un refus ne doit rien coûter à personne) et vérifiez ce que votre cadre légal demande : protection des données, information des représentants du personnel.
 
 ## Teams et Mattermost
 
@@ -932,7 +934,7 @@ Les mêmes agents et les mêmes règles sur deux autres messageries. Le code des
 |---|---|---|---|
 | Connexion | Socket Mode, rien à exposer | WebSocket sortant, rien à exposer | Teams appelle le bot : il faut une adresse HTTPS publique |
 | L'agent, ses règles, sa mémoire, son budget | oui | oui | oui |
-| Le salon et les Shadow IA | sous leur propre nom | sous le nom de l'agent, la première ligne dit qui parle | idem |
+| Le salon et les Fantômes IA | sous leur propre nom | sous le nom de l'agent, la première ligne dit qui parle | idem |
 | Lire l'historique | oui | oui | non : l'agent sait ce qu'il a reçu depuis son démarrage |
 | Persona du fondateur, débats | oui | pas encore | pas encore |
 | Accord humain par boutons | oui | pas encore : un outil qui en demande un est refusé | idem |
@@ -964,7 +966,7 @@ Chaque requête est vérifiée avant d'être lue : un jeton signé par le Bot Fr
 
 ### Les identifiants
 
-La configuration parle en identifiants de forme Slack (`U…`, `C…`). Sur ces deux plateformes, une commande donne celui qui correspond à un utilisateur ou à un canal, pour `access.admins`, `access.denyChannels` ou `shadows.members` :
+La configuration parle en identifiants de forme Slack (`U…`, `C…`). Sur ces deux plateformes, une commande donne celui qui correspond à un utilisateur ou à un canal, pour `access.admins`, `access.denyChannels` ou `fantomes.members` :
 
 ```bash
 npm run platform-id -- user <identifiant de la plateforme>
@@ -1000,7 +1002,7 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.
 - **Fiche du persona.** Les exports ne quittent pas votre machine, et les statistiques y sont calculées. Ce qui part vers l'API d'Anthropic : ces chiffres, et un échantillon d'au plus 300 messages où noms, montants, liens, adresses et numéros ont été masqués. Le masquage est automatique et ne remplace pas votre jugement : `--show-request` montre exactement ce qui partirait, et rien ne vous oblige à inclure un export. `exports/` et `config/persona.json` sont ignorés par git.
-- **Shadow IA.** Les messages de la personne restent sur votre machine, et ceux qui touchent à la vie privée y sont écartés avant tout le reste. Ce qui part vers l'API d'Anthropic : les chiffres de style, et des échantillons des messages restants où adresses, numéros, mentions et secrets ont été masqués (noms et montants aussi pour le caractère). `--show-request` montre exactement quoi. À l'usage, un shadow n'envoie que le fil où on l'appelle et sa fiche.
+- **Fantôme IA.** Les messages de la personne restent sur votre machine, et ceux qui touchent à la vie privée y sont écartés avant tout le reste. Ce qui part vers l'API d'Anthropic : les chiffres de style, et des échantillons des messages restants où adresses, numéros, mentions et secrets ont été masqués (noms et montants aussi pour le caractère). `--show-request` montre exactement quoi. À l'usage, un fantôme n'envoie que le fil où on l'appelle et sa fiche.
 - **Avatars.** La consigne d'image, et la photo si vous en donnez une, sont envoyées au fournisseur d'images, et seulement si sa clé est présente.
 - L'onglet Accueil de l'app dit aux membres de l'équipe que l'agent est une IA et où partent leurs messages. Celui du persona dit en plus qu'il n'est pas le fondateur. Prévenez-les aussi vous-même, et vérifiez ce que votre cadre légal demande avant d'ouvrir de larges accès en lecture.
 
@@ -1016,7 +1018,7 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Le filtre « ça ressemble à une idée » connaît le français et l'anglais. Dans une autre langue, le persona n'intervient que lorsqu'on l'appelle.
 - Dans un débat, aucun agent ne peut aller vérifier un chiffre : pour cela, posez la question à l'agent principal hors débat.
 - Un débat se tient entre deux agents, dans un canal. Pas en message direct.
-- Un Shadow IA sait ce que dit sa fiche, et rien de ce qui s'est passé depuis qu'elle a été faite. Les dates de congé sont celles de la config : il ne lit ni l'agenda ni le statut Slack de personne.
+- Un Fantôme IA sait ce que dit sa fiche, et rien de ce qui s'est passé depuis qu'elle a été faite. Les dates de congé sont celles de la config : il ne lit ni l'agenda ni le statut Slack de personne.
 - Le tamis de vie privée connaît le français et l'anglais. Dans une autre langue, comptez sur la relecture de la fiche.
 - Un invité du salon est un pastiche tiré d'une fiche : il n'a pas le texte des œuvres sous les yeux et peut se tromper sur un passage. Vérifiez une référence avant de la reprendre.
 - L'invitation se reconnaît en français et en anglais. Dans une autre langue, appelez l'invité par son nom en tête de message.

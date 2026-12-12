@@ -9,7 +9,7 @@
 
 **la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
 
-Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; twenty ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; twenty ready-made agents to hire; a Fantôme IA that answers for a colleague on leave; a salon of 205 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
@@ -46,12 +46,12 @@ An invented thread, at Acme, to show what that looks like:
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
 - **Twenty ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, a Toolsmith who reads your messages, at your request, and tells you which tools would suit you, a Psychologist who offers the sixteen-types questionnaire and writes in private to those who ask, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
-- **A salon of 203 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Sixteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
+- **A salon of 205 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Eighteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
 - **A free chat, without Slack.** `npm run chat` opens a room in the browser: every guest and every agent is there, two of them can debate between themselves, and the model can run on your own machine, with no key and no bill. See [The chat](#the-chat).
 - **Plants that say when they are thirsty.** As a bonus, the script that reads Ecowitt probes and writes when a plant needs water, with the dose to pour. See [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
 - **Slack, and experimentally Teams and Mattermost.** The same agents and the same rules on three chat platforms. See [Teams and Mattermost](#teams-and-mattermost).
-- **A Shadow IA for each member.** An AI that answers the work questions addressed to a colleague on leave, from their work messages and from what they chose to share. Nothing private, the person's consent is required, and the company decides when it may speak. See [Shadow IA](#shadow-ia).
-- **A first name that says "IA".** Every agent bears a French first name with "IA" in capitals, and a shadow signs each of its messages: nobody takes an AI for a colleague.
+- **A Fantôme IA for each member.** An AI that answers the work questions addressed to a colleague on leave, from their work messages and from what they chose to share. Nothing private, the person's consent is required, and the company decides when it may speak. See [Fantôme IA](#fantôme-ia).
+- **A first name that says "IA".** Every agent bears a French first name with "IA" in capitals, and a fantôme signs each of its messages: nobody takes an AI for a colleague.
 - **On the team's side.** Every agent carries the same rule: serve the company and the people who work in it, weigh both, and say so when they pull apart. See [Useful, and on the team's side](#useful-and-on-the-teams-side).
 - **The founder's eye, without the founder.** A second, optional agent takes its character from the way the founder writes and works. It gives a view on ideas, has no tools, decides nothing and never speaks in the founder's name. See [Founder persona](#founder-persona).
 - **Short debates.** The two agents can answer each other in a thread: thèse, antithèse, synthèse, then the thread goes back to the people. See [Agent debates](#agent-debates).
@@ -454,7 +454,7 @@ The voice pack is added to the card's `voice` (and is set separately for the per
 
 By default, an agent with no `name` gets a French first name that carries "IA" (French for "AI"), written in capitals: LucIA, CélIA, ArIAne, FlorIAn, DorIAn... The list is a documented constant, `PRENOMS_FRANCAIS`, in [`src/prenoms.ts`](src/prenoms.ts). The name says what the agent is without a robot emoji, and it still sounds like a colleague's. The persona takes the founder's first name when it lends itself to it (Florian gives FlorIAn), else the one the model proposes if it has this format, else the first free name of the list. The generation prompt asks for this format, and the code checks it.
 
-**It is a rule, not only a default.** An agent is told from a person by its first name, in every message it signs. A `name` without "IA" in capitals (`Julia`, `Max`) is refused when the config is loaded, for the agent, for the persona and for every Shadow IA. "JulIA" is the agent, "Julia" is the person.
+**It is a rule, not only a default.** An agent is told from a person by its first name, in every message it signs. A `name` without "IA" in capitals (`Julia`, `Max`) is refused when the config is loaded, for the agent, for the persona and for every Fantôme IA. "JulIA" is the agent, "Julia" is the person.
 
 To change language, give your own list; names are then taken from that list:
 
@@ -702,7 +702,7 @@ The whole thread, and others with a character of fiction or a school of thought,
 
 | Family | How many | Who |
 |---|---|---|
-| `auteurs` | 16 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon, Rousseau, Tolstoy, Rameau. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
+| `auteurs` | 18 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon, Claude Lévi-Strauss, the comtesse de Ségur, Rousseau, Tolstoy, Rameau. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
 | `ecoles` | 1 | The neo-Darwinian: eighteen theses of the modern synthesis, from Weismann to Dawkins, and what it does not say |
 | `fiction` | 12 | The main characters of *Game of Thrones*: Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Three figures for each of the sixteen types: `npm run salon -- mbti` |
@@ -713,7 +713,7 @@ The whole thread, and others with a character of fiction or a school of thought,
 | `nations` | 29 | National characters, affectionate caricatures of the best a country has: "what would the typical Englishman say?", « qu'en dirait le Français type ? » |
 | `regards` | 6 | Six ways of thinking: ADHD, autistic, dyslexic, gifted, highly sensitive, and the cold reading. Never a diagnosis |
 
-Some figures count in two families: 203 cards in all.
+Some figures count in two families: 205 cards in all.
 
 - An MBTI type lent to someone who never took the test is a convention of reading, not a fact. A guest never names its type.
 - One name per country is a choice, and it can be argued with: change it, or add yours, in [`src/invites/pays.ts`](src/invites/pays.ts).
@@ -812,7 +812,7 @@ npm run chat
 
 Then open `http://localhost:3210`. In the room:
 
-- **Everyone is there.** The 203 guests and the twenty ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
+- **Everyone is there.** The 205 guests and the twenty ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
 - **Nietzsche by default.** In the `#salon` channel, a message that invites nobody gets his answer. In the other channels, nobody speaks without being called.
 - **They debate between themselves.** The *Debate* button takes two participants, a question and one to four rounds; a list offers the twenty-seven pairs by discipline. At the end, the question goes back to the people.
 - **The same guardrails as elsewhere.** The line that says "AI" is written by the code, an opinion is never a decision, a secret is masked, and a cap on model calls per day (300 by default) stops a debate someone forgot.
@@ -830,41 +830,43 @@ The room listens on your computer only (`127.0.0.1`), because it has no password
 
 This chat is a room to try things and to play, not a team messenger: no accounts, no threads, no search. The Claude path has been tried for real; the local path is tested against a fake server, not yet against a real Ollama.
 
-## Shadow IA
+## Fantôme IA
 
-Every member of the team can have a Shadow IA: an AI that answers the work questions people would have asked them, when they cannot be asked. Typically while they are on leave. Coming back from holiday then starts with a list of links, not with two hundred messages to scroll through.
+Every member of the team can have a Fantôme IA (*fantôme* is French for ghost): an AI that answers the work questions people would have asked them, when they cannot be asked. Typically while they are on leave. Coming back from holiday then starts with a list of links, not with two hundred messages to scroll through.
+
+The name keeps its circumflex wherever it is read. In commands, config keys and file names it is written without: `fantome`. A config written when it was still called Shadow IA (`shadows:`) still loads.
 
 Three keys, held by three different parties:
 
 | Who | Decides what | How it is held |
 |---|---|---|
 | The code | Nothing private gets in | A message that touches private life is dropped on your machine before any sample is built; the card is checked line by line after the model wrote it |
-| The person | What their Shadow IA knows about them | They choose what they share, read the card, edit it, then give their consent themselves. Without it, the shadow does not start |
-| The company | When the shadow may speak | By default: at any time for the founders, only during leave for members |
+| The person | What their Fantôme IA knows about them | They choose what they share, read the card, edit it, then give their consent themselves. Without it, the fantôme does not start |
+| The company | When the fantôme may speak | By default: at any time for the founders, only during leave for members |
 
 ### Where the card comes from
 
 From two sources, and nothing else.
 
-**Their work messages.** Either a folder of exports, or their messages in the public channels the agent is a member of (`--slack`). Private channels and direct messages are never read for a shadow.
+**Their work messages.** Either a folder of exports, or their messages in the public channels the agent is a member of (`--slack`). Private channels and direct messages are never read for a fantôme.
 
-**What they choose to share.** A small file they write themselves, in which everything is optional: their role, what they know well, how they like to be asked, who covers what in their absence, their MBTI type if they wish. The template is [`examples/shadow-share.example.yaml`](examples/shadow-share.example.yaml).
+**What they choose to share.** A small file they write themselves, in which everything is optional: their role, what they know well, how they like to be asked, who covers what in their absence, their MBTI type if they wish. The template is [`examples/fantome-share.example.yaml`](examples/fantome-share.example.yaml).
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share share.yaml
+npm run fantome -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share share.yaml
 ```
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --slack --first-name Julia --share share.yaml
+npm run fantome -- distill --user U0123ABCDEF --slack --first-name Julia --share share.yaml
 ```
 
 ```bash
-npm run shadow -- distill --user U0123ABCDEF --in exports/ --show-request
+npm run fantome -- distill --user U0123ABCDEF --in exports/ --show-request
 ```
 
 The last command prints what would go to the model, and stops: read it before the first real run.
 
-The card has three parts: the character (the same card as the founder persona: working qualities, never a flaw), what the person shared, and their dossiers, that is the professional subjects they handle and what a colleague needs to know about each. A full example: [`examples/shadow.example.json`](examples/shadow.example.json).
+The card has three parts: the character (the same card as the founder persona: working qualities, never a flaw), what the person shared, and their dossiers, that is the professional subjects they handle and what a colleague needs to know about each. A full example: [`examples/fantome.example.json`](examples/fantome.example.json).
 
 ### Work, and only work
 
@@ -877,44 +879,44 @@ The checks spot words and shapes. They report too much rather than too little (`
 
 ### The person's consent
 
-The card is written with `"consent": { "given": false }`. The person reads it, deletes or edits what they want, then writes `"consent": { "given": true, "on": "2027-03-02" }` themselves. They can withdraw it at any time: without consent, the program refuses to start that shadow.
+The card is written with `"consent": { "given": false }`. The person reads it, deletes or edits what they want, then writes `"consent": { "given": true, "on": "2027-03-02" }` themselves. They can withdraw it at any time: without consent, the program refuses to start that fantôme.
 
 ```bash
-npm run shadow -- lint data/shadows/U0123ABCDEF.json
+npm run fantome -- lint data/fantomes/U0123ABCDEF.json
 ```
 
 ### When it may speak
 
-The company decides, in the config. Neither the shadow nor the model has a say: outside its hours, a shadow is not even asked.
+The company decides, in the config. Neither the fantôme nor the model has a say: outside its hours, a fantôme is not even asked.
 
 ```yaml
-shadows:
+fantomes:
   activation:
     founders: always          # always | away | never
     members: away             # away: during declared leave, and only then
   members:
     - user: U0123ABCDEF
-      file: data/shadows/U0123ABCDEF.json
+      file: data/fantomes/U0123ABCDEF.json
       away:
         - { from: 2027-08-02, to: 2027-08-20 }   # both days included, in the config's time zone
     - user: U0456GHIJKL
       role: founder
-      file: data/shadows/U0456GHIJKL.json
+      file: data/fantomes/U0456GHIJKL.json
       # activation: never     # a rule for this person only
 ```
 
 ```bash
-npm run shadow -- status
+npm run fantome -- status
 ```
 
-| Situation | What the shadow does |
+| Situation | What the fantôme does |
 |---|---|
 | The person is on leave and someone mentions them with a work question | It answers in the thread, or stays silent if it was not a question (a thank-you, a message for information) |
 | Someone calls it by its first name ("JulIA, where is the handbook?") | It answers, if it may speak at that moment |
-| The person is at work and their shadow is set to `away` | Nothing: the mention is theirs |
+| The person is at work and their fantôme is set to `away` | Nothing: the mention is theirs |
 | The message is addressed to the main agent, comes from a bot, or sits in a channel shared with another organisation | Nothing |
 
-When the person comes back, the first message they write triggers a direct message: the list of threads where their shadow answered for them, and who had asked. The list is then forgotten.
+When the person comes back, the first message they write triggers a direct message: the list of threads where their fantôme answered for them, and who had asked. The list is then forgotten.
 
 ### What it never does
 
@@ -922,11 +924,11 @@ When the person comes back, the first message they write triggers a direct messa
 - **It knows nothing of their private life,** neither where they are nor why they are away, and it does not guess.
 - **It has no tools.** It reads the thread it is called in, and its card. When the card does not answer, it says so, points to who covers the subject, and leaves the question in the thread.
 - **It mentions nobody,** least of all the person who is away.
-- **It does not pass for them.** Every message opens with a line written by the code, which the model cannot remove: "_JulIA · Shadow IA of Julia, away until 2027-08-20. An AI, not Julia: nothing here commits them._" The wording is yours to set (`messages.shadowSignature`, `messages.shadowSignatureAway`), but the config refuses a signature without the shadow's first name.
+- **It does not pass for them.** Every message opens with a line written by the code, which the model cannot remove: "_JulIA · Fantôme IA of Julia, away until 2027-08-20. An AI, not Julia: nothing here commits them._" The wording is yours to set (`messages.fantomeSignature`, `messages.fantomeSignatureAway`), but the config refuses a signature without the fantome's first name.
 
-Shadows go through the main agent's Slack app: no extra app to create. With the optional `chat:write.customize` scope, each posts under its own first name; without it, the first line names it all the same. Default caps: 3 replies per thread, 20 per day for all shadows together, 600 characters.
+Fantômes go through the main agent's Slack app: no extra app to create. With the optional `chat:write.customize` scope, each posts under its own first name; without it, the first line names it all the same. Default caps: 3 replies per thread, 20 per day for all fantômes together, 600 characters.
 
-Before you switch it on: a Shadow IA is built from what a person wrote at work. Tell the team, ask for consent that is freely given (a refusal must cost nobody anything), and check what your legal framework requires: data protection, and informing staff representatives.
+Before you switch it on: a Fantôme IA is built from what a person wrote at work. Tell the team, ask for consent that is freely given (a refusal must cost nobody anything), and check what your legal framework requires: data protection, and informing staff representatives.
 
 ## Teams and Mattermost
 
@@ -938,7 +940,7 @@ The same agents and the same rules on two other chat platforms. The agents' code
 |---|---|---|---|
 | Connection | Socket Mode, nothing to expose | Outgoing WebSocket, nothing to expose | Teams calls the bot: a public HTTPS address is needed |
 | The agent, its rules, its memory, its budget | yes | yes | yes |
-| Le salon and the Shadow IA | under their own name | under the agent's name, the first line says who speaks | same |
+| Le salon and the Fantôme IA | under their own name | under the agent's name, the first line says who speaks | same |
 | Reading history | yes | yes | no: the agent knows what it received since it started |
 | Founder persona, debates | yes | not yet | not yet |
 | Human go-ahead by buttons | yes | not yet: a tool that needs one is refused | same |
@@ -970,7 +972,7 @@ Every request is checked before it is read: a token signed by the Bot Framework,
 
 ### Identifiers
 
-The config speaks in Slack-shaped IDs (`U…`, `C…`). On these two platforms, one command gives the ID that stands for a user or a channel, for `access.admins`, `access.denyChannels` or `shadows.members`:
+The config speaks in Slack-shaped IDs (`U…`, `C…`). On these two platforms, one command gives the ID that stands for a user or a channel, for `access.admins`, `access.denyChannels` or `fantomes.members`:
 
 ```bash
 npm run platform-id -- user <the platform's own ID>
@@ -1006,7 +1008,7 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.
 - **Persona card.** The exports do not leave your machine, and the statistics are computed there. What goes to Anthropic's API: those figures, and a sample of at most 300 messages in which names, amounts, links, addresses and numbers were masked. The masking is automatic and does not replace your judgement: `--show-request` shows exactly what would be sent, and nothing obliges you to include an export. `exports/` and `config/persona.json` are ignored by git.
-- **Shadow IA.** The person's messages stay on your machine, and those that touch private life are dropped there before anything else. What goes to Anthropic's API: the style figures, and samples of the remaining messages in which addresses, numbers, mentions and secrets were masked (names and amounts too, for the character). `--show-request` shows exactly what. In use, a shadow only sends the thread it is called in, and its card.
+- **Fantôme IA.** The person's messages stay on your machine, and those that touch private life are dropped there before anything else. What goes to Anthropic's API: the style figures, and samples of the remaining messages in which addresses, numbers, mentions and secrets were masked (names and amounts too, for the character). `--show-request` shows exactly what. In use, a fantôme only sends the thread it is called in, and its card.
 - **Avatars.** The image prompt, and the photograph if you give one, are sent to the image provider, and only if its key is set.
 - The app's Home tab tells team members that the agent is an AI and where their messages go. The persona's also says that it is not the founder. Tell them yourself as well, and check what your legal framework requires before opening broad read access.
 
@@ -1022,7 +1024,7 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - The "looks like an idea" filter knows French and English. In another language, the persona only steps in when called.
 - In a debate, no agent can go and check a figure: for that, ask the main agent outside the debate.
 - A debate takes place between two agents, in a channel. Not in a direct message.
-- A Shadow IA knows what its card says, and nothing that happened since the card was made. Leave dates are those written in the config: it does not read anyone's calendar or Slack status.
+- A Fantôme IA knows what its card says, and nothing that happened since the card was made. Leave dates are those written in the config: it does not read anyone's calendar or Slack status.
 - The private-life sieve knows French and English words. In another language, rely on the review of the card.
 - A guest of the salon is a pastiche drawn from a card: it does not have the text of the works in front of it and can be wrong about a passage. Check a reference before you reuse it.
 - An invitation is recognised in French and in English. In another language, call the guest by name at the head of the message.

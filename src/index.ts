@@ -23,7 +23,7 @@ import { Memory, type Note } from "./memory.js";
 import { loadPersona } from "./persona.js";
 import { loadGuests, SalonDesk } from "./salon.js";
 import { YearlyPost } from "./yearly.js";
-import { loadShadows, ShadowDesk, type HandoverItem } from "./shadow.js";
+import { loadFantomes, FantomeDesk, type HandoverItem } from "./fantome.js";
 import { buildIdentity } from "./prompt.js";
 import type { IncomingMessage, SlackFileRef } from "./router.js";
 import { SlackDirectory, Visibility } from "./slack.js";
@@ -205,20 +205,20 @@ async function main(): Promise<void> {
     onReply: (reply) => void hold.debate?.afterReply(reply),
   });
 
-  // Optional: les Shadow IA, the stand-ins of the members who agreed to one. They post through
+  // Optional: les Fantôme IA, the stand-ins of the members who agreed to one. They post through
   // the main app, under their own first name; the config says when each of them may speak.
-  const shadowDesk =
-    config.shadows && config.shadows.members.length > 0
-      ? new ShadowDesk({
+  const fantomeDesk =
+    config.fantomes && config.fantomes.members.length > 0
+      ? new FantomeDesk({
           config,
-          shadows: loadShadows(config, { taken: personaNames }),
+          fantomes: loadFantomes(config, { taken: personaNames }),
           slack: app.client,
           botUserId,
           dir,
           budget,
           daily,
           runAgent,
-          handover: new JsonStore<Record<string, HandoverItem[]>>(path.join(env.dataDir, "shadow-handover.json"), () => ({})),
+          handover: new JsonStore<Record<string, HandoverItem[]>>(path.join(env.dataDir, "fantome-handover.json"), () => ({})),
           dataDir: env.dataDir,
           logContent: env.logContent,
           siblings: personaBotId ? [personaBotId] : [],
@@ -264,12 +264,12 @@ async function main(): Promise<void> {
     : undefined;
 
   // A request for a debate ("débattez-en") is taken by the debate; an invitation is taken by the
-  // guest; a message for a shadow is taken by the shadow; everything else goes to the agent.
+  // guest; a message for a fantôme is taken by the fantôme; everything else goes to the agent.
   // Messages written by bots, the other agent included, start nothing in any of them.
   const dispatch = async (
     event: unknown,
     agent: { handle: (msg: IncomingMessage) => Promise<unknown> },
-    desk?: ShadowDesk,
+    desk?: FantomeDesk,
     salon?: SalonDesk,
   ): Promise<void> => {
     const msg = toIncoming(event as Record<string, unknown>);
@@ -283,9 +283,9 @@ async function main(): Promise<void> {
   };
 
   // A mention in a channel arrives twice (app_mention and message): the pipeline dedupes.
-  // The shadows and the guests listen on the main app only, so that a message reaches them once.
-  app.event("app_mention", ({ event }) => dispatch(event, teammate, shadowDesk, salonDesk));
-  app.event("message", ({ event }) => dispatch(event, teammate, shadowDesk, salonDesk));
+  // The fantômes and the guests listen on the main app only, so that a message reaches them once.
+  app.event("app_mention", ({ event }) => dispatch(event, teammate, fantomeDesk, salonDesk));
+  app.event("message", ({ event }) => dispatch(event, teammate, fantomeDesk, salonDesk));
 
   if (personaApp && persona && personaBotId) {
     const self = persona;

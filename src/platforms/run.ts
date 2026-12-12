@@ -1,6 +1,6 @@
 /**
  * The same agents, on a platform other than Slack: the agent of the config, the guests of the
- * salon and the shadows. The founder persona and the debates need two apps side by side and
+ * salon and the fantômes. The founder persona and the debates need two apps side by side and
  * stay in Slack for now.
  */
 import path from "node:path";
@@ -11,7 +11,7 @@ import type { Config } from "../config.js";
 import { DailyCap } from "../humanize.js";
 import { Memory, type Note } from "../memory.js";
 import { loadGuests, SalonDesk } from "../salon.js";
-import { loadShadows, ShadowDesk, type HandoverItem } from "../shadow.js";
+import { loadFantomes, FantomeDesk, type HandoverItem } from "../fantome.js";
 import { SlackDirectory, Visibility } from "../slack.js";
 import { JsonStore } from "../store.js";
 import { Teammate } from "../teammate.js";
@@ -71,18 +71,18 @@ export async function runOn(driver: ChatDriver, options: PlatformRun): Promise<R
     log: options.log,
   });
 
-  const shadowDesk =
-    config.shadows && config.shadows.members.length > 0
-      ? new ShadowDesk({
+  const fantomeDesk =
+    config.fantomes && config.fantomes.members.length > 0
+      ? new FantomeDesk({
           config,
-          shadows: loadShadows(config),
+          fantomes: loadFantomes(config),
           slack,
           botUserId,
           dir,
           budget,
           daily,
           runAgent,
-          handover: store<Record<string, HandoverItem[]>>("shadow-handover.json", () => ({})),
+          handover: store<Record<string, HandoverItem[]>>("fantome-handover.json", () => ({})),
           dataDir,
           logContent,
           siblings: [],
@@ -95,12 +95,12 @@ export async function runOn(driver: ChatDriver, options: PlatformRun): Promise<R
       ? new SalonDesk({ config, guests, slack, botUserId, dir, budget, daily, runAgent, dataDir, logContent, siblings: [], log: options.log })
       : undefined;
 
-  // The same order as in Slack: an invitation goes to the guest, a message for a shadow to the
-  // shadow, everything else to the agent.
+  // The same order as in Slack: an invitation goes to the guest, a message for a fantôme to the
+  // fantôme, everything else to the agent.
   await driver.start(async (message) => {
     const msg = await toIncoming(driver, ids, botUserId, message);
     if (salonDesk && (await salonDesk.handle(msg)).claimed) return;
-    if (shadowDesk && (await shadowDesk.handle(msg)).claimed) return;
+    if (fantomeDesk && (await fantomeDesk.handle(msg)).claimed) return;
     await teammate.handle(msg);
   });
 
@@ -110,7 +110,7 @@ export async function runOn(driver: ChatDriver, options: PlatformRun): Promise<R
     mode: config.behavior.mode,
     model: config.model.id,
     guests: guests.length,
-    shadows: config.shadows?.members.length ?? 0,
+    fantomes: config.fantomes?.members.length ?? 0,
   });
 
   return {

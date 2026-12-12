@@ -207,7 +207,7 @@ export function formatFindings(findings: Finding[]): string {
 // ---------------------------------------------------------------- work, and only work
 
 /**
- * Private subjects beyond those of TOPICS. A Shadow IA carries a person's work and their way of
+ * Private subjects beyond those of TOPICS. A Fantôme IA carries a person's work and their way of
  * working; it carries none of these, and a message that touches one never leaves the machine.
  */
 const PRIVATE_TOPICS: { hint: string; pattern: RegExp }[] = [
@@ -237,7 +237,7 @@ const PRIVATE_TOPICS: { hint: string; pattern: RegExp }[] = [
   },
 ];
 
-/** How to reach a person: never part of what a shadow knows. Stricter than SHAPES, so that a date is not a phone number. */
+/** How to reach a person: never part of what a fantôme knows. Stricter than SHAPES, so that a date is not a phone number. */
 const CONTACTS: { kind: "email" | "phone"; label: string; pattern: RegExp }[] = [
   { kind: "email", label: "[email]", pattern: /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu },
   {
@@ -251,7 +251,7 @@ const CONTACTS: { kind: "email" | "phone"; label: string; pattern: RegExp }[] = 
 /**
  * Does a message touch a private subject (family, health, personal money, holidays, religion,
  * politics, love life, home, identity papers)? Returns the subject, or undefined. This is the
- * sieve of a Shadow IA: what it catches is dropped before any sample is built.
+ * sieve of a Fantôme IA: what it catches is dropped before any sample is built.
  */
 export function isPrivate(text: string): string | undefined {
   // search() ignores the "g" flag and lastIndex, so the shared patterns stay stateless.

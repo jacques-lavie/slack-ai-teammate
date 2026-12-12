@@ -16,10 +16,10 @@ const slackChannelId = z
   .regex(/^[CGD][A-Z0-9]{2,}$/, "expected a Slack channel ID such as C0123ABCDEF");
 const mbti = z.enum(MBTI_TYPES);
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected a date such as 2027-08-02");
-/** When a Shadow IA may speak. always: at any time. away: only during the person's leave. never: not at all. */
-export const SHADOW_ACTIVATIONS = ["always", "away", "never"] as const;
-const shadowActivation = z.enum(SHADOW_ACTIVATIONS);
-/** A sentence the code signs every shadow message with: it must carry the shadow's first name. */
+/** When a Fantôme IA may speak. always: at any time. away: only during the person's leave. never: not at all. */
+export const FANTOME_ACTIVATIONS = ["always", "away", "never"] as const;
+const fantomeActivation = z.enum(FANTOME_ACTIVATIONS);
+/** A sentence the code signs every fantôme message with: it must carry the fantome's first name. */
 const signature = (fallback: string) =>
   z
     .string()
@@ -266,40 +266,40 @@ const configSchema = z
       .optional(),
 
     /**
-     * Les Shadow IA: an AI stand-in for a member of the team, built from a card distilled from
-     * their own work messages and from what they chose to share (see shadow.ts). The member
-     * agrees to the card; the company decides here when the shadow may speak.
+     * Les Fantôme IA: an AI stand-in for a member of the team, built from a card distilled from
+     * their own work messages and from what they chose to share (see fantome.ts). The member
+     * agrees to the card; the company decides here when the fantôme may speak.
      */
-    shadows: z
+    fantomes: z
       .object({
         /** The company-wide rule, by role. Founders: at any time. Members: only while on leave. */
         activation: z
           .object({
-            founders: shadowActivation.default("always"),
-            members: shadowActivation.default("away"),
+            founders: fantomeActivation.default("always"),
+            members: fantomeActivation.default("away"),
           })
           .strict()
           .prefault({}),
         maxReplyChars: z.number().int().min(200).max(3500).default(600),
-        /** Replies per day (UTC), all shadows together. */
+        /** Replies per day (UTC), all fantômes together. */
         maxPerDay: z.number().int().min(0).default(20),
-        /** Replies of one shadow in one thread, per day. */
+        /** Replies of one fantôme in one thread, per day. */
         maxPerThread: z.number().int().min(0).default(3),
         members: z
           .array(
             z
               .object({
-                /** The person the shadow stands in for. */
+                /** The person the fantôme stands in for. */
                 user: slackUserId,
                 role: z.enum(["founder", "member"]).default("member"),
                 /** The card, read and agreed to by that person ("consent": { "given": true }). */
                 file: z.string().min(1),
-                /** The shadow's first name. Default: the one on the card. */
+                /** The fantome's first name. Default: the one on the card. */
                 name: z.string().min(2).optional(),
                 /** Leave, as inclusive dates in the config's time zone. */
                 away: z.array(z.object({ from: isoDay, to: isoDay }).strict()).default([]),
                 /** Overrides the company-wide rule for this person. */
-                activation: shadowActivation.optional(),
+                activation: fantomeActivation.optional(),
               })
               .strict(),
           )
@@ -458,16 +458,16 @@ const configSchema = z
           ),
         /** Posted by the founder persona when all it had written was a verdict. */
         opinionOnly: z.string().default("I can give a view, not a decision: that call belongs to a person."),
-        /** The first line of every message of a Shadow IA. Written by the code, never by the model. */
-        shadowSignature: signature("_{name} · Shadow IA of {member}. An AI, not {member}: nothing here commits them._"),
+        /** The first line of every message of a Fantôme IA. Written by the code, never by the model. */
+        fantomeSignature: signature("_{name} · Fantôme IA of {member}. An AI, not {member}: nothing here commits them._"),
         /** The same, while the person is on leave. {until} is the last day of the leave. */
-        shadowSignatureAway: signature(
-          "_{name} · Shadow IA of {member}, away until {until}. An AI, not {member}: nothing here commits them._",
+        fantomeSignatureAway: signature(
+          "_{name} · Fantôme IA of {member}, away until {until}. An AI, not {member}: nothing here commits them._",
         ),
-        /** What a person receives when they come back: where their shadow answered for them. */
-        shadowHandover: z
+        /** What a person receives when they come back: where their fantôme answered for them. */
+        fantomeHandover: z
           .string()
-          .default("Welcome back. While you were away, {name}, your Shadow IA, answered {count} message(s) addressed to you:"),
+          .default("Welcome back. While you were away, {name}, your Fantôme IA, answered {count} message(s) addressed to you:"),
         /** The first line of every message of a guest of le salon. Written by the code, never by the model. */
         salonSignature: guestSignature("_{name} IA · an AI reading this through the works of {name}. A pastiche, never a quotation._"),
         /** The same, for an author who is alive: the guest never speaks as them. */
@@ -520,7 +520,7 @@ export function parseConfig(raw: unknown): Config {
   const names: [string, string | undefined][] = [
     ["agent.name", data.agent.name],
     ["persona.name", data.persona?.name],
-    ...(data.shadows?.members ?? []).map((m, i): [string, string | undefined] => [`shadows.members.${i}.name`, m.name]),
+    ...(data.fantomes?.members ?? []).map((m, i): [string, string | undefined] => [`fantomes.members.${i}.name`, m.name]),
   ];
   const unmarked = names.filter(([, name]) => name !== undefined && !isHousePrenom(name, data.prenoms));
   if (unmarked.length > 0) {
@@ -538,13 +538,38 @@ export function parseConfig(raw: unknown): Config {
   return { ...data, agent: { ...data.agent, name: data.agent.name ?? proposePrenom({ prenoms: data.prenoms, taken }) } };
 }
 
+/**
+ * The Fantôme IA was first called the Shadow IA. A config written under the old name still loads:
+ * its keys are read as the new ones. `fantômes`, with its circumflex, is accepted as well.
+ */
+const FORMER_KEYS: Record<string, string> = {
+  shadows: "fantomes",
+  "fantômes": "fantomes",
+  shadowSignature: "fantomeSignature",
+  shadowSignatureAway: "fantomeSignatureAway",
+  shadowHandover: "fantomeHandover",
+  "fantômeSignature": "fantomeSignature",
+  "fantômeSignatureAway": "fantomeSignatureAway",
+  "fantômeHandover": "fantomeHandover",
+};
+
+export function renameFormerKeys(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+  const rename = (o: Record<string, unknown>): Record<string, unknown> =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [FORMER_KEYS[k] && !(FORMER_KEYS[k] in o) ? FORMER_KEYS[k] : k, v]));
+  const top = rename(raw as Record<string, unknown>);
+  const messages = top.messages;
+  if (messages && typeof messages === "object" && !Array.isArray(messages)) top.messages = rename(messages as Record<string, unknown>);
+  return top;
+}
+
 export function loadConfig(file: string): Config {
   if (!existsSync(file)) {
     throw new Error(
       `Config file not found: ${file}. Copy config/agent.example.yaml to config/agent.yaml and edit it.`,
     );
   }
-  return parseConfig(parseYaml(readFileSync(file, "utf8")));
+  return parseConfig(renameFormerKeys(parseYaml(readFileSync(file, "utf8"))));
 }
 
 export interface Env {

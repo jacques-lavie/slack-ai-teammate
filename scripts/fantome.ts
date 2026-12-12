@@ -1,11 +1,11 @@
 /**
- * Le Shadow IA: build, check and inspect the AI stand-in of one member of the team.
+ * Le Fantôme IA: build, check and inspect the AI stand-in of one member of the team.
  *
- *   npm run shadow -- distill --user U0123ABCDEF --in exports/ --author "Camille"    from exports of their messages
- *   npm run shadow -- distill --user U0123ABCDEF --slack                             from the public channels the agent is in
- *   npm run shadow -- distill --user U0123ABCDEF --in exports/ --show-request        print what would be sent to the model, and stop
- *   npm run shadow -- lint data/shadows/U0123ABCDEF.json                             check a card, also after the person edited it
- *   npm run shadow -- status                                                         who may speak today, by the config's rules
+ *   npm run fantome -- distill --user U0123ABCDEF --in exports/ --author "Camille"    from exports of their messages
+ *   npm run fantome -- distill --user U0123ABCDEF --slack                             from the public channels the agent is in
+ *   npm run fantome -- distill --user U0123ABCDEF --in exports/ --show-request        print what would be sent to the model, and stop
+ *   npm run fantome -- lint data/fantomes/U0123ABCDEF.json                             check a card, also after the person edited it
+ *   npm run fantome -- status                                                         who may speak today, by the config's rules
  *
  * Options of distill:
  *   --user <id>         the person's Slack user ID: it names the file, and selects their messages with --slack
@@ -13,9 +13,9 @@
  *   --author <name>     in exports that carry an author, keep only this person's messages
  *   --slack             read their messages through the agent's Slack app (SLACK_BOT_TOKEN): public channels only
  *   --days <n>          with --slack, how far back to read (default: 365)
- *   --first-name <n>    their first name: the shadow is named after it when it has an "ia" (Julia, JulIA). Never sent to the model
- *   --share <file>      what they chose to tell their shadow, in YAML: see examples/shadow-share.example.yaml
- *   --out <file>        where to write the card (default: data/shadows/<user>.json)
+ *   --first-name <n>    their first name: the fantôme is named after it when it has an "ia" (Julia, JulIA). Never sent to the model
+ *   --share <file>      what they chose to tell their fantôme, in YAML: see examples/fantome-share.example.yaml
+ *   --out <file>        where to write the card (default: data/fantomes/<user>.json)
  *   --allow <a,b,c>     words the checks should let through
  *   --language <name>   language of the card (default: English)
  *   --no-dossiers       the character and what was shared only: no notes distilled from the messages
@@ -26,7 +26,7 @@
  * What is sent to the Claude API: the figures, and samples of the remaining messages with
  * contacts and credentials masked. For the character, names and amounts are masked too.
  * The card is checked by code, then written with "consent": { "given": false }. The person
- * reads it, edits it, and gives their consent themselves. Without it, no shadow starts.
+ * reads it, edits it, and gives their consent themselves. Without it, no fantôme starts.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -41,13 +41,13 @@ import {
   buildDossiersSystem,
   buildDossiersUser,
   collectOwnMessages,
-  distillShadow,
+  distillFantome,
   dossiersSchema,
-  loadShadowCard,
+  loadFantomeCard,
   professionalOnly,
-  ShadowError,
-  shadowState,
-} from "../src/shadow.js";
+  FantomeError,
+  fantomeState,
+} from "../src/fantome.js";
 import { readExports, styleStats } from "../src/style.js";
 
 loadDotEnv();
@@ -65,18 +65,18 @@ const fail = (message: string, code = 1): never => {
 };
 
 if (command === "status") {
-  if (!config?.shadows || config.shadows.members.length === 0) fail("No `shadows` section in the config: nobody has a Shadow IA.");
+  if (!config?.fantomes || config.fantomes.members.length === 0) fail("No `fantomes` section in the config: nobody has a Fantôme IA.");
   const now = new Date();
-  for (const member of config!.shadows!.members) {
-    const state = shadowState(member, config!.shadows!.activation, now, config!.timezone);
+  for (const member of config!.fantomes!.members) {
+    const state = fantomeState(member, config!.fantomes!.activation, now, config!.timezone);
     let name = member.name ?? "?";
     let consent = "card not read";
     try {
-      const card = loadShadowCard(path.resolve(member.file), { prenoms: config!.prenoms, requireConsent: false });
+      const card = loadFantomeCard(path.resolve(member.file), { prenoms: config!.prenoms, requireConsent: false });
       name = member.name ?? card.name;
       consent = card.consent.given ? "consent given" : "NO CONSENT: will not start";
     } catch (error) {
-      consent = error instanceof ShadowError ? error.message.split("\n")[0]! : String(error);
+      consent = error instanceof FantomeError ? error.message.split("\n")[0]! : String(error);
     }
     const when = state.away ? `on leave until ${state.until}` : "present";
     console.log(
@@ -85,9 +85,9 @@ if (command === "status") {
     );
   }
 } else if (command === "lint") {
-  const file = args.find((a) => !a.startsWith("--")) ?? fail("Usage: npm run shadow -- lint <card.json>", 2);
+  const file = args.find((a) => !a.startsWith("--")) ?? fail("Usage: npm run fantome -- lint <card.json>", 2);
   try {
-    const card = loadShadowCard(path.resolve(file), { prenoms: config?.prenoms, requireConsent: false });
+    const card = loadFantomeCard(path.resolve(file), { prenoms: config?.prenoms, requireConsent: false });
     console.log(`${file}: the card of ${card.name} passes the checks.`);
     console.log(
       card.consent.given
@@ -95,11 +95,11 @@ if (command === "status") {
         : 'No consent yet: the person reads the card, then sets "consent": { "given": true } themselves.',
     );
   } catch (error) {
-    fail(error instanceof ShadowError ? error.message : String(error));
+    fail(error instanceof FantomeError ? error.message : String(error));
   }
 } else if (command === "distill") {
-  const user = option("--user") ?? fail("Usage: npm run shadow -- distill --user <Slack user ID> (--in <folder> | --slack)", 2);
-  const out = option("--out") ?? path.join("data", "shadows", `${user}.json`);
+  const user = option("--user") ?? fail("Usage: npm run fantome -- distill --user <Slack user ID> (--in <folder> | --slack)", 2);
+  const out = option("--out") ?? path.join("data", "fantomes", `${user}.json`);
   const allow = (option("--allow") ?? "").split(",").map((w) => w.trim()).filter(Boolean);
 
   let messages: string[];
@@ -136,7 +136,7 @@ if (command === "status") {
     process.exit(0);
   }
 
-  // Names already borne by an agent: the config's, and the other shadow cards next to this one.
+  // Names already borne by an agent: the config's, and the other fantôme cards next to this one.
   const taken = [config?.agent.name, config?.persona?.name].filter((n): n is string => Boolean(n));
   const folder = path.dirname(out);
   if (existsSync(folder)) {
@@ -152,7 +152,7 @@ if (command === "status") {
 
   // Credentials come from the environment: ANTHROPIC_API_KEY, or an `ant auth login` profile.
   const client = new Anthropic();
-  const result = await distillShadow({
+  const result = await distillFantome({
     messages,
     firstName: option("--first-name"),
     shared,
@@ -188,10 +188,10 @@ if (command === "status") {
     console.error(
       `\nCard of ${result.card.name} written to ${out} (${result.attempts} model call(s)), with "consent": { "given": false }.\n` +
         "Give the file to the person. They read every line, edit or delete what they do not want in it, then set\n" +
-        '"consent": { "given": true, "on": "<today>" } themselves. Check it again with: npm run shadow -- lint ' +
+        '"consent": { "given": true, "on": "<today>" } themselves. Check it again with: npm run fantome -- lint ' +
         out,
     );
   }
 } else {
-  fail("Usage: npm run shadow -- distill | lint | status   (see the top of scripts/shadow.ts)", 2);
+  fail("Usage: npm run fantome -- distill | lint | status   (see the top of scripts/fantome.ts)", 2);
 }

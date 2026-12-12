@@ -159,22 +159,22 @@ access:
 #     minConfidence: 60         # how sure they must be that their reading changes something
 #     maxPerDay: 2              # uninvited readings per day, all residents together
 
-# ---------------------------------------------------------------- les Shadow IA
+# ---------------------------------------------------------------- les Fantômes IA
 # An AI stand-in for a member of the team, built from their own work messages and from what
-# they chose to share: npm run shadow -- distill --user U0123ABCDEF --in exports/
+# they chose to share: npm run fantome -- distill --user U0123ABCDEF --in exports/
 # The person agrees to their card ("consent": { "given": true }); the company decides here
-# when the shadow may speak. It never commits the person, and knows nothing private.
-# shadows:
+# when the fantôme may speak. It never commits the person, and knows nothing private.
+# fantomes:
 #   activation:
 #     founders: always          # always | away | never
 #     members: away             # away: only during the leave declared below
 #   maxReplyChars: 600
-#   maxPerDay: 20               # replies per day, all shadows together
+#   maxPerDay: 20               # replies per day, all fantômes together
 #   maxPerThread: 3
 #   members:
 #     - user: U0123ABCDEF
 #       role: member            # member (default) | founder
-#       file: data/shadows/U0123ABCDEF.json
+#       file: data/fantomes/U0123ABCDEF.json
 #       # name: JulIA           # default: the name on the card. It must carry "IA".
 #       away:
 #         - { from: 2027-08-02, to: 2027-08-20 }   # both days included, in `timezone`

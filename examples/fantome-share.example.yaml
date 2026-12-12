@@ -1,7 +1,7 @@
-# What I choose to tell my Shadow IA.
+# What I choose to tell my Fantôme IA.
 # Every line is optional: keep what you want it to know, delete the rest.
 # Work only. Nothing private belongs here, and the checks refuse it if it slips in.
-# Used by: npm run shadow -- distill --user <my Slack ID> --share this-file.yaml
+# Used by: npm run fantome -- distill --user <my Slack ID> --share this-file.yaml
 
 # My MBTI type, if I wish to give it. It colours the answers; it is never named in a message.
 mbti: ENFJ

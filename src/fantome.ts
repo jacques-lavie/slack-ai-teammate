@@ -31,7 +31,7 @@ import type { Outcome } from "./teammate.js";
 import { fold } from "./text.js";
 
 /**
- * Le Shadow IA: an AI stand-in for one member of the team.
+ * Le Fantôme IA: an AI stand-in for one member of the team.
  *
  * It is built from two things. What the person wrote at work: their own Slack messages, from
  * which a card is distilled (how they work and write, and notes on the subjects they handle).
@@ -41,24 +41,24 @@ import { fold } from "./text.js";
  * Three parties, three keys:
  *  - the code keeps private life out: a message that touches a private subject is dropped
  *    before any sample is built, and the card is checked line by line after the model wrote it;
- *  - the person agrees to the card: a shadow refuses to start on a card without their consent;
- *  - the company decides when the shadow may speak: by default at any time for the founders,
+ *  - the person agrees to the card: a fantôme refuses to start on a card without their consent;
+ *  - the company decides when the fantôme may speak: by default at any time for the founders,
  *    and only during their leave for everybody else.
  *
- * A shadow is not the person. It never commits them, knows nothing of their private life,
+ * A fantôme is not the person. It never commits them, knows nothing of their private life,
  * has no tools, and every message it posts opens with a line that names it: a French first
- * name with "IA" in capitals, and whose shadow it is.
+ * name with "IA" in capitals, and whose fantôme it is.
  */
 
-type Shadows = NonNullable<Config["shadows"]>;
-export type ShadowMember = Shadows["members"][number];
-export type Activation = Shadows["activation"]["founders"];
+type Fantomes = NonNullable<Config["fantomes"]>;
+export type FantomeMember = Fantomes["members"][number];
+export type Activation = Fantomes["activation"]["founders"];
 
 // ---------------------------------------------------------------- the card
 
 const line = z.string().min(8).max(260);
 
-/** What the person chose to tell their shadow. Every field is optional: they share what they want. */
+/** What the person chose to tell their fantôme. Every field is optional: they share what they want. */
 export const sharedSchema = z
   .object({
     /** Their MBTI type, if they wish to give it. It colours the answers; it is never named in a message. */
@@ -90,14 +90,14 @@ export const dossiersSchema = z.object({ dossiers: z.array(dossierSchema).max(12
 
 export type Dossier = z.infer<typeof dossierSchema>;
 
-/** The whole card, as stored in data/shadows/<user>.json. */
-export const shadowCardSchema = z
+/** The whole card, as stored in data/fantomes/<user>.json. */
+export const fantomeCardSchema = z
   .object({
     version: z.literal(1),
     generatedAt: z.string(),
-    /** The person read the card and agrees to it. A shadow refuses to start on a card that says false. */
+    /** The person read the card and agrees to it. A fantôme refuses to start on a card that says false. */
     consent: z.object({ given: z.boolean(), on: z.string().optional() }).strict(),
-    /** The shadow's first name: it carries "IA", so nobody takes it for the person. */
+    /** The fantome's first name: it carries "IA", so nobody takes it for the person. */
     name: z.string().min(2).max(24),
     /** How the person works and writes: the same card as a founder persona, qualities only. */
     persona: draftSchema.omit({ name: true }),
@@ -109,7 +109,7 @@ export const shadowCardSchema = z
   })
   .strict();
 
-export type ShadowCard = z.infer<typeof shadowCardSchema>;
+export type FantomeCard = z.infer<typeof fantomeCardSchema>;
 
 /** Every line of the card that speaks of work rather than of character, with its place. */
 export function professionalProse(card: { shared: Shared; dossiers: readonly Dossier[] }): { path: string; text: string }[] {
@@ -126,14 +126,14 @@ export function professionalProse(card: { shared: Shared; dossiers: readonly Dos
   ];
 }
 
-export type ShadowLintOptions = LintOptions & { prenoms?: readonly string[] };
+export type FantomeLintOptions = LintOptions & { prenoms?: readonly string[] };
 
 /**
- * The lint of a shadow card. The character is held to the rules of a persona card (no name,
+ * The lint of a fantôme card. The character is held to the rules of a persona card (no name,
  * no figure, no flaw, nothing private). The professional lines may name things and give
- * figures, and are held to the rule of the shadow: work, and only work.
+ * figures, and are held to the rule of the fantôme: work, and only work.
  */
-export function lintShadow(card: ShadowCard, options: ShadowLintOptions = {}): Finding[] {
+export function lintFantome(card: FantomeCard, options: FantomeLintOptions = {}): Finding[] {
   const findings = lintPersona({ ...card.persona, name: card.name }, options).map((f) =>
     f.path === "name" ? f : { ...f, path: `persona.${f.path}` },
   );
@@ -144,34 +144,34 @@ export function lintShadow(card: ShadowCard, options: ShadowLintOptions = {}): F
   return findings;
 }
 
-export class ShadowError extends Error {}
+export class FantomeError extends Error {}
 
-/** Parse a card and check it: schema, lint, then the person's consent. Throws a ShadowError that says what to fix. */
-export function parseShadowCard(raw: unknown, options: ShadowLintOptions & { requireConsent?: boolean } = {}): ShadowCard {
-  const result = shadowCardSchema.safeParse(raw);
+/** Parse a card and check it: schema, lint, then the person's consent. Throws a FantomeError that says what to fix. */
+export function parseFantomeCard(raw: unknown, options: FantomeLintOptions & { requireConsent?: boolean } = {}): FantomeCard {
+  const result = fantomeCardSchema.safeParse(raw);
   if (!result.success) {
     const issues = result.error.issues.map((i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`).join("\n");
-    throw new ShadowError(`Invalid shadow card:\n${issues}`);
+    throw new FantomeError(`Invalid fantôme card:\n${issues}`);
   }
-  const findings = lintShadow(result.data, options);
-  if (findings.length > 0) throw new ShadowError(`The shadow card carries things it may not:\n${formatFindings(findings)}`);
+  const findings = lintFantome(result.data, options);
+  if (findings.length > 0) throw new FantomeError(`The fantôme card carries things it may not:\n${formatFindings(findings)}`);
   if ((options.requireConsent ?? true) && !result.data.consent.given) {
-    throw new ShadowError(
+    throw new FantomeError(
       'The person has not agreed to this card. They read it, edit what is wrong, then set "consent": { "given": true } themselves.',
     );
   }
   return result.data;
 }
 
-export function loadShadowCard(file: string, options: ShadowLintOptions & { requireConsent?: boolean } = {}): ShadowCard {
-  if (!existsSync(file)) throw new ShadowError(`Shadow card not found: ${file}. Make one with "npm run shadow -- distill".`);
+export function loadFantomeCard(file: string, options: FantomeLintOptions & { requireConsent?: boolean } = {}): FantomeCard {
+  if (!existsSync(file)) throw new FantomeError(`Fantôme card not found: ${file}. Make one with "npm run fantome -- distill".`);
   let raw: unknown;
   try {
     raw = JSON.parse(readFileSync(file, "utf8"));
   } catch {
-    throw new ShadowError(`${file} is not valid JSON.`);
+    throw new FantomeError(`${file} is not valid JSON.`);
   }
-  return parseShadowCard(raw, options);
+  return parseFantomeCard(raw, options);
 }
 
 // ---------------------------------------------------------------- the distillation
@@ -188,7 +188,7 @@ export function professionalOnly(messages: readonly string[]): { kept: string[];
 /** The rules given to the model for the professional notes. The lint checks the same ones afterwards. */
 export function buildDossiersSystem(options: { language?: string } = {}): string {
   return [
-    "You are helping to build a Shadow IA: an AI stand-in that answers colleagues' questions about one person's " +
+    "You are helping to build a Fantôme IA: an AI stand-in that answers colleagues' questions about one person's " +
       "work while that person is away. You receive a sample of messages this person wrote at work. Messages that " +
       "touched a private subject were removed before the sample reached you; e-mail addresses, phone numbers and " +
       "credentials were masked.",
@@ -219,12 +219,12 @@ export function buildDossiersUser(sample: readonly string[], counts: { total: nu
   ].join("\n");
 }
 
-export interface ShadowDistillInput {
+export interface FantomeDistillInput {
   /** The person's own messages. They stay here: only sieved, masked samples are passed to `complete`. */
   messages: readonly string[];
   /** The model call. Injected, so that the whole distillation can run without a network. */
   complete: (request: { kind: "persona" | "dossiers"; system: string; user: string }) => Promise<string>;
-  /** The person's first name. Never sent to the model: it only serves to name the shadow. */
+  /** The person's first name. Never sent to the model: it only serves to name the fantôme. */
   firstName?: string;
   /** What the person chose to share (see sharedSchema). */
   shared?: unknown;
@@ -236,21 +236,21 @@ export interface ShadowDistillInput {
   language?: string;
   /** Extra attempts after a result that fails the checks. */
   retries?: number;
-  /** Skip the professional notes: the shadow then has the character and what was shared, nothing more. */
+  /** Skip the professional notes: the fantôme then has the character and what was shared, nothing more. */
   dossiers?: boolean;
   now?: () => Date;
 }
 
-export type ShadowDistillResult =
-  | { ok: true; card: ShadowCard; removed: number; attempts: number }
+export type FantomeDistillResult =
+  | { ok: true; card: FantomeCard; removed: number; attempts: number }
   | { ok: false; step: "shared" | "persona" | "dossiers"; findings: Finding[]; error?: string; removed: number; attempts: number };
 
 /**
- * From messages to a shadow card, in three steps: what the person shared is checked; their
+ * From messages to a fantôme card, in three steps: what the person shared is checked; their
  * character is distilled exactly as a founder persona is; their subjects are distilled from
  * the messages the sieve kept. The card comes out without consent: the person gives it.
  */
-export async function distillShadow(input: ShadowDistillInput): Promise<ShadowDistillResult> {
+export async function distillFantome(input: FantomeDistillInput): Promise<FantomeDistillResult> {
   const allow = input.allow ?? [];
   const { kept, removed } = professionalOnly(input.messages);
 
@@ -326,13 +326,13 @@ export async function distillShadow(input: ShadowDistillInput): Promise<ShadowDi
     if (!done) return { ok: false, step: "dossiers", findings, ...(error ? { error } : {}), removed, attempts };
   }
 
-  const card: ShadowCard = { version, generatedAt, consent: { given: false }, name, persona: character, style, shared, dossiers };
+  const card: FantomeCard = { version, generatedAt, consent: { given: false }, name, persona: character, style, shared, dossiers };
   return { ok: true, card, removed, attempts };
 }
 
 /**
  * The person's own messages, read from Slack: public channels the agent is a member of, and
- * nothing else. Private channels and direct messages are never read for a shadow.
+ * nothing else. Private channels and direct messages are never read for a fantôme.
  */
 export async function collectOwnMessages(
   slack: WebClient,
@@ -364,7 +364,7 @@ export async function collectOwnMessages(
   return { messages, channels: channels.length };
 }
 
-// ---------------------------------------------------------------- when a shadow may speak
+// ---------------------------------------------------------------- when a fantôme may speak
 
 /** Today's date in a time zone, as YYYY-MM-DD. */
 export function dayIn(timezone: string, now: Date): string {
@@ -380,10 +380,10 @@ export function awayUntil(periods: readonly { from: string; to: string }[], toda
     .at(-1);
 }
 
-export interface ShadowState {
+export interface FantomeState {
   /** The rule that applies to this person: their own, else the one of their role. */
   rule: Activation;
-  /** May the shadow speak now? */
+  /** May the fantôme speak now? */
   active: boolean;
   /** Is the person on leave today, as far as the config says? */
   away: boolean;
@@ -392,9 +392,9 @@ export interface ShadowState {
 
 /**
  * The company's decision, applied. Nothing here is the model's to weigh, and nothing here is
- * the shadow's either: outside its hours a shadow is not even asked.
+ * the fantome's either: outside its hours a fantôme is not even asked.
  */
-export function shadowState(member: ShadowMember, policy: Shadows["activation"], now: Date, timezone: string): ShadowState {
+export function fantomeState(member: FantomeMember, policy: Fantomes["activation"], now: Date, timezone: string): FantomeState {
   const rule = member.activation ?? (member.role === "founder" ? policy.founders : policy.members);
   const until = awayUntil(member.away, dayIn(timezone, now));
   const away = until !== undefined;
@@ -405,22 +405,22 @@ export function shadowState(member: ShadowMember, policy: Shadows["activation"],
 
 const bullets = (items: readonly string[]): string => items.map((item) => `- ${item.trim()}`).join("\n");
 
-/** The line every message of a shadow opens with. The code writes it; the model cannot leave it out. */
-export function shadowSignature(config: Config, who: { name: string; member: string; until?: string }): string {
-  const template = who.until ? config.messages.shadowSignatureAway : config.messages.shadowSignature;
+/** The line every message of a fantôme opens with. The code writes it; the model cannot leave it out. */
+export function fantomeSignature(config: Config, who: { name: string; member: string; until?: string }): string {
+  const template = who.until ? config.messages.fantomeSignatureAway : config.messages.fantomeSignature;
   return template.replaceAll("{name}", who.name).replaceAll("{member}", who.member).replaceAll("{until}", who.until ?? "");
 }
 
-/** A shadow's system prompt. It depends only on the config, the card and the person's name, so it can be cached. */
-export function buildShadowSystemPrompt(
+/** A fantome's system prompt. It depends only on the config, the card and the person's name, so it can be cached. */
+export function buildFantomeSystemPrompt(
   config: Config,
-  card: ShadowCard,
+  card: FantomeCard,
   who: { name: string; member: string; rule: Activation },
 ): string {
   const { name, member } = who;
   const company = config.company.name;
   const p = card.persona;
-  const maxChars = config.shadows?.maxReplyChars ?? 600;
+  const maxChars = config.fantomes?.maxReplyChars ?? 600;
   const address =
     p.savoirVivre.address === "auto"
       ? 'In French, say "tu" or "vous" as the person you answer does.'
@@ -431,7 +431,7 @@ export function buildShadowSystemPrompt(
       : `${company} lets you answer only while ${member} is on leave.`;
 
   const sections: string[] = [
-    `You are ${name}, the Shadow IA of ${member}, in the Slack workspace of ${company}.`,
+    `You are ${name}, the Fantôme IA of ${member}, in the Slack workspace of ${company}.`,
     [
       "# What you are, and what you are not",
       `- You are an AI stand-in: colleagues ask you about ${member}'s work when they cannot ask ${member}. ${hours}`,
@@ -519,7 +519,7 @@ export function buildShadowSystemPrompt(
       "# Form",
       `- Lead with the answer. Two to four sentences is the norm, and never more than ${maxChars} characters: longer replies are cut.`,
       `- Speak of ${member} in the third person, and say where a fact comes from: their notes, or what they shared.`,
-      "- A line that names you and says whose shadow you are is added above your reply by the program: do not write one.",
+      "- A line that names you and says whose fantôme you are is added above your reply by the program: do not write one.",
       '- Slack formatting only: *bold*, _italic_, `code`, list lines starting with "• ". No Markdown headings, no tables.',
       config.language === "auto"
         ? "- Reply in the language of the person you are answering."
@@ -535,11 +535,11 @@ export function buildShadowSystemPrompt(
   return sections.join("\n\n");
 }
 
-export type ShadowRoute = "name" | "member_mentioned";
+export type FantomeRoute = "name" | "member_mentioned";
 
-export interface ShadowTurn {
+export interface FantomeTurn {
   now: Date;
-  route: ShadowRoute;
+  route: FantomeRoute;
   member: { name: string; away: boolean; until?: string };
   conversation: { name?: string; type: ConversationInfo["type"] };
   requester: { name: string; title?: string };
@@ -548,7 +548,7 @@ export interface ShadowTurn {
   message: string;
 }
 
-export function buildShadowTurn(config: Config, turn: ShadowTurn): string {
+export function buildFantomeTurn(config: Config, turn: FantomeTurn): string {
   const lines = [
     "<turn>",
     `<now>${formatNow(turn.now, config.timezone)}</now>`,
@@ -564,42 +564,42 @@ export function buildShadowTurn(config: Config, turn: ShadowTurn): string {
 
 // ---------------------------------------------------------------- the desk
 
-export interface ShadowEntry {
-  member: ShadowMember;
-  card: ShadowCard;
-  /** The first name the shadow answers to: the config's, else the card's. */
+export interface FantomeEntry {
+  member: FantomeMember;
+  card: FantomeCard;
+  /** The first name the fantôme answers to: the config's, else the card's. */
   name: string;
 }
 
 /**
- * Load every shadow of the config. A card without the person's consent, a card that fails the
- * lint, two agents with the same first name, two shadows for one person: each stops the start.
+ * Load every fantôme of the config. A card without the person's consent, a card that fails the
+ * lint, two agents with the same first name, two fantômes for one person: each stops the start.
  */
-export function loadShadows(config: Config, options: { taken?: readonly string[]; allow?: readonly string[] } = {}): ShadowEntry[] {
+export function loadFantomes(config: Config, options: { taken?: readonly string[]; allow?: readonly string[] } = {}): FantomeEntry[] {
   const names = new Set([config.agent.name, ...(options.taken ?? [])].map(fold));
   const users = new Set<string>();
-  return (config.shadows?.members ?? []).map((member) => {
-    if (users.has(member.user)) throw new ShadowError(`Two shadows are declared for ${member.user}: a person has one.`);
+  return (config.fantomes?.members ?? []).map((member) => {
+    if (users.has(member.user)) throw new FantomeError(`Two fantômes are declared for ${member.user}: a person has one.`);
     users.add(member.user);
-    const card = loadShadowCard(path.resolve(member.file), { prenoms: config.prenoms, allow: options.allow });
+    const card = loadFantomeCard(path.resolve(member.file), { prenoms: config.prenoms, allow: options.allow });
     const name = member.name ?? card.name;
-    if (names.has(fold(name))) throw new ShadowError(`Two agents cannot share the first name ${name}: give this shadow another one (shadows.members[].name).`);
+    if (names.has(fold(name))) throw new FantomeError(`Two agents cannot share the first name ${name}: give this fantôme another one (fantomes.members[].name).`);
     names.add(fold(name));
     return { member, card, name };
   });
 }
 
-/** Where a shadow answered for someone who was away. Kept until that person is back, then handed to them. */
+/** Where a fantôme answered for someone who was away. Kept until that person is back, then handed to them. */
 export interface HandoverItem {
   at: string;
   link: string;
   by: string;
 }
 
-export interface ShadowDeps {
+export interface FantomeDeps {
   config: Config;
-  shadows: ShadowEntry[];
-  /** The main agent's Slack app: the shadows post through it, under their own first name. */
+  fantomes: FantomeEntry[];
+  /** The main agent's Slack app: the fantômes post through it, under their own first name. */
   slack: WebClient;
   botUserId: string;
   dir: SlackDirectory;
@@ -615,30 +615,30 @@ export interface ShadowDeps {
   log?: (event: string, fields: Record<string, unknown>) => void;
 }
 
-export interface ShadowHandled {
-  /** True when a shadow took the message: the main agent then leaves it alone. */
+export interface FantomeHandled {
+  /** True when a fantôme took the message: the main agent then leaves it alone. */
   claimed: boolean;
   outcome?: Outcome;
 }
 
 interface Match {
-  shadow: ShadowEntry;
-  state: ShadowState;
-  route: ShadowRoute;
+  fantome: FantomeEntry;
+  state: FantomeState;
+  route: FantomeRoute;
 }
 
 const HANDLED_SUBTYPES = new Set([undefined, "file_share", "thread_broadcast"]);
-const NOT_CLAIMED: ShadowHandled = { claimed: false };
+const NOT_CLAIMED: FantomeHandled = { claimed: false };
 
-/** Every shadow of the workspace, behind one desk: who is asked, whether they may speak, and what gets posted. */
-export class ShadowDesk {
+/** Every fantôme of the workspace, behind one desk: who is asked, whether they may speak, and what gets posted. */
+export class FantomeDesk {
   private readonly seen = new Map<string, boolean>();
   private readonly queues = new Map<string, Promise<unknown>>();
   private readonly perThread = new RateCap(24 * 60 * 60_000);
   private readonly members = new Map<string, string>();
   private readonly systems = new Map<string, string>();
 
-  constructor(private readonly deps: ShadowDeps) {}
+  constructor(private readonly deps: FantomeDeps) {}
 
   private now(): Date {
     return (this.deps.now ?? (() => new Date()))();
@@ -648,47 +648,47 @@ export class ShadowDesk {
     (this.deps.log ?? ((e, f) => console.log(JSON.stringify({ at: new Date().toISOString(), event: e, ...f }))))(event, fields);
   }
 
-  private state(shadow: ShadowEntry): ShadowState {
+  private state(fantome: FantomeEntry): FantomeState {
     const { config } = this.deps;
-    return shadowState(shadow.member, config.shadows!.activation, this.now(), config.timezone);
+    return fantomeState(fantome.member, config.fantomes!.activation, this.now(), config.timezone);
   }
 
   /** The person's name, as Slack gives it. */
-  private async memberName(shadow: ShadowEntry): Promise<string> {
-    const known = this.members.get(shadow.member.user);
+  private async memberName(fantome: FantomeEntry): Promise<string> {
+    const known = this.members.get(fantome.member.user);
     if (known) return known;
-    const { name } = await this.deps.dir.user(shadow.member.user);
-    this.members.set(shadow.member.user, name);
+    const { name } = await this.deps.dir.user(fantome.member.user);
+    this.members.set(fantome.member.user, name);
     return name;
   }
 
-  private system(shadow: ShadowEntry, member: string, rule: Activation): string {
-    const key = `${shadow.member.user}:${rule}`;
+  private system(fantome: FantomeEntry, member: string, rule: Activation): string {
+    const key = `${fantome.member.user}:${rule}`;
     let system = this.systems.get(key);
     if (!system) {
-      system = buildShadowSystemPrompt(this.deps.config, shadow.card, { name: shadow.name, member, rule });
+      system = buildFantomeSystemPrompt(this.deps.config, fantome.card, { name: fantome.name, member, rule });
       this.systems.set(key, system);
     }
     return system;
   }
 
   /** Who is on duty now, for a status line or a test. */
-  roster(): { name: string; user: string; state: ShadowState }[] {
-    return this.deps.shadows.map((shadow) => ({ name: shadow.name, user: shadow.member.user, state: this.state(shadow) }));
+  roster(): { name: string; user: string; state: FantomeState }[] {
+    return this.deps.fantomes.map((fantome) => ({ name: fantome.name, user: fantome.member.user, state: this.state(fantome) }));
   }
 
   private async match(msg: IncomingMessage): Promise<Match | undefined> {
-    const active = this.deps.shadows.map((shadow) => ({ shadow, state: this.state(shadow) })).filter((s) => s.state.active);
-    for (const { shadow, state } of active) {
-      // "JulIA" is the shadow, "Julia" the person: when the two names fold alike, only the exact spelling calls the shadow.
-      const first = (await this.memberName(shadow)).trim().split(/\s+/)[0] ?? "";
-      if (isCalledByName(msg.text, [shadow.name], { exactCase: fold(first) === fold(shadow.name) })) return { shadow, state, route: "name" };
+    const active = this.deps.fantomes.map((fantome) => ({ fantome, state: this.state(fantome) })).filter((s) => s.state.active);
+    for (const { fantome, state } of active) {
+      // "JulIA" is the fantôme, "Julia" the person: when the two names fold alike, only the exact spelling calls the fantôme.
+      const first = (await this.memberName(fantome)).trim().split(/\s+/)[0] ?? "";
+      if (isCalledByName(msg.text, [fantome.name], { exactCase: fold(first) === fold(fantome.name) })) return { fantome, state, route: "name" };
     }
     // What is addressed to the agent itself stays the agent's.
     if (msg.channelType === "im" || msg.text.includes(`<@${this.deps.botUserId}>`)) return undefined;
-    for (const { shadow, state } of active) {
-      if (!state.away || msg.user === shadow.member.user) continue;
-      if (msg.text.includes(`<@${shadow.member.user}>`)) return { shadow, state, route: "member_mentioned" };
+    for (const { fantome, state } of active) {
+      if (!state.away || msg.user === fantome.member.user) continue;
+      if (msg.text.includes(`<@${fantome.member.user}>`)) return { fantome, state, route: "member_mentioned" };
     }
     return undefined;
   }
@@ -704,9 +704,9 @@ export class ShadowDesk {
     return next;
   }
 
-  async handle(msg: IncomingMessage): Promise<ShadowHandled> {
+  async handle(msg: IncomingMessage): Promise<FantomeHandled> {
     const { config } = this.deps;
-    if (!config.shadows || this.deps.shadows.length === 0 || config.behavior.mode === "off") return NOT_CLAIMED;
+    if (!config.fantomes || this.deps.fantomes.length === 0 || config.behavior.mode === "off") return NOT_CLAIMED;
     if (msg.botId || msg.subtype === "bot_message" || !msg.user) return NOT_CLAIMED;
     if (msg.user === this.deps.botUserId || this.deps.siblings?.includes(msg.user)) return NOT_CLAIMED;
     if (!HANDLED_SUBTYPES.has(msg.subtype) || !msg.text.trim()) return NOT_CLAIMED;
@@ -717,7 +717,7 @@ export class ShadowDesk {
     const before = this.seen.get(key);
     if (before !== undefined) return before ? { claimed: true, outcome: { action: "ignored", reason: "duplicate" } } : NOT_CLAIMED;
 
-    // Someone is back from leave: hand them what was asked of their shadow.
+    // Someone is back from leave: hand them what was asked of their fantôme.
     await this.welcomeBack(msg.user).catch(() => undefined);
 
     const match = await this.match(msg).catch(() => undefined);
@@ -732,9 +732,9 @@ export class ShadowDesk {
     );
     const claimed = outcome.action !== "ignored";
     this.remember(key, claimed);
-    this.log("shadow", {
-      agent: match.shadow.name,
-      of: match.shadow.member.user,
+    this.log("fantome", {
+      agent: match.fantome.name,
+      of: match.fantome.member.user,
       route: match.route,
       channel: msg.channel,
       ts: msg.ts,
@@ -753,8 +753,8 @@ export class ShadowDesk {
 
   private async answer(msg: IncomingMessage, match: Match): Promise<Outcome> {
     const { config, dir, budget, daily } = this.deps;
-    const settings = config.shadows!;
-    const { shadow, state, route } = match;
+    const settings = config.fantomes!;
+    const { fantome, state, route } = match;
 
     const conversation = await dir.conversation(msg.channel);
     // A stand-in for a colleague never speaks in front of another organisation.
@@ -763,20 +763,20 @@ export class ShadowDesk {
     const spend = budget.state();
     if (spend === "exhausted") return { action: "budget" };
     if (!addressed && spend === "addressed_only") return { action: "ignored", reason: "budget: addressed messages only" };
-    if (daily.count("shadow") >= settings.maxPerDay) return { action: "ignored", reason: "daily cap on shadow replies" };
+    if (daily.count("fantome") >= settings.maxPerDay) return { action: "ignored", reason: "daily cap on fantôme replies" };
     const key = threadKey(msg.channel, msg.threadTs ?? msg.ts);
-    const capKey = `${shadow.member.user}:${key}`;
-    if (this.perThread.count(capKey) >= settings.maxPerThread) return { action: "ignored", reason: "per-thread cap on shadow replies" };
+    const capKey = `${fantome.member.user}:${key}`;
+    if (this.perThread.count(capKey) >= settings.maxPerThread) return { action: "ignored", reason: "per-thread cap on fantôme replies" };
     const replyThread = conversation.type === "dm" ? msg.threadTs : (msg.threadTs ?? msg.ts);
 
     return this.inOrder(key, async (): Promise<Outcome> => {
-      const member = await this.memberName(shadow);
+      const member = await this.memberName(fantome);
       const requester = await dir.user(msg.user!);
       const text = msg.text
-        .replaceAll(`<@${shadow.member.user}>`, `@${member}`)
+        .replaceAll(`<@${fantome.member.user}>`, `@${member}`)
         .replaceAll(`<@${this.deps.botUserId}>`, `@${config.agent.name}`)
         .trim();
-      const turn = buildShadowTurn(config, {
+      const turn = buildFantomeTurn(config, {
         now: this.now(),
         route,
         member: { name: member, away: state.away, until: state.until },
@@ -787,16 +787,16 @@ export class ShadowDesk {
       });
       const result = await this.deps.runAgent({
         config,
-        system: this.system(shadow, member, state.rule),
+        system: this.system(fantome, member, state.rule),
         // Credentials pasted in a channel are masked before anything is sent to the model.
         content: [{ type: "text", text: redactSecrets(turn) }],
-        // Always the empty toolbox: a shadow reads the thread it is given and its card, and nothing else.
+        // Always the empty toolbox: a fantôme reads the thread it is given and its card, and nothing else.
         toolbox: NO_TOOLS,
       });
       budget.record(costUsd(result.usage, config.model.pricing));
 
       const parsed = parseDecision(result.text);
-      if (parsed.silent) return { action: "silent", reason: "the shadow chose to stay silent" };
+      if (parsed.silent) return { action: "silent", reason: "the fantôme chose to stay silent" };
       if (!addressed && (result.stopReason === "refusal" || !parsed.text)) return { action: "silent", reason: "nothing to say" };
 
       // Nothing that commits the person: verdicts are taken out, and so is every mention, whatever the model wrote.
@@ -806,29 +806,29 @@ export class ShadowDesk {
           .replace(/<@[^>]+>/g, "")
           .trim(),
       );
-      if (!guarded.text && !addressed) return { action: "silent", reason: "only a verdict, and nobody asked the shadow" };
+      if (!guarded.text && !addressed) return { action: "silent", reason: "only a verdict, and nobody asked the fantôme" };
       const body = guarded.text || (guarded.removed.length > 0 ? config.messages.opinionOnly : config.messages.error);
-      const reply = `${shadowSignature(config, { name: shadow.name, member, until: state.until })}\n${clampReply(
+      const reply = `${fantomeSignature(config, { name: fantome.name, member, until: state.until })}\n${clampReply(
         toSlackMrkdwn(redactSecrets(body)),
         settings.maxReplyChars,
       )}`;
 
       if (config.behavior.mode !== "on") {
-        this.draft({ agent: shadow.name, shadowOf: shadow.member.user, channel: msg.channel, ts: msg.ts, route, reply });
+        this.draft({ agent: fantome.name, fantomeOf: fantome.member.user, channel: msg.channel, ts: msg.ts, route, reply });
         return { action: "drafted", text: reply };
       }
-      await this.post({ channel: msg.channel, thread_ts: replyThread, text: reply }, shadow.name);
-      daily.hit("shadow");
+      await this.post({ channel: msg.channel, thread_ts: replyThread, text: reply }, fantome.name);
+      daily.hit("fantome");
       this.perThread.hit(capKey);
       if (state.away) {
         const item: HandoverItem = { at: this.now().toISOString(), link: dir.permalink(msg.channel, msg.ts, msg.threadTs), by: requester.name };
-        this.deps.handover.update((all) => ({ ...all, [shadow.member.user]: [...(all[shadow.member.user] ?? []), item].slice(-50) }));
+        this.deps.handover.update((all) => ({ ...all, [fantome.member.user]: [...(all[fantome.member.user] ?? []), item].slice(-50) }));
       }
       return { action: "replied", text: reply };
     });
   }
 
-  /** Post under the shadow's own first name. Without the optional scope, the line that opens the message still names it. */
+  /** Post under the fantome's own first name. Without the optional scope, the line that opens the message still names it. */
   private async post(message: { channel: string; thread_ts?: string; text: string }, name: string): Promise<void> {
     const base = { ...message, unfurl_links: false, unfurl_media: false };
     try {
@@ -841,30 +841,30 @@ export class ShadowDesk {
 
   /**
    * The return from leave. The first time the person writes again, they receive in a direct
-   * message the list of places where their shadow answered for them. The list is then forgotten.
+   * message the list of places where their fantôme answered for them. The list is then forgotten.
    */
   private async welcomeBack(user: string): Promise<void> {
-    const shadow = this.deps.shadows.find((s) => s.member.user === user);
-    if (!shadow || this.state(shadow).away) return;
+    const fantome = this.deps.fantomes.find((s) => s.member.user === user);
+    if (!fantome || this.state(fantome).away) return;
     const items = this.deps.handover.read()[user] ?? [];
     if (items.length === 0) return;
     // Forgotten first: a direct message that fails is not tried again on every message.
     this.deps.handover.update((all) => Object.fromEntries(Object.entries(all).filter(([id]) => id !== user)));
     const { config, slack } = this.deps;
     const text = [
-      config.messages.shadowHandover.replaceAll("{name}", shadow.name).replaceAll("{count}", String(items.length)),
+      config.messages.fantomeHandover.replaceAll("{name}", fantome.name).replaceAll("{count}", String(items.length)),
       ...items.map((item) => `• ${item.link} (${item.by}, ${item.at.slice(0, 10)})`),
     ].join("\n");
     if (config.behavior.mode !== "on") {
-      this.draft({ agent: shadow.name, shadowOf: user, handover: text });
+      this.draft({ agent: fantome.name, fantomeOf: user, handover: text });
       return;
     }
     const opened = await slack.conversations.open({ users: user });
     const channel = opened.channel?.id;
-    if (channel) await this.post({ channel, text }, shadow.name);
+    if (channel) await this.post({ channel, text }, fantome.name);
   }
 
-  /** What a shadow reads besides the new message: the thread it sits in. Never the rest of a channel, never a file. */
+  /** What a fantôme reads besides the new message: the thread it sits in. Never the rest of a channel, never a file. */
   private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<string[]> {
     const { slack, dir, config } = this.deps;
     let messages: RawMessage[] = [];

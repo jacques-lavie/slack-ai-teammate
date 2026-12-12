@@ -1,7 +1,7 @@
 /**
  * The config speaks in Slack-shaped IDs (U…, C…). On Mattermost and Teams, this prints the one
  * that stands for a user or a conversation of the platform, to write in `access.admins`,
- * `access.denyChannels`, `behavior.ambient.channels` or `shadows.members`.
+ * `access.denyChannels`, `behavior.ambient.channels` or `fantomes.members`.
  *
  *   npm run platform-id -- user <the platform's user ID>
  *   npm run platform-id -- channel <the platform's channel ID> [public|private|dm|group]
