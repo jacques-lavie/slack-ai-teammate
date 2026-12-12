@@ -1,4 +1,4 @@
-import type { Guest } from "./types.js";
+import { ecouter, type Guest } from "./types.js";
 
 /**
  * Les disciplines: two thinkers for each field of knowledge, and a question worth putting to both.
@@ -326,6 +326,8 @@ export const SAVANTS: Guest[] = [
     full: "Claude Debussy",
     dates: "1862-1918",
     land: "France",
+    readFirst: "the Prélude à l'après-midi d'un faune (ten minutes to listen to), then La Mer",
+    link: ecouter("Debussy Prélude à l'après-midi d'un faune"),
     works: ["Prélude à l'après-midi d'un faune (1894); Pelléas et Mélisande (1902); La Mer (1905); Préludes (1910-1913).", "Monsieur Croche antidilettante (his criticism, collected in 1921)."],
     holds: [
       "Music is made of colours and of time given rhythm; pleasure is its only rule.",

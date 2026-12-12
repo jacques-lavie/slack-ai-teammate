@@ -9,7 +9,7 @@
 
 **la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
 
-Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; eighteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 201 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; eighteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
@@ -44,7 +44,7 @@ An invented thread, at Acme, to show what that looks like:
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
 - **Eighteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
-- **A salon of 201 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Fourteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
+- **A salon of 203 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Sixteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
 - **A free chat, without Slack.** `npm run chat` opens a room in the browser: every guest and every agent is there, two of them can debate between themselves, and the model can run on your own machine, with no key and no bill. See [The chat](#the-chat).
 - **Plants that say when they are thirsty.** As a bonus, the script that reads Ecowitt probes and writes when a plant needs water, with the dose to pour. See [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
 - **Slack, and experimentally Teams and Mattermost.** The same agents and the same rules on three chat platforms. See [Teams and Mattermost](#teams-and-mattermost).
@@ -646,7 +646,7 @@ The whole thread, and others with a character of fiction or a school of thought,
 
 | Family | How many | Who |
 |---|---|---|
-| `auteurs` | 14 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon, Rousseau, Tolstoy. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
+| `auteurs` | 16 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon, Rousseau, Tolstoy, Rameau. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
 | `ecoles` | 1 | The neo-Darwinian: eighteen theses of the modern synthesis, from Weismann to Dawkins, and what it does not say |
 | `fiction` | 12 | The main characters of *Game of Thrones*: Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Three figures for each of the sixteen types: `npm run salon -- mbti` |
@@ -657,7 +657,7 @@ The whole thread, and others with a character of fiction or a school of thought,
 | `nations` | 29 | National characters, affectionate caricatures of the best a country has: "what would the typical Englishman say?", « qu'en dirait le Français type ? » |
 | `regards` | 6 | Six ways of thinking: ADHD, autistic, dyslexic, gifted, highly sensitive, and the cold reading. Never a diagnosis |
 
-Some figures count in two families: 201 cards in all.
+Some figures count in two families: 203 cards in all.
 
 - An MBTI type lent to someone who never took the test is a convention of reading, not a fact. A guest never names its type.
 - One name per country is a choice, and it can be argued with: change it, or add yours, in [`src/invites/pays.ts`](src/invites/pays.ts).
@@ -674,14 +674,15 @@ Some figures count in two families: 201 cards in all.
 - **A reading, never a decision.** The filter used for the founder persona removes any "approved" or "rejected".
 - **No invented quotation.** It points to a work by its title and passage, with no quotation marks around sentences the author never wrote.
 - **Anachronism is said.** Sun Tzu knew nothing of software: it reasons by analogy, and says so.
-- **A living author is never impersonated.** For Emmanuel Todd, the AI applies his published method, in the third person, and recalls that he said none of it.
+- **A living author is never impersonated.** For Emmanuel Todd or David Lisnard, the AI applies the published method, in the third person, and recalls that the author said none of it. It does not say what he would decide today, and if the thread turns to an election, a party or a vote, it steps aside: it applies a method, it does not campaign.
 - **No tools.** It reads the thread it is called in, and nothing else: no file, no search, no memory.
 - **Caps.** Two guests per message, 700 characters per reply, four replies per guest and per thread, thirty a day. Never in a channel shared with another organisation.
 
-### Nietzsche by default, and the book at the end
+### Nietzsche by default, and the work at the end
 
 - **When you invite nobody in particular, Nietzsche comes**: "invite someone", "what would the salon say?". Change the host with `salon.defaultGuest`, or empty the setting so that nobody comes.
-- **If the team takes a liking to a guest, the guest sends them to the book.** From its third reply in a thread, or as soon as someone says they enjoy the exchange, it ends with one line: the book to open first, and why. An AI in an author's manner is a door; the room is the book.
+- **If the team takes a liking to a guest, the guest sends them to the work.** From its third reply in a thread, or as soon as someone says they enjoy the exchange, it ends with one line: the work to go to first, and why. A book to read, but also a piece of music to listen to, a painting or a building to go and see, a play to watch. An AI in an author's manner is a door; the room is the work.
+- **An address where to hear it, never made up.** A card may carry an address (`link`): Rameau gives that of a recording of *Les Sauvages* on YouTube, Mozart, Chopin and Debussy that of a search on YouTube, which cannot go dead the way one video can (`ecouter("Chopin Nocturne op. 9 no. 2")`). The guest copies the address of its card as it is written; with no address on the card, it writes none.
 
 ### Two thinkers per discipline
 
@@ -725,7 +726,7 @@ npm run chat
 
 Then open `http://localhost:3210`. In the room:
 
-- **Everyone is there.** The 201 guests and the eighteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
+- **Everyone is there.** The 203 guests and the eighteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
 - **Nietzsche by default.** In the `#salon` channel, a message that invites nobody gets his answer. In the other channels, nobody speaks without being called.
 - **They debate between themselves.** The *Debate* button takes two participants, a question and one to four rounds; a list offers the twenty-seven pairs by discipline. At the end, the question goes back to the people.
 - **The same guardrails as elsewhere.** The line that says "AI" is written by the code, an opinion is never a decision, a secret is masked, and a cap on model calls per day (300 by default) stops a debate someone forgot.

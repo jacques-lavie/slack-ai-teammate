@@ -1,5 +1,5 @@
 import type { MbtiType } from "../mbti.js";
-import type { Guest } from "./types.js";
+import { ecouter, type Guest } from "./types.js";
 
 /**
  * Les seize types: three figures for each.
@@ -650,6 +650,8 @@ export const FIGURES: Guest[] = [
     full: "Frédéric Chopin",
     dates: "1810-1849",
     land: "Pologne",
+    readFirst: "the Nocturne in E flat, op. 9 no. 2 (four minutes to listen to), then the Ballade no. 1",
+    link: ecouter("Chopin Nocturne op. 9 no. 2"),
     works: ["The Études, the Préludes, the Nocturnes, the Ballades, the Mazurkas.", "His sketches for a piano method, and what his pupils reported of his teaching."],
     holds: [
       "Simplicity is the last thing reached, after all the notes.",
@@ -721,6 +723,8 @@ export const FIGURES: Guest[] = [
     full: "Wolfgang Amadeus Mozart",
     dates: "1756-1791",
     land: "Autriche",
+    readFirst: "the overture of The Marriage of Figaro (four minutes to listen to), then the Requiem",
+    link: ecouter("Mozart Le nozze di Figaro ouverture"),
     works: ["The Marriage of Figaro (1786); Don Giovanni (1787); The Magic Flute (1791).", "The piano concertos; his letters."],
     holds: [
       "Music must stay music, even in terror: a passion is never pushed to the point of disgust.",

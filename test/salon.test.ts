@@ -11,6 +11,7 @@ import {
   debatDe,
   DEBATS_PAR_DISCIPLINE,
   DEFAULT_GUEST,
+  ecouter,
   findGuest,
   GUEST_FAMILIES,
   GUESTS,
@@ -68,6 +69,7 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "nietzsche",
     "gandhi",
     "emmanuel-todd",
+    "david-lisnard",
     "balzac",
     "bougainville",
     "sun-tzu",
@@ -79,6 +81,7 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "napoleon",
     "rousseau",
     "tolstoi",
+    "rameau",
   ]);
   const n = guest("nietzsche");
   assert.ok(n.holds.length >= 12 && n.moves.length >= 6 && (n.misread?.length ?? 0) >= 6);
@@ -89,7 +92,7 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
 });
 
 test("a living author is flagged, fiction names its work, a school is a school", () => {
-  assert.deepEqual(GUESTS.filter((g) => g.living).map((g) => g.slug), ["emmanuel-todd"]);
+  assert.deepEqual(GUESTS.filter((g) => g.living).map((g) => g.slug), ["emmanuel-todd", "david-lisnard"]);
   for (const g of guestsOf("fiction")) assert.ok(g.fiction?.work && g.fiction.author, g.slug);
   assert.equal(guestsOf("fiction").length, 12);
   assert.deepEqual(guestsOf("ecoles").map((g) => [g.slug, g.school]), [["neodarwinien", true]]);
@@ -222,6 +225,17 @@ test("a living author is never spoken for; fiction is never quoted; a school say
   assert.ok(todd.includes("third person"));
   assert.ok(todd.includes("has not spoken on this subject"));
   assert.ok(!todd.includes("first person, in Todd's manner"));
+
+  // A living author may be in office or in campaign: the guest applies a published method and never campaigns.
+  const lisnard = buildGuestSystemPrompt(config, guest("david-lisnard"));
+  assert.ok(lisnard.includes("Lisnard is alive. You never write as them"));
+  assert.ok(lisnard.includes("has not spoken on this subject"));
+  assert.ok(lisnard.includes("if the thread turns to an election, a party or a vote, you step aside"));
+  assert.ok(lisnard.includes("you do not campaign"));
+  assert.ok(lisnard.includes("Ainsi va la France"));
+  assert.ok(!lisnard.includes("first person, in Lisnard's manner"));
+  assert.deepEqual(invited("Qu'en dirait David Lisnard ?"), ["david-lisnard"]);
+  assert.deepEqual(invited("Invite Lisnard"), ["david-lisnard"]);
 
   const tyrion = buildGuestSystemPrompt(config, guest("tyrion"));
   assert.ok(tyrion.includes("a character of A Song of Ice and Fire"));
@@ -504,6 +518,18 @@ test("a long reply is cut to the salon's length", async () => {
 
 // ---------------------------------------------------------------- the newer families
 
+test("Rameau and David Lisnard are read in depth", () => {
+  for (const slug of ["rameau", "david-lisnard"]) {
+    const g = guest(slug);
+    assert.equal(g.family, "auteurs");
+    assert.ok(g.holds.length >= 10 && g.moves.length >= 6 && g.limits.length >= 4 && g.readFirst, slug);
+  }
+  assert.deepEqual(invited("What would Rameau say?"), ["rameau"]);
+  assert.deepEqual(invited("Invite Jean-Philippe Rameau"), ["rameau"]);
+  // "Un rameau" is also a branch: the word alone, in a sentence that invites nobody, calls nobody.
+  assert.deepEqual(invited("On a coupé un rameau du figuier"), []);
+});
+
 test("Rousseau and Tolstoï are read in depth, and still stand for their country", () => {
   for (const slug of ["rousseau", "tolstoi"]) {
     const g = guest(slug);
@@ -609,11 +635,28 @@ test("when nobody is named, Nietzsche answers", () => {
   assert.equal(makeConfig({ salon: { enabled: true } }).salon?.defaultGuest, "nietzsche");
 });
 
-test("a guest the team enjoys sends them to the book", () => {
+test("a guest the team enjoys sends them to the work: a book, or a piece to listen to", () => {
   const config = makeConfig({ salon: { enabled: true } });
   const nietzsche = buildGuestSystemPrompt(config, guest("nietzsche"));
   assert.match(nietzsche, /# When the team enjoys the conversation/);
   assert.match(nietzsche, /From your third reply on/);
+  // A work is not only a book, and an address is never made up: it comes from the card or it is not given.
+  assert.match(nietzsche, /a piece of music to listen to/);
+  assert.match(nietzsche, /You write a web address only when your card gives one/);
+  assert.doesNotMatch(nietzsche, /https?:\/\//);
+  const rameau = buildGuestSystemPrompt(config, guest("rameau"));
+  assert.match(rameau, /the one work of Rameau's to go to first \(Les Sauvages/);
+  assert.ok(rameau.includes(`written exactly so: ${guest("rameau").link}`));
+  assert.match(guest("rameau").link ?? "", /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+  assert.equal(ecouter("Chopin Nocturne op. 9 no. 2"), "https://www.youtube.com/results?search_query=Chopin+Nocturne+op.+9+no.+2");
+  for (const slug of ["mozart", "chopin", "debussy"]) {
+    const g = guest(slug);
+    assert.ok(g.readFirst?.includes("to listen to"), slug);
+    assert.ok(g.link?.startsWith("https://www.youtube.com/results?search_query="), slug);
+    assert.ok(buildGuestSystemPrompt(config, g).includes(g.link ?? "missing"), slug);
+  }
+  // Every address on a card is a plain https one, with nothing after it that a chat would mangle.
+  for (const g of GUESTS) if (g.link) assert.match(g.link, /^https:\/\/[^\s<>|]+$/, g.slug);
   assert.match(buildGuestSystemPrompt(config, guest("tolstoi")), /The Death of Ivan Ilyich/);
   assert.match(buildGuestSystemPrompt(config, guest("tyrion")), /the books themselves/);
   const turn = buildGuestTurn(config, {

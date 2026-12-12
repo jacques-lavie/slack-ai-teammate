@@ -48,8 +48,16 @@ export interface Guest {
   myth?: true;
   /** A type, not a person: a character written for this project (the sixteen types, the nations, the ways of thinking). */
   composite?: true;
-  /** The one book to open first, when a team has enjoyed the conversation. Defaults to the first of `works`. */
+  /**
+   * The one work to go to first, when a team has enjoyed the conversation: a book to read, a piece
+   * of music to listen to, a painting to go and see. Defaults to the first of `works`.
+   */
   readFirst?: string;
+  /**
+   * Where to hear or see that work: one public address, written by a person. The guest gives this
+   * one, exactly as written, and is told never to make one up. See `ecouter` for music.
+   */
+  link?: string;
   /** A character of fiction: the work it comes from, and its author. */
   fiction?: { work: string; author: string };
   /** For the mbti family: the type this figure is commonly read as. A convention, not a fact. */
@@ -67,3 +75,11 @@ export interface Guest {
   /** Where they are contested, or blind. Said in a clause when the subject touches it; never offered as advice. */
   limits: string[];
 }
+
+/**
+ * A place to listen to a piece: the address of a search on YouTube. A search cannot go dead the
+ * way one video can, and it favours nobody's upload. For a recording you have checked yourself,
+ * write its address in `link` instead.
+ */
+export const ecouter = (what: string): string =>
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(what).replace(/%20/g, "+")}`;

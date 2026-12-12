@@ -1,7 +1,7 @@
 import { MBTI_TYPES, type MbtiType } from "../mbti.js";
 import { fold } from "../text.js";
 import { AUTEURS } from "./auteurs.js";
-import { ROUSSEAU, TOLSTOI } from "./classiques.js";
+import { RAMEAU, ROUSSEAU, TOLSTOI } from "./classiques.js";
 import { DIEUX } from "./dieux.js";
 import { DEBATS_PAR_DISCIPLINE, SAVANTS, type DebatDeDiscipline } from "./disciplines.js";
 import { ECOLES } from "./ecoles.js";
@@ -13,7 +13,7 @@ import { REGARDS } from "./regards.js";
 import { TYPES16 } from "./types16.js";
 import type { Guest, GuestFamily } from "./types.js";
 
-export { GUEST_FAMILIES, type Guest, type GuestFamily } from "./types.js";
+export { ecouter, GUEST_FAMILIES, type Guest, type GuestFamily } from "./types.js";
 export { DEBATS_PAR_DISCIPLINE, MBTI_TRIOS, PENSEUR_PAR_PAYS, type DebatDeDiscipline };
 
 /** The guest who answers when a message invites the salon without naming anyone. */
@@ -24,6 +24,7 @@ export const GUESTS: readonly Guest[] = [
   ...AUTEURS,
   ROUSSEAU,
   TOLSTOI,
+  RAMEAU,
   ...ECOLES,
   ...FICTION,
   ...FIGURES,

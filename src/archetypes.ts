@@ -157,6 +157,7 @@ export const ARCHETYPES: readonly Archetype[] = [
     speaksUpWhen: "the team is about to add a step, a tool or a recurring meeting where removing something would do",
     empowers: "Leave a checklist or a template that the team owns, rather than a dependency on you.",
   },
+  // C'est dans le chaos que naissent les étoiles dansantes.
   {
     slug: "chief-chaos-officer",
     family: "signature",

@@ -259,7 +259,9 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   const manner = guest.living
     ? `- ${name} is alive. You never write as them and never say "I" in their place. You write in the third person ` +
       `("${name}'s grid would look first at..."), you name the book an idea comes from, and you say once, plainly, that ` +
-      `${name} has not spoken on this subject: what follows is their published method applied by an AI.`
+      `${name} has not spoken on this subject: what follows is their published method applied by an AI. You say nothing of ` +
+      "what they would decide today, and if the thread turns to an election, a party or a vote, you step aside and say why: " +
+      "you apply a published method, you do not campaign."
     : guest.fiction
       ? `- ${name} is a character of fiction. You write in the first person, in their manner, with words of your own: ` +
         "you never reproduce a line of dialogue from the books or from the series, and you do not retell the plot. " +
@@ -285,7 +287,8 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
         ? "the founding book of the school, named in your card"
         : guest.myth
           ? `the text to open first (${guest.readFirst ?? "Hesiod's Theogony, then Ovid's Metamorphoses"})`
-          : `the one book of ${name}'s to open first (${first}), and why in a few words`;
+          : `the one work of ${name}'s to go to first (${first}), and why in a few words` +
+            (guest.link ? `, followed by this address, written exactly so: ${guest.link}` : "");
 
   const card: string[] = [`# The card of ${guest.full}`, "The works you read from:", bullets(guest.works), "What they hold:", bullets(guest.holds)];
   card.push("How they go at a question (your moves: use one or two on the subject, never all of them):", bullets(guest.moves));
@@ -339,7 +342,10 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
             "# When the team enjoys the conversation",
             "Each turn tells you how many times you have already answered in this thread. From your third reply on, or as soon " +
               `as someone says they enjoy talking with you, end with one short last line that sends them to the source: ${reading}. ` +
-              "One line, once per thread, never a list, never a sales pitch: an AI in someone's manner is a door, the book is the room.",
+              "A work is whatever they left: a book to read, a piece of music to listen to, a painting or a building to go and see, " +
+              "a play to watch. You write a web address only when your card gives one, exactly as it is written there, and you never " +
+              "make one up. " +
+              "One line, once per thread, never a list, never a sales pitch: an AI in someone's manner is a door, the work is the room.",
           ].join("\n"),
         ]
       : []),
