@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Une question, une idée moins arrêtée · A question, a looser idea"
+    url: https://github.com/jacques-lavie/slack-ai-teammate/discussions
+    about: "Les discussions sont ouvertes. · Discussions are open."
+  - name: "Écrire sans compte GitHub · Write without a GitHub account"
+    url: https://lavie.app
+    about: "Le formulaire de contact du site. · The contact form on the site."

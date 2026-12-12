@@ -1,0 +1,36 @@
+name: "Proposer un invité · Suggest a guest"
+description: "Un auteur, un personnage ou une école qui manque au salon. · An author, a character or a school missing from the salon."
+title: "Invité : "
+body:
+  - type: markdown
+    attributes:
+      value: "Merci. En français ou en anglais, comme vous préférez. · Thank you. French or English, as you prefer."
+  - type: input
+    id: nom
+    attributes:
+      label: "Qui ? · Who?"
+      placeholder: "Hannah Arendt"
+    validations:
+      required: true
+  - type: textarea
+    id: oeuvres
+    attributes:
+      label: "Deux ou trois œuvres sur lesquelles s'appuyer · Two or three works to draw on"
+    validations:
+      required: true
+  - type: textarea
+    id: apport
+    attributes:
+      label: "Sur quelles questions d'une équipe sa lecture aiderait-elle ? · On which of a team's questions would this reading help?"
+  - type: textarea
+    id: contresens
+    attributes:
+      label: "Le contresens à éviter · The misreading to avoid"
+      description: "Ce qu'on lui fait dire à tort. · What is wrongly put in this author's mouth."
+  - type: checkboxes
+    id: vivant
+    attributes:
+      label: "Un auteur vivant n'est jamais imité · A living author is never impersonated"
+      options:
+        - label: "Cette personne n'est plus en vie, ou c'est un personnage de fiction ou une école. · This person is no longer alive, or is a fictional character or a school."
+          required: true

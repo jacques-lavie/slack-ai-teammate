@@ -1,0 +1,28 @@
+name: "Proposer un agent type · Suggest a ready-made agent"
+description: "Un rôle étroit qui manque à une équipe. · A narrow job a team is missing."
+title: "Agent : "
+body:
+  - type: markdown
+    attributes:
+      value: "Merci. En français ou en anglais, comme vous préférez. · Thank you. French or English, as you prefer."
+  - type: input
+    id: role
+    attributes:
+      label: "Son rôle, en une ligne · Its job, in one line"
+      placeholder: "Celui qui relit un devis avant qu'il parte · The one who rereads a quote before it goes out"
+    validations:
+      required: true
+  - type: textarea
+    id: fait
+    attributes:
+      label: "Ce qu'il fait · What it does"
+    validations:
+      required: true
+  - type: textarea
+    id: parle
+    attributes:
+      label: "Quand il parle, et quand il se tait · When it speaks, and when it stays silent"
+  - type: textarea
+    id: caractere
+    attributes:
+      label: "Son caractère, si vous en avez une idée · Its character, if you have one in mind"

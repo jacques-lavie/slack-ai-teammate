@@ -15,6 +15,8 @@ Around the main agent, depending on what you switch on: a second agent that carr
 
 **The site**: [lavie.app/en](https://lavie.app/en) sums up this repository in examples, and opens a trial room where you can put a question to an agent or to a guest.
 
+**An idea, a correction?** Suggest a guest or a ready-made agent, or correct a card: [open an issue](https://github.com/jacques-lavie/slack-ai-teammate/issues/new/choose) or a [discussion](https://github.com/jacques-lavie/slack-ai-teammate/discussions). The details are [further down](#suggest-an-idea-correct-a-card).
+
 [Version française](README.md)
 
 An invented thread, at Acme, to show what that looks like:
@@ -1046,6 +1048,16 @@ npm run site
 The command writes `.vercel/output`, as Vercel deploys it: two pages (French and English) and two functions, the trial room and the contact form. That room is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the room closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
 
 The contact form (`src/contact.ts`) sends each message by e-mail and does not keep it. The address that receives them is written on no page and nowhere in this repository: the function reads it from its settings, `CONTACT_TO`, with the allowed sender `CONTACT_FROM` and the key of the mail service `RESEND_API_KEY`. Without these three settings, the form answers that it is closed. Three messages per visitor per day, a hundred and fifty a day in all, and an invisible field that only robots fill.
+
+## Suggest an idea, correct a card
+
+This repository gets better with the people who read it. Three things help most:
+
+- **Correct a card.** You know an author better than the model does: say where the card gets it wrong (a work misattributed, a misreading, a view the author never held). Guest cards are in `src/invites/`, ready-made agents in `src/archetypes.ts`.
+- **Suggest a guest.** An author, a character or a school missing from the salon, with two or three works and the misreading to avoid. A living author is never impersonated.
+- **Suggest a ready-made agent.** A narrow job a team is missing: what it does, when it speaks, when it stays silent.
+
+To do so, [open an issue](https://github.com/jacques-lavie/slack-ai-teammate/issues/new/choose): a form guides you through each of the three. For a question or a looser idea, [discussions](https://github.com/jacques-lavie/slack-ai-teammate/discussions) are open. Pull requests are welcome too: `npm test` and `npm run typecheck` must pass. And to write without a GitHub account, there is the contact form on [lavie.app/en](https://lavie.app/en).
 
 ## Tests
 

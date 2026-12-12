@@ -1,0 +1,37 @@
+name: "Corriger une fiche · Correct a card"
+description: "La fiche d'un invité ou d'un agent se trompe. · A guest's or an agent's card gets something wrong."
+title: "Fiche : "
+body:
+  - type: markdown
+    attributes:
+      value: "Merci. En français ou en anglais, comme vous préférez. · Thank you. French or English, as you prefer."
+  - type: input
+    id: fiche
+    attributes:
+      label: "Quelle fiche ? · Which card?"
+      description: "Le nom de l'invité ou de l'agent. · The name of the guest or of the agent."
+      placeholder: "Nietzsche"
+    validations:
+      required: true
+  - type: textarea
+    id: erreur
+    attributes:
+      label: "Où se trompe-t-elle ? · Where does it go wrong?"
+      description: "Une œuvre mal attribuée, un contresens, une idée jamais soutenue. · A work misattributed, a misreading, a view never held."
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: "Que faudrait-il écrire à la place ? · What should it say instead?"
+  - type: input
+    id: source
+    attributes:
+      label: "Une source, si vous en avez une · A source, if you have one"
+  - type: dropdown
+    id: citer
+    attributes:
+      label: "Voulez-vous être cité pour cette correction ? · Would you like to be credited for it?"
+      options:
+        - "Oui · Yes"
+        - "Non · No"

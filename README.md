@@ -13,6 +13,8 @@ Autour de l'agent principal, selon ce que vous activez : un second agent qui por
 
 **Le site** : [lavie.app](https://lavie.app) résume ce dépôt en exemples, et ouvre une salle d'essai où poser une question à un agent ou à un invité.
 
+**Une idée, une correction ?** Proposez un invité, un agent type, ou corrigez une fiche : [ouvrez une issue](https://github.com/jacques-lavie/slack-ai-teammate/issues/new/choose) ou une [discussion](https://github.com/jacques-lavie/slack-ai-teammate/discussions). Le détail est [plus bas](#proposer-une-idée-corriger-une-fiche).
+
 [English version](README.en.md)
 
 Un fil inventé, chez Acme, pour voir ce que cela donne :
@@ -1040,6 +1042,16 @@ npm run site
 La commande écrit `.vercel/output`, tel que Vercel le déploie : deux pages (français et anglais) et deux fonctions, la salle d'essai et le formulaire de contact. Cette salle est ouverte à tous, donc plafonnée par le code (`src/demo.ts`) : avant chaque appel au modèle, il lit le registre du jour, y réserve le coût maximal de la réponse, relit, et ne laisse partir l'appel que si la journée tient sous le plafond ; après l'appel, le coût réel remplace la réserve. Si le registre ne répond pas, la salle ferme : rien n'est dépensé. Le registre ne garde qu'une heure, un montant et une empreinte du visiteur valable un jour, jamais un mot de la question.
 
 Le formulaire de contact (`src/contact.ts`) envoie chaque message par e-mail et ne le conserve pas. L'adresse qui les reçoit n'est écrite ni sur une page ni dans ce dépôt : la fonction la lit dans ses réglages, `CONTACT_TO`, avec l'expéditeur autorisé `CONTACT_FROM` et la clé du service d'envoi `RESEND_API_KEY`. Sans ces trois réglages, le formulaire répond qu'il est fermé. Trois messages par visiteur et par jour, cent cinquante par jour en tout, et un champ invisible que seuls les robots remplissent.
+
+## Proposer une idée, corriger une fiche
+
+Ce dépôt s'améliore avec ceux qui le lisent. Trois choses aident le plus :
+
+- **Corriger une fiche.** Vous connaissez un auteur mieux que le modèle : dites où sa fiche se trompe (une œuvre mal attribuée, un contresens, une idée qu'il n'a jamais soutenue). Les fiches des invités sont dans `src/invites/`, celles des agents types dans `src/archetypes.ts`.
+- **Proposer un invité.** Un auteur, un personnage ou une école qui manque au salon, avec deux ou trois œuvres et le contresens à éviter. Un auteur vivant n'est jamais imité.
+- **Proposer un agent type.** Un rôle étroit qui manque à une équipe : ce qu'il fait, quand il parle, quand il se tait.
+
+Pour cela, [ouvrez une issue](https://github.com/jacques-lavie/slack-ai-teammate/issues/new/choose) : un formulaire vous guide dans chacun des trois cas. Pour une question ou une idée moins arrêtée, les [discussions](https://github.com/jacques-lavie/slack-ai-teammate/discussions) sont ouvertes. Une proposition de code est bienvenue aussi : `npm test` et `npm run typecheck` doivent passer. Et pour écrire sans compte GitHub, il y a le formulaire de contact de [lavie.app](https://lavie.app).
 
 ## Tests
 
