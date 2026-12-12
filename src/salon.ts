@@ -82,6 +82,17 @@ const INVITING = new RegExp(
     "\\b(?:a la maniere|a la facon|dans l esprit) (?:de|d|du)\\b",
     "\\bcomme (?:le )?(?:ferait|dirait|verrait)\\b",
     "\\b(?:take|view|reading|lens|perspective|advice)\\b",
+    // German, Spanish, Italian: "was würde Kant sagen", "frag Kant", "qué diría Cervantes", "cosa direbbe Machiavelli".
+    "\\bwas (?:wurde|wurden|sagt|sagen|denkt|meint)\\b",
+    "\\bfrag(?:e|en|t)?\\b",
+    "\\blad(?:e|en|t)? .* ein\\b",
+    "\\b(?:sicht|blick|meinung|rat) (?:von|des|der)\\b",
+    "\\bque (?:diria|dirian|pensaria|pensarian|haria|harian|opinaria|aconsejaria)\\b",
+    "\\bpregunt[a-z]* a\\b",
+    "\\b(?:opinion|mirada|lectura|consejo) de\\b",
+    "\\bcosa (?:direbbe|direbbero|penserebbe|penserebbero|farebbe|farebbero|consiglierebbe)\\b",
+    "\\bchied[a-z]* a\\b",
+    "\\b(?:parere|sguardo|lettura|consiglio) di\\b",
   ].join("|"),
   "u",
 );

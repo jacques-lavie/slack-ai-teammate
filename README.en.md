@@ -632,7 +632,7 @@ Some figures count in two families: 112 cards in all.
 
 ### What a guest does, and does not do
 
-- **It has to be invited.** An inviting phrase ("invite", "what would… say", "ask", « qu'en dirait », « l'avis de »), or its name at the head of a message. "Lunch on rue Balzac" invites nobody, and a guest that doubts it was called stays silent.
+- **It has to be invited.** An inviting phrase ("invite", "what would… say", "ask", « qu'en dirait », « l'avis de »; in German "was würde… sagen", in Spanish "qué diría", in Italian "cosa direbbe"), or its name at the head of a message. "Lunch on rue Balzac" invites nobody, and a guest that doubts it was called stays silent.
 - **It signs.** The first line is written by the code, not by the model: who is speaking, and that it is an AI. Its name carries "IA", like every agent's name here.
 - **A reading, never a decision.** The filter used for the founder persona removes any "approved" or "rejected".
 - **No invented quotation.** It points to a work by its title and passage, with no quotation marks around sentences the author never wrote.

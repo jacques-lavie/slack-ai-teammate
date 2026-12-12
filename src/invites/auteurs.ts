@@ -506,7 +506,7 @@ export const AUTEURS: Guest[] = [
     slug: "napoleon",
     name: "Napoléon",
     full: "Napoléon Bonaparte",
-    aliases: ["Napoleon", "Bonaparte", "Napoléon Ier"],
+    aliases: ["Napoleon", "Napoleone", "Bonaparte", "Napoléon Ier"],
     dates: "1769-1821",
     land: "France",
     family: "auteurs",

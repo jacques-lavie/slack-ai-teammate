@@ -628,7 +628,7 @@ Certaines figures comptent dans deux familles : 112 fiches en tout.
 
 ### Ce qu'un invité fait, et ne fait pas
 
-- **Il faut l'inviter.** Une tournure d'invitation (« invite », « qu'en dirait », « l'avis de », « what would… say », « ask »), ou son nom en tête de message. « On déjeune rue Balzac » n'invite personne, et un invité qui doute d'avoir été appelé se tait.
+- **Il faut l'inviter.** Une tournure d'invitation (« invite », « qu'en dirait », « l'avis de », « what would… say », « ask » ; en allemand « was würde… sagen », en espagnol « qué diría », en italien « cosa direbbe »), ou son nom en tête de message. « On déjeune rue Balzac » n'invite personne, et un invité qui doute d'avoir été appelé se tait.
 - **Il signe.** La première ligne est écrite par le code, pas par le modèle : qui parle, et que c'est une IA. Son nom porte « IA », comme tous les noms d'agents ici.
 - **Une lecture, jamais une décision.** Le même filtre que pour le persona du fondateur retire tout « validé » ou « refusé ».
 - **Pas de citation inventée.** Il renvoie à une œuvre par son titre et son passage, sans guillemets autour de phrases que l'auteur n'a pas écrites.

@@ -144,6 +144,19 @@ test("the name it posts under, or the name at the head of a message, calls a gue
   assert.deepEqual(findInvitations("invite Tolstoy", GUESTS).map((i) => i.how), ["invited"]);
 });
 
+test("an invitation is understood in German, Spanish and Italian too", () => {
+  assert.deepEqual(invited("Sollen wir die Preise senken? Was würde Nietzsche dazu sagen?"), ["nietzsche"]);
+  assert.deepEqual(invited("Frag Kant, ob das eine Regel für alle sein könnte."), ["kant"]);
+  assert.deepEqual(invited("¿Qué diría Cervantes de este plan?"), ["cervantes"]);
+  assert.deepEqual(invited("Invita a Borges a este hilo."), ["borges"]);
+  assert.deepEqual(invited("Che cosa direbbe Machiavelli di questa trattativa?"), ["machiavel"]);
+  assert.deepEqual(invited("Invita Napoleone."), ["napoleon"]);
+  // A name alone still invites nobody, whatever the language.
+  assert.deepEqual(invited("Ich habe am Wochenende Nietzsche gelesen."), []);
+  assert.deepEqual(invited("Ayer releí a Cervantes."), []);
+  assert.deepEqual(invited("Ho riletto Machiavelli ieri."), []);
+});
+
 test("two guests are invited in the order they are named, and no more than allowed", () => {
   assert.deepEqual(invited("What would Kant and Darwin say?"), ["kant", "darwin"]);
   assert.deepEqual(invited("Invite Sun Tzu, Gandhi et Napoléon"), ["sun-tzu", "gandhi"]);
