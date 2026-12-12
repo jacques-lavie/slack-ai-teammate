@@ -79,7 +79,7 @@ test("a mention is answered in a thread, with the working reaction added then re
   assert.deepEqual(order, ["reactions.add", "chat.postMessage", "reactions.remove"]);
   // The model sees its own name, not its Slack ID.
   const turn = (inputs[0]!.content.at(-1) as { text: string }).text;
-  assert.match(turn, /@Testy where are we on the launch\?/);
+  assert.match(turn, /@LucIA where are we on the launch\?/);
   assert.match(turn, /<how_it_reached_you>mention<\/how_it_reached_you>/);
 });
 
@@ -196,7 +196,7 @@ test("the introduction is built from the card", () => {
   const { teammate } = setup({ config: makeConfig({ agent: { examples: ["Summarise this thread."] } }) });
   assert.equal(
     teammate.introduction(),
-    "Hi, I'm Testy, an AI teammate. I answer questions about the project. Ask me where things stand.\nFor example:\n• Summarise this thread.",
+    "Hi, I'm LucIA, an AI teammate. I answer questions about the project. Ask me where things stand.\nFor example:\n• Summarise this thread.",
   );
 });
 

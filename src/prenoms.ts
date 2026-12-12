@@ -45,6 +45,22 @@ export const PRENOMS_FRANCAIS = [
 /** The two letters every default first name carries, in capitals. */
 export const IA = "IA";
 
+/** A first name: one word, letters only. */
+export const FIRST_NAME = /^\p{Lu}[\p{L}'’-]{1,23}$/u;
+
+/**
+ * Does a first name say what its bearer is? An agent is told from a person by its name, in
+ * every message it signs: a first name with "IA" in capitals and no other inner capital
+ * (LucIA, FlorIAn), or a name of the team's own `prenoms` list, spelled as it is there.
+ */
+export function isHousePrenom(name: string, prenoms: readonly string[] = PRENOMS_FRANCAIS): boolean {
+  if (!FIRST_NAME.test(name)) return false;
+  if (prenoms.includes(name)) return true;
+  const french = prenoms.every((p) => p.includes(IA));
+  // "IA" in capitals, and no other capital inside the name.
+  return french && name.includes(IA) && !/\p{Lu}/u.test(name.slice(1).replace(IA, ""));
+}
+
 /**
  * Write a first name the house way: "Florian" becomes "FlorIAn", "Lucia" becomes "LucIA".
  * Returns undefined when the name has no "ia" to raise.

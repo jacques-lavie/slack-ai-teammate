@@ -4,7 +4,7 @@ import { z } from "zod";
 import { AVATAR_STYLES } from "./avatar.js";
 import { DEBATE_DEFAULTS } from "./debate.js";
 import { MBTI_TYPES } from "./mbti.js";
-import { PRENOMS_FRANCAIS, proposePrenom } from "./prenoms.js";
+import { isHousePrenom, PRENOMS_FRANCAIS, proposePrenom } from "./prenoms.js";
 import { VOICE_INTENSITIES, VOICE_PACKS } from "./voice.js";
 
 const slackUserId = z
@@ -14,6 +14,16 @@ const slackChannelId = z
   .string()
   .regex(/^[CGD][A-Z0-9]{2,}$/, "expected a Slack channel ID such as C0123ABCDEF");
 const mbti = z.enum(MBTI_TYPES);
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "expected a date such as 2027-08-02");
+/** When a Shadow IA may speak. always: at any time. away: only during the person's leave. never: not at all. */
+export const SHADOW_ACTIVATIONS = ["always", "away", "never"] as const;
+const shadowActivation = z.enum(SHADOW_ACTIVATIONS);
+/** A sentence the code signs every shadow message with: it must carry the shadow's first name. */
+const signature = (fallback: string) =>
+  z
+    .string()
+    .refine((s) => s.includes("{name}") && s.includes("{member}"), "must contain {name} and {member}")
+    .default(fallback);
 
 const toolPolicy = z
   .object({
@@ -206,6 +216,49 @@ const configSchema = z
       .strict()
       .optional(),
 
+    /**
+     * Les Shadow IA: an AI stand-in for a member of the team, built from a card distilled from
+     * their own work messages and from what they chose to share (see shadow.ts). The member
+     * agrees to the card; the company decides here when the shadow may speak.
+     */
+    shadows: z
+      .object({
+        /** The company-wide rule, by role. Founders: at any time. Members: only while on leave. */
+        activation: z
+          .object({
+            founders: shadowActivation.default("always"),
+            members: shadowActivation.default("away"),
+          })
+          .strict()
+          .prefault({}),
+        maxReplyChars: z.number().int().min(200).max(3500).default(600),
+        /** Replies per day (UTC), all shadows together. */
+        maxPerDay: z.number().int().min(0).default(20),
+        /** Replies of one shadow in one thread, per day. */
+        maxPerThread: z.number().int().min(0).default(3),
+        members: z
+          .array(
+            z
+              .object({
+                /** The person the shadow stands in for. */
+                user: slackUserId,
+                role: z.enum(["founder", "member"]).default("member"),
+                /** The card, read and agreed to by that person ("consent": { "given": true }). */
+                file: z.string().min(1),
+                /** The shadow's first name. Default: the one on the card. */
+                name: z.string().min(2).optional(),
+                /** Leave, as inclusive dates in the config's time zone. */
+                away: z.array(z.object({ from: isoDay, to: isoDay }).strict()).default([]),
+                /** Overrides the company-wide rule for this person. */
+                activation: shadowActivation.optional(),
+              })
+              .strict(),
+          )
+          .default([]),
+      })
+      .strict()
+      .optional(),
+
     /** Debates between the agents of this process, in a thread. Short by construction. */
     debate: z
       .object({
@@ -302,6 +355,16 @@ const configSchema = z
           ),
         /** Posted by the founder persona when all it had written was a verdict. */
         opinionOnly: z.string().default("I can give a view, not a decision: that call belongs to a person."),
+        /** The first line of every message of a Shadow IA. Written by the code, never by the model. */
+        shadowSignature: signature("_{name} · Shadow IA of {member}. An AI, not {member}: nothing here commits them._"),
+        /** The same, while the person is on leave. {until} is the last day of the leave. */
+        shadowSignatureAway: signature(
+          "_{name} · Shadow IA of {member}, away until {until}. An AI, not {member}: nothing here commits them._",
+        ),
+        /** What a person receives when they come back: where their shadow answered for them. */
+        shadowHandover: z
+          .string()
+          .default("Welcome back. While you were away, {name}, your Shadow IA, answered {count} message(s) addressed to you:"),
         /** Le mot de la fin: what opens the last line of a debate. */
         motDeLaFin: z.string().default("To decide:"),
         /** The last line when the agent wrote none. */
@@ -326,6 +389,24 @@ export function parseConfig(raw: unknown): Config {
     throw new Error(`Invalid agent config:\n${issues}`);
   }
   const { data } = result;
+  // An agent is told from a person by its first name, in every message: the name says "IA".
+  const names: [string, string | undefined][] = [
+    ["agent.name", data.agent.name],
+    ["persona.name", data.persona?.name],
+    ...(data.shadows?.members ?? []).map((m, i): [string, string | undefined] => [`shadows.members.${i}.name`, m.name]),
+  ];
+  const unmarked = names.filter(([, name]) => name !== undefined && !isHousePrenom(name, data.prenoms));
+  if (unmarked.length > 0) {
+    throw new Error(
+      `Invalid agent config:\n${unmarked
+        .map(
+          ([where, name]) =>
+            `  - ${where}: "${name}" does not say that it is an AI. Give a French first name with "IA" in capitals ` +
+            "(LucIA, FlorIAn, MarIAnne), or a name taken from your own `prenoms` list.",
+        )
+        .join("\n")}`,
+    );
+  }
   const taken = data.persona?.name ? [data.persona.name] : [];
   return { ...data, agent: { ...data.agent, name: data.agent.name ?? proposePrenom({ prenoms: data.prenoms, taken }) } };
 }

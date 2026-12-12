@@ -20,7 +20,7 @@ const turn = (overrides: Partial<TurnInput> = {}): TurnInput => ({
 
 test("the system prompt carries the card, the voice rules and the length limit", () => {
   const prompt = buildSystemPrompt(makeConfig({ behavior: { maxReplyChars: 700 } }), caps);
-  assert.match(prompt, /You are Testy, an AI teammate/);
+  assert.match(prompt, /You are LucIA, an AI teammate/);
   assert.match(prompt, /I answer questions about the project\./);
   assert.match(prompt, /At most one touch of character per message/);
   assert.match(prompt, /never more than 700 characters/);

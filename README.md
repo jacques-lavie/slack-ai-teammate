@@ -35,6 +35,8 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
 - **Treize agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Un Shadow IA par membre.** Une IA qui répond aux questions de travail adressées à un collègue en congé, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Rien de privé, accord de la personne obligatoire, et c'est l'entreprise qui décide quand il peut parler. Voir [Le Shadow IA](#le-shadow-ia).
+- **Un prénom qui dit « IA ».** Tous les agents portent un prénom français avec « IA » en capitales, et un shadow signe chacun de ses messages : personne ne prend une IA pour un collègue.
 - **Du côté de l'équipe.** Tous les agents portent la même règle : servir l'entreprise et les personnes qui y travaillent, peser les deux, et le dire quand elles tirent en sens contraire. Voir [Utile, et du côté de l'équipe](#utile-et-du-côté-de-léquipe).
 - **Le regard du fondateur, sans le fondateur.** Un second agent, facultatif, tire son caractère de la façon d'écrire et de travailler du fondateur. Il donne un avis sur les idées, n'a aucun outil, ne décide rien et ne parle jamais en son nom. Voir [Persona du fondateur](#persona-du-fondateur).
 - **Des débats courts.** Les deux agents peuvent se répondre dans un fil : thèse, antithèse, synthèse, puis la main revient aux humains. Voir [Débats entre agents](#débats-entre-agents).
@@ -86,7 +88,7 @@ npm run demo:debate -- --fr
 
 | Champ | Ce qu'on y met |
 |---|---|
-| `name` | Un prénom. Par défaut, un prénom français qui contient « IA » en capitales (LucIA, FlorIAn) : voir [La French touch](#la-french-touch). Sans `name`, le premier prénom libre de la liste est pris. |
+| `name` | Un prénom qui dit ce qu'est l'agent : un prénom français qui contient « IA » en capitales (LucIA, FlorIAn, MarIAnne). Un prénom sans « IA » est refusé au démarrage ; voir [Les prénoms](#les-prénoms). Sans `name`, le premier prénom libre de la liste est pris. |
 | `role` | Une phrase à la première personne : ce qu'il fait. Un rôle étroit vaut mieux qu'un rôle large. |
 | `whenToAsk` | Une phrase : quand venir le voir. |
 | `character` | Quelques mots, comme un collègue le décrirait. |
@@ -436,7 +438,9 @@ Le paquet de voix s'ajoute à la `voice` de la fiche (et se règle à part pour 
 
 Par défaut, un agent sans `name` reçoit un prénom français qui contient « IA », écrit en capitales : LucIA, CélIA, ArIAne, FlorIAn, DorIAn… La liste est une constante documentée, `PRENOMS_FRANCAIS`, dans [`src/prenoms.ts`](src/prenoms.ts). Le prénom dit ce qu'est l'agent sans émoticône de robot, et il sonne comme celui d'un collègue. Le persona prend le prénom du fondateur quand il s'y prête (Florian donne FlorIAn), sinon celui que propose le modèle s'il a ce format, sinon le premier prénom libre de la liste. La consigne de génération demande ce format, et le code le vérifie.
 
-Pour changer de langue, donnez votre liste :
+**C'est une règle, pas seulement un défaut.** Un agent se distingue d'une personne par son prénom, dans chaque message qu'il signe. Un `name` sans « IA » en capitales (`Julia`, `Max`) est refusé au chargement de la config, pour l'agent, pour le persona et pour chaque Shadow IA. « JulIA » est l'agent, « Julia » la personne.
+
+Pour changer de langue, donnez votre liste ; les prénoms se prennent alors dans cette liste :
 
 ```yaml
 prenoms: [AIden, AIlsa, AIsha, CAItlin]
@@ -551,6 +555,104 @@ Ce que chaque fiche porte, en plus du rôle et de la voix :
 
 Un agent né d'une fiche démarre en mode `listen` : il réfléchit, n'écrit rien, et ses brouillons vont dans `data/drafts.jsonl`. Vous les lisez, puis vous passez à `on`. Les fiches sont dans [`src/archetypes.ts`](src/archetypes.ts) : ajoutez les vôtres.
 
+## Le Shadow IA
+
+Chaque membre de l'équipe peut avoir son Shadow IA : une IA qui répond aux questions de travail qu'on lui aurait posées, quand on ne peut pas les lui poser. Typiquement pendant ses congés. Le retour de vacances commence alors par une liste de liens, pas par deux cents messages à remonter.
+
+Trois clés, tenues par trois parties différentes :
+
+| Qui | Décide de quoi | Comment c'est tenu |
+|---|---|---|
+| Le code | Rien de privé n'entre | Un message qui touche à la vie privée est écarté sur votre machine avant tout échantillon ; la fiche est relue ligne à ligne par un contrôle après le modèle |
+| La personne | Ce que son Shadow IA sait d'elle | Elle choisit ce qu'elle partage, relit la fiche, la corrige, puis donne elle-même son accord. Sans accord, le shadow ne démarre pas |
+| L'entreprise | Quand le shadow peut parler | Par défaut : à tout moment pour les fondateurs, pendant les congés seulement pour les membres |
+
+### D'où vient la fiche
+
+De deux sources, et de rien d'autre.
+
+**Ses messages de travail.** Soit un dossier d'exports, soit ses messages dans les canaux publics où l'agent est présent (`--slack`). Les canaux privés et les messages directs ne sont jamais lus pour un shadow.
+
+**Ce qu'elle décide de partager.** Un petit fichier qu'elle écrit elle-même, où tout est facultatif : son rôle, ce qu'elle connaît bien, comment elle aime qu'on la sollicite, qui couvre quoi en son absence, son type MBTI si elle le souhaite. Le modèle est dans [`examples/shadow-share.example.yaml`](examples/shadow-share.example.yaml).
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share partage.yaml
+```
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --slack --first-name Julia --share partage.yaml
+```
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --in exports/ --show-request
+```
+
+La dernière commande affiche ce qui partirait vers le modèle, et s'arrête : à lire avant le premier envoi.
+
+La fiche tient en trois parties : le caractère (la même fiche que le persona du fondateur : des qualités de travail, jamais un défaut), ce que la personne a partagé, et ses dossiers, c'est-à-dire les sujets professionnels qu'elle traite et ce qu'un collègue doit en savoir. Un exemple complet : [`examples/shadow.example.json`](examples/shadow.example.json).
+
+### Le travail, et seulement le travail
+
+- **Le tamis.** Tout message qui touche à la famille, à la santé, à l'argent personnel, aux vacances, à la religion, aux opinions politiques, à la vie amoureuse, au domicile ou aux papiers d'identité est écarté en entier, sur votre machine. Le modèle ne le voit jamais.
+- **Le masquage.** Dans ce qui reste, adresses e-mail, numéros de téléphone, mentions et secrets sont masqués avant l'envoi. Pour le caractère, les noms et les montants le sont aussi.
+- **Le contrôle.** La fiche revenue du modèle est vérifiée par le code : pas de sujet privé, pas de moyen de joindre quelqu'un, pas de phrase recopiée d'un message, rien qui serve à surveiller ou à noter des collègues. Une fiche qui échoue est renvoyée une fois avec ses défauts, puis abandonnée.
+- **La relecture.** Les dossiers peuvent nommer un produit, un outil, un client, donner un chiffre : c'est le travail. C'est à la personne de dire si tout cela peut y figurer.
+
+Les contrôles repèrent des mots et des formes. Ils en signalent trop plutôt que pas assez (`--allow` laisse passer un mot métier pris pour un mot privé) et ne remplacent pas la relecture.
+
+### L'accord de la personne
+
+La fiche sort avec `"consent": { "given": false }`. La personne la lit, supprime ou corrige ce qu'elle veut, puis écrit elle-même `"consent": { "given": true, "on": "2027-03-02" }`. Elle peut le retirer quand elle veut : sans accord, le programme refuse de démarrer ce shadow.
+
+```bash
+npm run shadow -- lint data/shadows/U0123ABCDEF.json
+```
+
+### Quand il peut parler
+
+C'est l'entreprise qui le décide, dans la config. Ni le shadow ni le modèle n'ont leur mot à dire : hors de ses heures, un shadow n'est même pas interrogé.
+
+```yaml
+shadows:
+  activation:
+    founders: always          # always | away | never
+    members: away             # away : pendant les congés déclarés, et seulement là
+  members:
+    - user: U0123ABCDEF
+      file: data/shadows/U0123ABCDEF.json
+      away:
+        - { from: 2027-08-02, to: 2027-08-20 }   # dates incluses, dans le fuseau de la config
+    - user: U0456GHIJKL
+      role: founder
+      file: data/shadows/U0456GHIJKL.json
+      # activation: never     # une règle propre à cette personne
+```
+
+```bash
+npm run shadow -- status
+```
+
+| Situation | Ce que fait le shadow |
+|---|---|
+| La personne est en congé et quelqu'un la mentionne avec une question de travail | Il répond dans le fil, ou se tait si ce n'était pas une question (un merci, un message pour information) |
+| On l'appelle par son prénom (« JulIA, où est le guide ? ») | Il répond, s'il a le droit de parler à ce moment-là |
+| La personne est là et son shadow est réglé sur `away` | Rien : la mention est pour elle |
+| Le message s'adresse à l'agent principal, vient d'un bot, ou arrive dans un canal partagé avec une autre organisation | Rien |
+
+Au retour, le premier message que la personne écrit déclenche un message direct : la liste des fils où son shadow a répondu pour elle, avec qui avait demandé. La liste est ensuite oubliée.
+
+### Ce qu'il ne fait jamais
+
+- **Il n'engage pas la personne.** Aucune décision, aucun accord, aucune promesse, aucune échéance en son nom. C'est écrit dans sa consigne, et un filtre retire les verdicts avant l'envoi.
+- **Il ne sait rien de sa vie privée,** ni où elle est, ni pourquoi elle est absente, et ne devine pas.
+- **Il n'a aucun outil.** Il lit le fil où on l'appelle et sa fiche. Quand la fiche ne répond pas, il le dit, renvoie vers qui couvre le sujet, et laisse la question dans le fil.
+- **Il ne mentionne personne,** et surtout pas la personne absente.
+- **Il ne se fait pas passer pour elle.** Chaque message s'ouvre sur une ligne écrite par le code, que le modèle ne peut pas retirer : « _JulIA · Shadow IA de Julia, en congé jusqu'au 20 août. Une IA : rien ici n'engage Julia._ » Le texte est réglable (`messages.shadowSignature`, `messages.shadowSignatureAway`), mais la config refuse une signature sans le prénom du shadow.
+
+Les shadows passent par l'app Slack de l'agent principal : aucune app de plus à créer. Avec la permission facultative `chat:write.customize`, chacun poste sous son propre prénom ; sans elle, la première ligne le nomme quand même. Plafonds par défaut : 3 réponses par fil, 20 par jour pour tous les shadows, 600 caractères.
+
+Avant de l'activer : un Shadow IA se construit à partir des écrits professionnels d'une personne. Informez l'équipe, recueillez un accord libre (un refus ne doit rien coûter à personne) et vérifiez ce que votre cadre légal demande : protection des données, information des représentants du personnel.
+
 ## Plusieurs agents
 
 Un agent est une app Slack, un fichier de configuration et un processus. Pour en faire tourner plusieurs, chacun avec son rôle et son caractère :
@@ -571,6 +673,7 @@ Le persona du fondateur fait exception : il tourne dans le même processus que l
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.
 - **Fiche du persona.** Les exports ne quittent pas votre machine, et les statistiques y sont calculées. Ce qui part vers l'API d'Anthropic : ces chiffres, et un échantillon d'au plus 300 messages où noms, montants, liens, adresses et numéros ont été masqués. Le masquage est automatique et ne remplace pas votre jugement : `--show-request` montre exactement ce qui partirait, et rien ne vous oblige à inclure un export. `exports/` et `config/persona.json` sont ignorés par git.
+- **Shadow IA.** Les messages de la personne restent sur votre machine, et ceux qui touchent à la vie privée y sont écartés avant tout le reste. Ce qui part vers l'API d'Anthropic : les chiffres de style, et des échantillons des messages restants où adresses, numéros, mentions et secrets ont été masqués (noms et montants aussi pour le caractère). `--show-request` montre exactement quoi. À l'usage, un shadow n'envoie que le fil où on l'appelle et sa fiche.
 - **Avatars.** La consigne d'image, et la photo si vous en donnez une, sont envoyées au fournisseur d'images, et seulement si sa clé est présente.
 - L'onglet Accueil de l'app dit aux membres de l'équipe que l'agent est une IA et où partent leurs messages. Celui du persona dit en plus qu'il n'est pas le fondateur. Prévenez-les aussi vous-même, et vérifiez ce que votre cadre légal demande avant d'ouvrir de larges accès en lecture.
 
@@ -586,6 +689,8 @@ Le persona du fondateur fait exception : il tourne dans le même processus que l
 - Le filtre « ça ressemble à une idée » connaît le français et l'anglais. Dans une autre langue, le persona n'intervient que lorsqu'on l'appelle.
 - Dans un débat, aucun agent ne peut aller vérifier un chiffre : pour cela, posez la question à l'agent principal hors débat.
 - Un débat se tient entre deux agents, dans un canal. Pas en message direct.
+- Un Shadow IA sait ce que dit sa fiche, et rien de ce qui s'est passé depuis qu'elle a été faite. Les dates de congé sont celles de la config : il ne lit ni l'agenda ni le statut Slack de personne.
+- Le tamis de vie privée connaît le français et l'anglais. Dans une autre langue, comptez sur la relecture de la fiche.
 
 ## Tests
 

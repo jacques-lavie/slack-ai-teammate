@@ -89,7 +89,7 @@ const TOPICS: { hint: string; pattern: RegExp }[] = [
   {
     hint: "health",
     pattern:
-      /(?<![\p{L}])(?:health|illness|sick|disease|doctor|hospital|surgery|therap\w+|medication|burn-?out|cancer|depress\w+|santé|sante|maladie|malade|médecin|medecin|hôpital|hopital|chirurgie|thérapie|médicaments?|dépression)(?![\p{L}])/giu,
+      /(?<![\p{L}])(?:health|illness|sick|disease|doctor|hospital|surgery|medical|therap\w+|medication|burn-?out|cancer|depress\w+|santé|sante|maladie|malade|médecin|medecin|médical\w*|hôpital|hopital|chirurgie|thérapie|médicaments?|dépression)(?![\p{L}])/giu,
   },
   {
     hint: "personal money",
@@ -202,6 +202,99 @@ export function formatFindings(findings: Finding[]): string {
   return findings
     .map((f) => `  - ${f.path}: ${f.kind}${f.hint ? ` (${f.hint})` : ""} "${f.match}"`)
     .join("\n");
+}
+
+// ---------------------------------------------------------------- work, and only work
+
+/**
+ * Private subjects beyond those of TOPICS. A Shadow IA carries a person's work and their way of
+ * working; it carries none of these, and a message that touches one never leaves the machine.
+ */
+const PRIVATE_TOPICS: { hint: string; pattern: RegExp }[] = [
+  {
+    hint: "religion",
+    pattern:
+      /(?<![\p{L}])(?:religio\w+|religieu\w+|pray(?:er|ers|ing)|prière|ramadan|shabbat|mosque|mosquée|synagogue|baptism|baptême)(?![\p{L}])/giu,
+  },
+  {
+    hint: "politics",
+    pattern:
+      /(?<![\p{L}])(?:political (?:views?|opinions?|leanings?|party)|opinions? politiques?|parti politique|union member(?:ship)?|syndiquée?s?)(?![\p{L}])/giu,
+  },
+  {
+    hint: "love life",
+    pattern: /(?<![\p{L}])(?:love life|sexual\w*|sexuel\w*|vie (?:amoureuse|sentimentale)|honeymoon|lune de miel)(?![\p{L}])/giu,
+  },
+  {
+    hint: "home",
+    pattern:
+      /(?<![\p{L}])(?:home address|i live (?:at|in)|(?:he|she) lives (?:at|in)|moving house|adresse (?:personnelle|du domicile)|j['’]habite|(?:il|elle) habite|déménage\w*)(?![\p{L}])/giu,
+  },
+  {
+    hint: "identity",
+    pattern:
+      /(?<![\p{L}])(?:date of birth|born on|birthday|social security|passport|date de naissance|née? le|sécurité sociale|numéro de sécu\w*|passeport|iban)(?![\p{L}])/giu,
+  },
+];
+
+/** How to reach a person: never part of what a shadow knows. Stricter than SHAPES, so that a date is not a phone number. */
+const CONTACTS: { kind: "email" | "phone"; label: string; pattern: RegExp }[] = [
+  { kind: "email", label: "[email]", pattern: /[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu },
+  {
+    kind: "phone",
+    label: "[phone]",
+    pattern:
+      /(?<![\p{L}\p{N}])(?:(?:\+|00)\d{1,3}[\s.-]?(?:\(0\)[\s.-]?)?\d(?:[\s.-]?\d){6,11}|0\d(?:[\s.-]?\d{2}){4}|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})(?![\p{L}\p{N}])/gu,
+  },
+];
+
+/**
+ * Does a message touch a private subject (family, health, personal money, holidays, religion,
+ * politics, love life, home, identity papers)? Returns the subject, or undefined. This is the
+ * sieve of a Shadow IA: what it catches is dropped before any sample is built.
+ */
+export function isPrivate(text: string): string | undefined {
+  // search() ignores the "g" flag and lastIndex, so the shared patterns stay stateless.
+  return [...TOPICS, ...PRIVATE_TOPICS].find((topic) => text.search(topic.pattern) !== -1)?.hint;
+}
+
+/**
+ * What a line of professional notes may not carry. Unlike a persona card, such a line may name
+ * a product, a tool or a customer and give a figure: that is the work. It may not carry a way
+ * to reach someone, a credential, a private subject, or anything about watching people.
+ */
+export function lintProfessional(text: string, options: LintOptions = {}): Finding[] {
+  const path = options.path ?? "text";
+  const allow = allowSet(options.allow);
+  const findings: Finding[] = [];
+  const add = (kind: FindingKind, match: string, hint?: string): void => {
+    const clean = match.trim();
+    if (clean && !allow.has(fold(clean))) findings.push({ kind, path, match: clean, ...(hint ? { hint } : {}) });
+  };
+  if (containsSecret(text)) add("secret", "a credential-shaped string");
+  let rest = redactSecrets(text);
+  for (const contact of CONTACTS) {
+    rest = rest.replace(contact.pattern, (match) => {
+      add(contact.kind, match);
+      return " ".repeat(match.length);
+    });
+  }
+  // Leave is part of a handover ("back on the 20th"), so the travel words pass here.
+  const topics = [...TOPICS.filter((t) => t.hint !== "travel"), ...PRIVATE_TOPICS];
+  for (const topic of topics) for (const match of rest.matchAll(topic.pattern)) add("topic", match[0], topic.hint);
+  for (const match of rest.matchAll(CONTROL)) add("control", match[0]);
+  return findings;
+}
+
+/** Mask how to reach people, and credentials, in a work message before it is sampled. Names and figures stay. */
+export function maskContacts(text: string): string {
+  let out = redactSecrets(text)
+    .replace(/<@[^>]*>/g, "[someone]")
+    .replace(/<![^>]*>/g, "")
+    .replace(/<#[^|>]*\|([^>]*)>/g, "#$1")
+    .replace(/<(?:https?:|mailto:)[^|>]*\|([^>]*)>/g, "$1");
+  for (const contact of CONTACTS) out = out.replace(contact.pattern, contact.label);
+  return out;
 }
 
 // ---------------------------------------------------------------- the source messages

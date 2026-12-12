@@ -35,6 +35,8 @@ An invented thread, at Acme, to show what that looks like:
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
 - **Thirteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **A Shadow IA for each member.** An AI that answers the work questions addressed to a colleague on leave, from their work messages and from what they chose to share. Nothing private, the person's consent is required, and the company decides when it may speak. See [Shadow IA](#shadow-ia).
+- **A first name that says "IA".** Every agent bears a French first name with "IA" in capitals, and a shadow signs each of its messages: nobody takes an AI for a colleague.
 - **On the team's side.** Every agent carries the same rule: serve the company and the people who work in it, weigh both, and say so when they pull apart. See [Useful, and on the team's side](#useful-and-on-the-teams-side).
 - **The founder's eye, without the founder.** A second, optional agent takes its character from the way the founder writes and works. It gives a view on ideas, has no tools, decides nothing and never speaks in the founder's name. See [Founder persona](#founder-persona).
 - **Short debates.** The two agents can answer each other in a thread: thèse, antithèse, synthèse, then the thread goes back to the people. See [Agent debates](#agent-debates).
@@ -86,7 +88,7 @@ npm run demo:debate
 
 | Field | What goes in it |
 |---|---|
-| `name` | A first name. By default, a French first name that carries "IA" in capitals (LucIA, FlorIAn): see [The French touch](#the-french-touch). An English one works just as well (AIden). Without `name`, the first free name of the list is used. |
+| `name` | A first name that says what the agent is: a French first name that carries "IA" in capitals (LucIA, FlorIAn, MarIAnne). A name without "IA" is refused at start-up; see [First names](#first-names). Without `name`, the first free name of the list is used. |
 | `role` | One sentence in the first person: what it does. A narrow role beats a broad one. |
 | `whenToAsk` | One sentence: when to come to it. |
 | `character` | A few words, as a colleague would describe it. |
@@ -436,7 +438,9 @@ The voice pack is added to the card's `voice` (and is set separately for the per
 
 By default, an agent with no `name` gets a French first name that carries "IA" (French for "AI"), written in capitals: LucIA, CélIA, ArIAne, FlorIAn, DorIAn... The list is a documented constant, `PRENOMS_FRANCAIS`, in [`src/prenoms.ts`](src/prenoms.ts). The name says what the agent is without a robot emoji, and it still sounds like a colleague's. The persona takes the founder's first name when it lends itself to it (Florian gives FlorIAn), else the one the model proposes if it has this format, else the first free name of the list. The generation prompt asks for this format, and the code checks it.
 
-To change language, give your own list:
+**It is a rule, not only a default.** An agent is told from a person by its first name, in every message it signs. A `name` without "IA" in capitals (`Julia`, `Max`) is refused when the config is loaded, for the agent, for the persona and for every Shadow IA. "JulIA" is the agent, "Julia" is the person.
+
+To change language, give your own list; names are then taken from that list:
 
 ```yaml
 prenoms: [AIden, AIlsa, AIsha, CAItlin]
@@ -552,6 +556,104 @@ What every card carries, on top of a role and a voice:
 
 An agent born from a card starts in `listen` mode: it thinks, posts nothing, and its drafts go to `data/drafts.jsonl`. You read them, then you switch to `on`. The cards are in [`src/archetypes.ts`](src/archetypes.ts): add your own.
 
+## Shadow IA
+
+Every member of the team can have a Shadow IA: an AI that answers the work questions people would have asked them, when they cannot be asked. Typically while they are on leave. Coming back from holiday then starts with a list of links, not with two hundred messages to scroll through.
+
+Three keys, held by three different parties:
+
+| Who | Decides what | How it is held |
+|---|---|---|
+| The code | Nothing private gets in | A message that touches private life is dropped on your machine before any sample is built; the card is checked line by line after the model wrote it |
+| The person | What their Shadow IA knows about them | They choose what they share, read the card, edit it, then give their consent themselves. Without it, the shadow does not start |
+| The company | When the shadow may speak | By default: at any time for the founders, only during leave for members |
+
+### Where the card comes from
+
+From two sources, and nothing else.
+
+**Their work messages.** Either a folder of exports, or their messages in the public channels the agent is a member of (`--slack`). Private channels and direct messages are never read for a shadow.
+
+**What they choose to share.** A small file they write themselves, in which everything is optional: their role, what they know well, how they like to be asked, who covers what in their absence, their MBTI type if they wish. The template is [`examples/shadow-share.example.yaml`](examples/shadow-share.example.yaml).
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --in exports/ --author "Julia" --first-name Julia --share share.yaml
+```
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --slack --first-name Julia --share share.yaml
+```
+
+```bash
+npm run shadow -- distill --user U0123ABCDEF --in exports/ --show-request
+```
+
+The last command prints what would go to the model, and stops: read it before the first real run.
+
+The card has three parts: the character (the same card as the founder persona: working qualities, never a flaw), what the person shared, and their dossiers, that is the professional subjects they handle and what a colleague needs to know about each. A full example: [`examples/shadow.example.json`](examples/shadow.example.json).
+
+### Work, and only work
+
+- **The sieve.** Any message that touches family, health, personal money, holidays, religion, political opinions, love life, home or identity papers is dropped whole, on your machine. The model never sees it.
+- **The masking.** In what remains, e-mail addresses, phone numbers, mentions and secrets are masked before anything is sent. For the character, names and amounts are masked too.
+- **The check.** The card that comes back is verified by code: no private subject, no way to reach someone, no sentence copied from a message, nothing that serves to watch or rate colleagues. A card that fails is sent back once with what was found, then dropped.
+- **The review.** Dossiers may name a product, a tool, a customer, and give a figure: that is the work. It is for the person to say whether all of it may stay.
+
+The checks spot words and shapes. They report too much rather than too little (`--allow` lets through a trade word taken for a private one), and they do not replace the review.
+
+### The person's consent
+
+The card is written with `"consent": { "given": false }`. The person reads it, deletes or edits what they want, then writes `"consent": { "given": true, "on": "2027-03-02" }` themselves. They can withdraw it at any time: without consent, the program refuses to start that shadow.
+
+```bash
+npm run shadow -- lint data/shadows/U0123ABCDEF.json
+```
+
+### When it may speak
+
+The company decides, in the config. Neither the shadow nor the model has a say: outside its hours, a shadow is not even asked.
+
+```yaml
+shadows:
+  activation:
+    founders: always          # always | away | never
+    members: away             # away: during declared leave, and only then
+  members:
+    - user: U0123ABCDEF
+      file: data/shadows/U0123ABCDEF.json
+      away:
+        - { from: 2027-08-02, to: 2027-08-20 }   # both days included, in the config's time zone
+    - user: U0456GHIJKL
+      role: founder
+      file: data/shadows/U0456GHIJKL.json
+      # activation: never     # a rule for this person only
+```
+
+```bash
+npm run shadow -- status
+```
+
+| Situation | What the shadow does |
+|---|---|
+| The person is on leave and someone mentions them with a work question | It answers in the thread, or stays silent if it was not a question (a thank-you, a message for information) |
+| Someone calls it by its first name ("JulIA, where is the handbook?") | It answers, if it may speak at that moment |
+| The person is at work and their shadow is set to `away` | Nothing: the mention is theirs |
+| The message is addressed to the main agent, comes from a bot, or sits in a channel shared with another organisation | Nothing |
+
+When the person comes back, the first message they write triggers a direct message: the list of threads where their shadow answered for them, and who had asked. The list is then forgotten.
+
+### What it never does
+
+- **It does not commit the person.** No decision, no approval, no promise, no deadline in their name. It is written in its prompt, and a filter removes verdicts before posting.
+- **It knows nothing of their private life,** neither where they are nor why they are away, and it does not guess.
+- **It has no tools.** It reads the thread it is called in, and its card. When the card does not answer, it says so, points to who covers the subject, and leaves the question in the thread.
+- **It mentions nobody,** least of all the person who is away.
+- **It does not pass for them.** Every message opens with a line written by the code, which the model cannot remove: "_JulIA · Shadow IA of Julia, away until 2027-08-20. An AI, not Julia: nothing here commits them._" The wording is yours to set (`messages.shadowSignature`, `messages.shadowSignatureAway`), but the config refuses a signature without the shadow's first name.
+
+Shadows go through the main agent's Slack app: no extra app to create. With the optional `chat:write.customize` scope, each posts under its own first name; without it, the first line names it all the same. Default caps: 3 replies per thread, 20 per day for all shadows together, 600 characters.
+
+Before you switch it on: a Shadow IA is built from what a person wrote at work. Tell the team, ask for consent that is freely given (a refusal must cost nobody anything), and check what your legal framework requires: data protection, and informing staff representatives.
+
 ## Several agents
 
 An agent is one Slack app, one config file and one process. To run several, each with its own role and character:
@@ -572,6 +674,7 @@ The founder persona is the exception: it runs in the same process as the agent w
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.
 - **Persona card.** The exports do not leave your machine, and the statistics are computed there. What goes to Anthropic's API: those figures, and a sample of at most 300 messages in which names, amounts, links, addresses and numbers were masked. The masking is automatic and does not replace your judgement: `--show-request` shows exactly what would be sent, and nothing obliges you to include an export. `exports/` and `config/persona.json` are ignored by git.
+- **Shadow IA.** The person's messages stay on your machine, and those that touch private life are dropped there before anything else. What goes to Anthropic's API: the style figures, and samples of the remaining messages in which addresses, numbers, mentions and secrets were masked (names and amounts too, for the character). `--show-request` shows exactly what. In use, a shadow only sends the thread it is called in, and its card.
 - **Avatars.** The image prompt, and the photograph if you give one, are sent to the image provider, and only if its key is set.
 - The app's Home tab tells team members that the agent is an AI and where their messages go. The persona's also says that it is not the founder. Tell them yourself as well, and check what your legal framework requires before opening broad read access.
 
@@ -587,6 +690,8 @@ The founder persona is the exception: it runs in the same process as the agent w
 - The "looks like an idea" filter knows French and English. In another language, the persona only steps in when called.
 - In a debate, no agent can go and check a figure: for that, ask the main agent outside the debate.
 - A debate takes place between two agents, in a channel. Not in a direct message.
+- A Shadow IA knows what its card says, and nothing that happened since the card was made. Leave dates are those written in the config: it does not read anyone's calendar or Slack status.
+- The private-life sieve knows French and English words. In another language, rely on the review of the card.
 
 ## Tests
 

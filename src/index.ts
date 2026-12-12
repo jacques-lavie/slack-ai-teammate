@@ -11,6 +11,7 @@ import { buildPersonaIdentity, enforceOpinionOnly, isCalledByName, PersonaAgent,
 import { DailyCap } from "./humanize.js";
 import { Memory, type Note } from "./memory.js";
 import { loadPersona } from "./persona.js";
+import { loadShadows, ShadowDesk, type HandoverItem } from "./shadow.js";
 import { buildIdentity } from "./prompt.js";
 import type { IncomingMessage, SlackFileRef } from "./router.js";
 import { SlackDirectory, Visibility } from "./slack.js";
@@ -188,18 +189,45 @@ async function main(): Promise<void> {
     onReply: (reply) => void hold.debate?.afterReply(reply),
   });
 
-  // A request for a debate ("débattez-en") is taken by the debate; everything else goes to
-  // the agent. Messages written by bots, the other agent included, start nothing in either.
-  const dispatch = async (event: unknown, agent: { handle: (msg: IncomingMessage) => Promise<unknown> }): Promise<void> => {
+  // Optional: les Shadow IA, the stand-ins of the members who agreed to one. They post through
+  // the main app, under their own first name; the config says when each of them may speak.
+  const shadowDesk =
+    config.shadows && config.shadows.members.length > 0
+      ? new ShadowDesk({
+          config,
+          shadows: loadShadows(config, { taken: personaNames }),
+          slack: app.client,
+          botUserId,
+          dir,
+          budget,
+          daily,
+          runAgent,
+          handover: new JsonStore<Record<string, HandoverItem[]>>(path.join(env.dataDir, "shadow-handover.json"), () => ({})),
+          dataDir: env.dataDir,
+          logContent: env.logContent,
+          siblings: personaBotId ? [personaBotId] : [],
+        })
+      : undefined;
+
+  // A request for a debate ("débattez-en") is taken by the debate; a message for a shadow is
+  // taken by the shadow; everything else goes to the agent. Messages written by bots, the
+  // other agent included, start nothing in any of them.
+  const dispatch = async (
+    event: unknown,
+    agent: { handle: (msg: IncomingMessage) => Promise<unknown> },
+    desk?: ShadowDesk,
+  ): Promise<void> => {
     const msg = toIncoming(event as Record<string, unknown>);
     if (!msg) return;
     if (debate && claimed(await debate.onMessage(msg))) return;
+    if (desk && (await desk.handle(msg)).claimed) return;
     await agent.handle(msg);
   };
 
   // A mention in a channel arrives twice (app_mention and message): the pipeline dedupes.
-  app.event("app_mention", ({ event }) => dispatch(event, teammate));
-  app.event("message", ({ event }) => dispatch(event, teammate));
+  // The shadows listen on the main app only, so that a message reaches them once.
+  app.event("app_mention", ({ event }) => dispatch(event, teammate, shadowDesk));
+  app.event("message", ({ event }) => dispatch(event, teammate, shadowDesk));
 
   if (personaApp && persona && personaBotId) {
     const self = persona;

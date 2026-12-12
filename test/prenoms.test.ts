@@ -85,6 +85,8 @@ test("the list of first names can be replaced, which changes their language", ()
   assert.throws(() => parseConfig({ agent: card, prenoms: [] }), /prenoms/);
 });
 
-test("a name given in the config is kept as it is", () => {
-  assert.equal(parseConfig({ agent: { ...card, name: "AIden" } }).agent.name, "AIden");
+test("a name given in the config is kept as it is, provided it says IA", () => {
+  assert.equal(parseConfig({ agent: { ...card, name: "MarIAnne" } }).agent.name, "MarIAnne");
+  assert.equal(parseConfig({ agent: { ...card, name: "AIden" }, prenoms: ["AIden", "AIsha"] }).agent.name, "AIden");
+  assert.throws(() => parseConfig({ agent: { ...card, name: "AIden" } }), /does not say that it is an AI/);
 });

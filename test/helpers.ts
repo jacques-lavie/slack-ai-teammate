@@ -7,7 +7,7 @@ export function makeConfig(overrides: DeepPartial<Config> = {}): Config {
   return parseConfig({
     ...overrides,
     agent: {
-      name: "Testy",
+      name: "LucIA",
       role: "I answer questions about the project.",
       whenToAsk: "Ask me where things stand.",
       character: "calm and precise",
@@ -29,6 +29,8 @@ export interface FakeSlackOptions {
   history?: Record<string, unknown[]>;
   /** Thread messages by "channel:thread_ts". */
   replies?: Record<string, unknown[]>;
+  /** Real names by user ID. Unknown IDs are called "Person <ID>". */
+  users?: Record<string, string>;
 }
 
 /** A stand-in for Slack's WebClient that records every call. */
@@ -62,7 +64,9 @@ export function fakeSlack(options: FakeSlackOptions = {}): { client: WebClient; 
       open: record("conversations.open", () => ({ channel: { id: "D0ADMIN0000" } })),
     },
     users: {
-      info: record("users.info", (a) => ({ user: { id: a.user, real_name: `Person ${a.user as string}` } })),
+      info: record("users.info", (a) => ({
+        user: { id: a.user, real_name: options.users?.[a.user as string] ?? `Person ${a.user as string}` },
+      })),
       list: record("users.list", () => ({ members: [] })),
     },
     files: { info: record("files.info", () => ({ file: undefined })) },

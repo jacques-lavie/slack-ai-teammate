@@ -131,6 +131,27 @@ access:
 #     enabled: false
 #     minChars: 280
 
+# ---------------------------------------------------------------- les Shadow IA
+# An AI stand-in for a member of the team, built from their own work messages and from what
+# they chose to share: npm run shadow -- distill --user U0123ABCDEF --in exports/
+# The person agrees to their card ("consent": { "given": true }); the company decides here
+# when the shadow may speak. It never commits the person, and knows nothing private.
+# shadows:
+#   activation:
+#     founders: always          # always | away | never
+#     members: away             # away: only during the leave declared below
+#   maxReplyChars: 600
+#   maxPerDay: 20               # replies per day, all shadows together
+#   maxPerThread: 3
+#   members:
+#     - user: U0123ABCDEF
+#       role: member            # member (default) | founder
+#       file: data/shadows/U0123ABCDEF.json
+#       # name: JulIA           # default: the name on the card. It must carry "IA".
+#       away:
+#         - { from: 2027-08-02, to: 2027-08-20 }   # both days included, in `timezone`
+#       # activation: never     # a rule for this person only
+
 # ---------------------------------------------------------------- avatars
 # npm run avatar: a portrait, half human and half android. No image is kept in git.
 # avatar:

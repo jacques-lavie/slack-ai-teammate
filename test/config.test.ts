@@ -15,7 +15,7 @@ test("both example configs are valid and start in listen mode", () => {
 
 test("only the agent's card is required", () => {
   const config = parseConfig({
-    agent: { name: "A", role: "r", whenToAsk: "w", character: "c", voice: "v" },
+    agent: { name: "LucIA", role: "r", whenToAsk: "w", character: "c", voice: "v" },
   });
   assert.equal(config.behavior.mode, "on");
   assert.equal(config.behavior.maxReplyChars, 900);
@@ -25,16 +25,16 @@ test("only the agent's card is required", () => {
 
 test("mistakes in the config are reported with their path", () => {
   assert.throws(
-    () => parseConfig({ agent: { name: "A", role: "r", whenToAsk: "w", character: "c", voice: "v" }, leader: { mbti: "XXXX" } }),
+    () => parseConfig({ agent: { name: "LucIA", role: "r", whenToAsk: "w", character: "c", voice: "v" }, leader: { mbti: "XXXX" } }),
     /leader\.mbti/,
   );
   assert.throws(
-    () => parseConfig({ agent: { name: "A", role: "r", whenToAsk: "w", character: "c", voice: "v" }, access: { admins: ["bob"] } }),
+    () => parseConfig({ agent: { name: "LucIA", role: "r", whenToAsk: "w", character: "c", voice: "v" }, access: { admins: ["bob"] } }),
     /access\.admins\.0/,
   );
-  assert.throws(() => parseConfig({ agent: { name: "A" } }), /agent\.role/);
+  assert.throws(() => parseConfig({ agent: { name: "LucIA" } }), /agent\.role/);
   assert.throws(
-    () => parseConfig({ agent: { name: "A", role: "r", whenToAsk: "w", character: "c", voice: "v" }, behaviour: {} }),
+    () => parseConfig({ agent: { name: "LucIA", role: "r", whenToAsk: "w", character: "c", voice: "v" }, behaviour: {} }),
     /Invalid agent config/,
   );
 });

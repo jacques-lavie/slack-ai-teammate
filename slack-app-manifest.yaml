@@ -28,6 +28,7 @@ oauth_config:
       - mpim:read
       - chat:write            # reply
       - chat:write.public     # post in a public channel on request
+      - chat:write.customize  # optional: a Shadow IA posts under its own first name (shadows)
       - reactions:write       # the "eyes" reaction while it works
       - files:read            # read attached text files and screenshots
       - users:read            # names, titles, time zones (no e-mail addresses)

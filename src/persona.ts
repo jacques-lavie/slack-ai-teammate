@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
-import { IA, PRENOMS_FRANCAIS, prenomInstruction, proposePrenom, withIA } from "./prenoms.js";
+import { FIRST_NAME, isHousePrenom, PRENOMS_FRANCAIS, prenomInstruction, proposePrenom, withIA } from "./prenoms.js";
 import { formatFindings, indexSource, lintAgainstSource, lintText, scrub, type Finding, type LintOptions, type SourceIndex } from "./privacy.js";
 import { styleFigures, type StyleStats } from "./style.js";
 import { fold, wordsOf } from "./text.js";
@@ -101,9 +101,6 @@ export function proseOf(card: PersonaDraft): { path: string; text: string }[] {
     ...list("artDeVivre", card.artDeVivre),
   ];
 }
-
-/** A first name: one word, letters only. */
-const FIRST_NAME = /^\p{Lu}[\p{L}'’-]{1,23}$/u;
 
 /**
  * The privacy lint of a card. Empty result: the card may be used. `esprit.never` is the
@@ -240,14 +237,8 @@ export function extractJson(raw: string): unknown {
   return JSON.parse(raw.slice(start, end + 1));
 }
 
-/** Does a first name follow the house format: on the list as spelled there, or a name with "IA" in capitals? */
-export function isHousePrenom(name: string, prenoms: readonly string[] = PRENOMS_FRANCAIS): boolean {
-  if (!FIRST_NAME.test(name)) return false;
-  if (prenoms.includes(name)) return true;
-  const french = prenoms.every((p) => p.includes(IA));
-  // "IA" in capitals, and no other capital inside the name.
-  return french && name.includes(IA) && !/\p{Lu}/u.test(name.slice(1).replace(IA, ""));
-}
+/** Does a first name follow the house format? Defined with the first names, kept here for its callers. */
+export { isHousePrenom };
 
 export interface DistillInput {
   /** The founder's outgoing messages. They stay here: only a masked sample is passed to `complete`. */
