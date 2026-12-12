@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import type { AgentInput, AgentResult } from "../src/agent.js";
+import { NO_TOOLS, type AgentInput, type AgentResult } from "../src/agent.js";
 import { Budget, emptyUsage } from "../src/budget.js";
 import type { Config } from "../src/config.js";
 import { clampReply, DailyCap, toSlackMrkdwn } from "../src/humanize.js";
@@ -33,6 +33,7 @@ import {
   guestLabel,
   guestSignature,
   loadGuests,
+  loadResidents,
   SalonDesk,
   SalonError,
 } from "../src/salon.js";
@@ -678,4 +679,112 @@ test("a guest the team enjoys sends them to the work: a book, or a piece to list
     timesAnswered: 2,
   });
   assert.match(turn, /<your_replies_in_this_thread>2<\/your_replies_in_this_thread>/);
+});
+
+// ---------------------------------------------------------------- guests in residence
+
+const RESIDENCE = { salon: { enabled: true, residents: ["sun-tzu", "gandhi"] } };
+const SUBJECT =
+  "Un concurrent vient d'ouvrir à deux rues avec des prix 20 % sous les nôtres. On hésite entre baisser nos tarifs dès lundi, " +
+  "ou tenir nos prix et mettre l'argent dans le service. Je n'ai pas d'avis arrêté, je pose le sujet.";
+
+test("a guest in residence speaks without being invited, in the thread, and says nobody called", async () => {
+  const { desk, posts, inputs } = makeDesk({ config: makeConfig(RESIDENCE), reply: "[[confidence:95]] Know the ground before you move. What does he want you to do?" });
+  const msg = message(SUBJECT);
+  const handled = await desk.handle(msg);
+  assert.equal(handled.claimed, false, "the agent still gets the message");
+  assert.deepEqual(await handled.uninvited, {
+    guest: "sun-tzu",
+    outcome: {
+      action: "replied",
+      text:
+        "_Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\n" +
+        "_In residence here: nobody called, this guest drops in now and then._\n" +
+        "Know the ground before you move. What does he want you to do?",
+    },
+  });
+  const [post] = posts();
+  assert.equal(post?.username, "Sun Tzu IA");
+  assert.equal(post?.thread_ts, msg.ts);
+  assert.match(String(inputs[0]?.system), /You are also in residence here/);
+  assert.match(JSON.stringify(inputs[0]?.content), /<how_it_reached_you>uninvited<\/how_it_reached_you>/);
+  assert.deepEqual(inputs[0]?.toolbox, NO_TOOLS);
+});
+
+test("most of the time a guest in residence lets the message pass: silent, or not sure enough", async () => {
+  for (const reply of ["[[silent]]", "[[confidence:40]] A thought, perhaps.", "No confidence given, so none."]) {
+    const { desk, posts } = makeDesk({ config: makeConfig(RESIDENCE), reply });
+    const handled = await desk.handle(message(SUBJECT));
+    assert.equal((await handled.uninvited)?.outcome.action, "silent", reply);
+    assert.equal(posts().length, 0);
+  }
+});
+
+test("what a guest in residence is never shown: a reply, a short word, a private place, a message for the agent", async () => {
+  const cases: [string, IncomingMessage][] = [
+    ["a reply in a thread", message(SUBJECT, { threadTs: "1699999999.000100" })],
+    ["a short message", message("On déjeune où ce midi ?")],
+    ["a private channel", message(SUBJECT, { channelType: "group" })],
+    ["a direct message", message(SUBJECT, { channelType: "im" })],
+    ["a message addressed to the agent", message(`<@${BOT}> ${SUBJECT}`)],
+  ];
+  for (const [what, msg] of cases) {
+    const { desk, inputs } = makeDesk({ config: makeConfig(RESIDENCE), reply: "[[confidence:99]] I would have spoken." });
+    const handled = await desk.handle(msg);
+    assert.equal(handled.uninvited, undefined, what);
+    assert.equal(inputs.length, 0, what);
+  }
+  // Without residents, nothing changes: no look, no call.
+  const plain = makeDesk({ reply: "[[confidence:99]] I would have spoken." });
+  assert.equal((await plain.desk.handle(message(SUBJECT))).uninvited, undefined);
+  assert.equal(plain.inputs.length, 0);
+  // Only the channels where residents listen.
+  const elsewhere = makeDesk({ config: makeConfig({ salon: { enabled: true, residents: ["sun-tzu"], residence: { channels: ["C0PUBLIC000"] } } }) });
+  assert.equal((await elsewhere.desk.handle(message(SUBJECT))).uninvited, undefined);
+  // And never in front of another organisation.
+  const shared = makeDesk({ config: makeConfig(RESIDENCE), slack: { conversations: { [CHANNEL]: { is_ext_shared: true } } }, reply: "[[confidence:99]] Here I am." });
+  assert.equal((await (await shared.desk.handle(message(SUBJECT))).uninvited)?.outcome.action, "ignored");
+  assert.equal(shared.posts().length, 0);
+});
+
+test("residents take turns, and the caps hold: readings per day, looks per hour, a budget that is whole", async () => {
+  const { desk, posts, inputs } = makeDesk({ config: makeConfig(RESIDENCE), reply: "[[confidence:95]] A reading." });
+  const who: (string | undefined)[] = [];
+  for (let i = 0; i < 4; i++) who.push((await (await desk.handle(message(SUBJECT))).uninvited)?.guest);
+  assert.deepEqual(who, ["sun-tzu", "gandhi", undefined, undefined], "two uninvited readings a day, each resident in turn");
+  assert.equal(posts().length, 2);
+  assert.equal(inputs.length, 2, "once the day's readings are given, no message is shown at all");
+
+  const looks = makeDesk({ config: makeConfig({ salon: { enabled: true, residents: ["sun-tzu"], residence: { maxLooksPerHour: 3 } } }), reply: "[[silent]]" });
+  for (let i = 0; i < 5; i++) await (await looks.desk.handle(message(SUBJECT))).uninvited;
+  assert.equal(looks.inputs.length, 3, "three looks an hour, whatever arrives");
+
+  const worn = makeDesk({ config: makeConfig({ ...RESIDENCE, budget: { dailyUsd: 10, addressedOnlyAt: 0.5 } }), spent: 6, reply: "[[confidence:99]] A reading." });
+  assert.equal((await worn.desk.handle(message(SUBJECT))).uninvited, undefined, "past the point where the agent only answers when addressed, no resident comes");
+  assert.equal(worn.inputs.length, 0);
+});
+
+test("in listen mode an uninvited reading is drafted, not posted; an invitation still works as before", async () => {
+  const { desk, posts } = makeDesk({ config: makeConfig({ ...RESIDENCE, behavior: { mode: "listen" } }), reply: "[[confidence:95]] A reading." });
+  assert.equal((await (await desk.handle(message(SUBJECT))).uninvited)?.outcome.action, "drafted");
+  assert.equal(posts().length, 0);
+
+  const live = makeDesk({ config: makeConfig(RESIDENCE), reply: "Know the ground." });
+  const handled = await live.desk.handle(message("Qu'en dirait Sun Tzu ?"));
+  assert.equal(handled.claimed, true);
+  assert.equal(handled.uninvited, undefined);
+  assert.doesNotMatch(String(live.posts()[0]?.text), /In residence/);
+});
+
+test("who may sit in residence: three guests at most, among those let in, and never a living author", () => {
+  assert.deepEqual(loadResidents(makeConfig(RESIDENCE), GUESTS).map((g) => g.slug), ["sun-tzu", "gandhi"]);
+  assert.deepEqual(loadResidents(makeConfig({ salon: { enabled: false, residents: ["sun-tzu"] } }), GUESTS), []);
+  assert.throws(() => loadResidents(makeConfig({ salon: { enabled: true, residents: ["personne"] } }), GUESTS), /no guest called "personne"/);
+  assert.throws(() => loadResidents(makeConfig({ salon: { enabled: true, residents: ["david-lisnard"] } }), GUESTS), /is alive/);
+  const closed = makeConfig({ salon: { enabled: true, only: ["nietzsche"], residents: ["sun-tzu"] } });
+  assert.throws(() => loadResidents(closed, loadGuests(closed)), /among the guests let in/);
+  assert.throws(() => makeConfig({ salon: { enabled: true, residents: ["sun-tzu", "gandhi", "nietzsche", "la-fontaine"] } }));
+  // A guest who is not in residence is told nothing about it.
+  assert.doesNotMatch(buildGuestSystemPrompt(makeConfig(RESIDENCE), guest("nietzsche")), /in residence/);
+  assert.match(buildGuestSystemPrompt(makeConfig(RESIDENCE), guest("gandhi")), /You are also in residence here/);
 });

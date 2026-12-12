@@ -15,6 +15,7 @@ import { createAgentRunner } from "./agent.js";
 import { APPROVE_ACTION, Approvals, DECLINE_ACTION } from "./approvals.js";
 import { Budget } from "./budget.js";
 import { loadConfig, loadDotEnv, loadEnv } from "./config.js";
+import { Courrier, emptyBook, type CourrierBook } from "./courrier.js";
 import { claimed, Debate, type Debater } from "./debate.js";
 import { buildPersonaIdentity, enforceOpinionOnly, isCalledByName, PersonaAgent, sharesFounderName } from "./founder.js";
 import { DailyCap } from "./humanize.js";
@@ -174,6 +175,9 @@ async function main(): Promise<void> {
     }
   }
 
+  // Optional: le courrier, the agent's private letters to the people who asked for them.
+  const courrierBook = config.behavior.courrier ? new JsonStore<CourrierBook>(path.join(env.dataDir, "courrier.json"), emptyBook) : undefined;
+
   const teammate = new Teammate({
     config,
     slack: app.client,
@@ -187,6 +191,7 @@ async function main(): Promise<void> {
       allowSharedChannels: config.behavior.allowSharedChannels,
     }),
     memory: new Memory(new JsonStore<Note[]>(path.join(env.dataDir, "notes.json"), () => [])),
+    courrier: courrierBook,
     budget,
     approvals,
     threads: new JsonStore<string[]>(path.join(env.dataDir, "threads.json"), () => []),
@@ -240,6 +245,24 @@ async function main(): Promise<void> {
         })
       : undefined;
 
+  const courrier = courrierBook
+    ? new Courrier({
+        config,
+        runAgent,
+        budget,
+        daily,
+        book: courrierBook,
+        dm: async (user, text) => {
+          const opened = await app.client.conversations.open({ users: user });
+          if (opened.channel?.id) await app.client.chat.postMessage({ channel: opened.channel.id, text, unfurl_links: false, unfurl_media: false });
+        },
+        post: async (channel, text) => {
+          await app.client.chat.postMessage({ channel, text, unfurl_links: false, unfurl_media: false });
+        },
+        userName: async (user) => (await dir.user(user)).name,
+      })
+    : undefined;
+
   // A request for a debate ("débattez-en") is taken by the debate; an invitation is taken by the
   // guest; a message for a shadow is taken by the shadow; everything else goes to the agent.
   // Messages written by bots, the other agent included, start nothing in any of them.
@@ -254,6 +277,8 @@ async function main(): Promise<void> {
     if (debate && claimed(await debate.onMessage(msg))) return;
     if (salon && (await salon.handle(msg)).claimed) return;
     if (desk && (await desk.handle(msg)).claimed) return;
+    // "stop", from someone who receives the agent's letters, is obeyed by the code before any model reads it.
+    if (courrier && agent === teammate && (await courrier.handle(msg)).claimed) return;
     await agent.handle(msg);
   };
 
@@ -346,6 +371,11 @@ async function main(): Promise<void> {
       },
     });
     const tick = (): void => void yearly.tick().catch((error: unknown) => console.error(error instanceof Error ? error.message : error));
+    tick();
+    setInterval(tick, 60 * 60_000).unref();
+  }
+  if (courrier) {
+    const tick = (): void => void courrier.tick().catch((error: unknown) => console.error(error instanceof Error ? error.message : error));
     tick();
     setInterval(tick, 60 * 60_000).unref();
   }

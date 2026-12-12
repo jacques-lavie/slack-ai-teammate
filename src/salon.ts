@@ -119,8 +119,11 @@ const named = (name: string): RegExp => new RegExp(`(?<![a-z0-9])${escapeRegExp(
 
 export interface Invitation {
   guest: Guest;
-  /** invited: an invitation in so many words. called: "Nietzsche IA", or the name at the head of the message. */
-  how: "invited" | "called";
+  /**
+   * invited: an invitation in so many words. called: "Nietzsche IA", or the name at the head of the message.
+   * uninvited: nobody asked; the guest is in residence and a message has just opened a subject.
+   */
+  how: "invited" | "called" | "uninvited";
 }
 
 /**
@@ -213,6 +216,23 @@ const COMPOSITE_MANNER: Record<Guest["family"], (name: string) => string> = {
 const bullets = (items: readonly string[]): string => items.map((item) => `- ${item.trim()}`).join("\n");
 
 /** The line every message of a guest opens with. The code writes it; the model cannot leave it out. */
+/**
+ * The guests in residence: the ones the config keeps at the table all year, who may speak
+ * without being invited. Each must be among the guests let in, and none may be a living author:
+ * a living person can be read on a subject someone raises, nobody is installed in their name.
+ */
+export function loadResidents(config: Config, guests: readonly Guest[]): Guest[] {
+  if (!config.salon?.enabled) return [];
+  return config.salon.residents.map((slug) => {
+    const guest = guests.find((g) => g.slug === slug);
+    if (!guest) throw new SalonError(`salon.residents: no guest called "${slug}" among the guests let in. See them all: npm run salon -- list`);
+    if (guest.living) {
+      throw new SalonError(`salon.residents: ${guest.full} is alive. A living author can be invited on a subject; nobody sits in residence in their name.`);
+    }
+    return guest;
+  });
+}
+
 export function guestSignature(config: Config, guest: Guest): string {
   const m = config.messages;
   const template = guest.living
@@ -356,6 +376,17 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       "If, on reading the message, nobody actually asked for your reading (the name is a street, a hotel, a ship, a figure of " +
         "speech), reply with exactly [[silent]] and nothing else.",
       "When another guest was invited with you, answer the subject first; you may take up one point of theirs, courteously, once.",
+      ...(config.salon?.residents.includes(guest.slug)
+        ? [
+            'You are also in residence here: the team keeps you at the table all year. A turn may then reach you as "uninvited": ' +
+              "nobody called you, a message has just opened a subject. Most of the time you reply with exactly [[silent]]: a " +
+              "practical message, a piece of news, a thank-you, a matter between two people, a subject your card has nothing " +
+              "particular to say about. You speak only when the subject is squarely the kind of question your card is about and " +
+              "your reading would change how the team looks at it. Then start with [[confidence:N]], where N from 0 to 100 is how " +
+              "sure you are of that, write two to four sentences, and end on the question you leave to the team. The line above " +
+              "your reply already says that nobody called you: do not apologise for coming.",
+          ]
+        : []),
     ].join("\n"),
     [
       "# Form",
@@ -432,6 +463,11 @@ export interface SalonHandled {
   /** True when a guest took the message: the main agent then leaves it alone. */
   claimed: boolean;
   outcomes?: { guest: string; outcome: Outcome }[];
+  /**
+   * Set when a guest in residence is looking at a message nobody claimed. The agent gets the
+   * message meanwhile: this is not awaited, and it never rejects.
+   */
+  uninvited?: Promise<{ guest: string; outcome: Outcome }>;
 }
 
 const HANDLED_SUBTYPES = new Set([undefined, "file_share", "thread_broadcast"]);
@@ -443,8 +479,13 @@ export class SalonDesk {
   private readonly queues = new Map<string, Promise<unknown>>();
   private readonly perThread = new RateCap(24 * 60 * 60_000);
   private readonly systems = new Map<string, string>();
+  private readonly residents: Guest[];
+  private readonly looks = new RateCap(60 * 60_000);
+  private rota = 0;
 
-  constructor(private readonly deps: SalonDeps) {}
+  constructor(private readonly deps: SalonDeps) {
+    this.residents = loadResidents(deps.config, deps.guests);
+  }
 
   private get settings(): Salon {
     return this.deps.config.salon!;
@@ -499,7 +540,9 @@ export class SalonDesk {
     const invitations = findInvitations(msg.text, guests, this.settings.maxGuestsPerMessage, this.settings.defaultGuest);
     if (invitations.length === 0) {
       this.remember(key, false);
-      return NOT_CLAIMED;
+      // Nobody is invited: the agent gets the message. A guest in residence may look at it, on the side.
+      const uninvited = this.lookIn(msg);
+      return uninvited ? { claimed: false, uninvited } : NOT_CLAIMED;
     }
     // Claimed before the model is asked, so that the twin event does not reach the main agent meanwhile.
     this.remember(key, true);
@@ -602,14 +645,7 @@ export class SalonDesk {
     if (parsed.silent) return { action: "silent", reason: "the guest judged that nobody had invited it" };
     if (result.stopReason === "refusal" || !parsed.text) return { action: "silent", reason: "nothing to say" };
 
-    // A reading, never a decision: verdicts are taken out, and so is every mention, whatever the model wrote.
-    const guarded = enforceOpinionOnly(
-      parsed.text
-        .replace(/<!(?:channel|here|everyone)(?:\|[^>]*)?>/g, "")
-        .replace(/<@[^>]+>/g, "")
-        .trim(),
-    );
-    const body = clampReply(toSlackMrkdwn(redactSecrets(guarded.text || config.messages.opinionOnly)), this.settings.maxReplyChars);
+    const body = this.body(parsed.text);
     const reply = `${guestSignature(config, guest)}\n${body}`;
 
     if (config.behavior.mode !== "on") {
@@ -622,6 +658,95 @@ export class SalonDesk {
     this.perThread.hit(capKey);
     ctx.justSaid.push({ name: guestLabel(guest), text: body });
     return { action: "replied", text: reply };
+  }
+
+  /** A reading, never a decision: verdicts are taken out, and so is every mention, whatever the model wrote. */
+  private body(text: string): string {
+    const guarded = enforceOpinionOnly(
+      text
+        .replace(/<!(?:channel|here|everyone)(?:\|[^>]*)?>/g, "")
+        .replace(/<@[^>]+>/g, "")
+        .trim(),
+    );
+    return clampReply(toSlackMrkdwn(redactSecrets(guarded.text || this.deps.config.messages.opinionOnly)), this.settings.maxReplyChars);
+  }
+
+  /**
+   * The door for a guest in residence, and most messages do not pass it: only one that opens a
+   * subject, in a public channel where residents listen, long enough to be about something, while
+   * the budget is whole and the day's and the hour's caps are not reached. One resident looks at
+   * it, each in turn. Everything here is free; what follows is one call to the model.
+   */
+  private lookIn(msg: IncomingMessage): Promise<{ guest: string; outcome: Outcome }> | undefined {
+    const { budget, daily } = this.deps;
+    const rules = this.settings.residence;
+    if (this.residents.length === 0) return undefined;
+    if (msg.channelType !== "channel" || (msg.threadTs && msg.threadTs !== msg.ts)) return undefined;
+    if (!rules.channels.includes("*") && !rules.channels.includes(msg.channel)) return undefined;
+    // A message addressed to the agent is the agent's.
+    if (msg.text.includes(`<@${this.deps.botUserId}>`) || msg.text.trim().length < rules.minChars) return undefined;
+    if (budget.state() !== "ok") return undefined;
+    if (daily.count("salon-uninvited") >= rules.maxPerDay || daily.count("salon") >= this.settings.maxPerDay) return undefined;
+    if (this.looks.count("all") >= rules.maxLooksPerHour) return undefined;
+    this.looks.hit("all");
+    const guest = this.residents[this.rota++ % this.residents.length]!;
+    return this.uninvited(msg, guest)
+      .catch((error: unknown): Outcome => ({ action: "error", error: error instanceof Error ? error.message : String(error) }))
+      .then((outcome) => {
+        this.log("salon", {
+          guest: guest.slug,
+          channel: msg.channel,
+          ts: msg.ts,
+          how: "uninvited",
+          action: outcome.action,
+          ...("reason" in outcome ? { reason: outcome.reason } : {}),
+          ...("error" in outcome ? { error: outcome.error } : {}),
+          ...(this.deps.logContent && "text" in outcome ? { text: outcome.text } : {}),
+        });
+        return { guest: guest.slug, outcome };
+      });
+  }
+
+  /** A guest in residence reads one message and, nearly always, lets it pass. */
+  private async uninvited(msg: IncomingMessage, guest: Guest): Promise<Outcome> {
+    const { config, dir, budget, daily } = this.deps;
+    const rules = this.settings.residence;
+    const conversation = await dir.conversation(msg.channel);
+    if (conversation.type !== "public_channel") return { action: "ignored", reason: "not a public channel" };
+    if (conversation.isExtShared && !this.settings.allowSharedChannels) return { action: "ignored", reason: "channel shared with another organisation" };
+    const key = threadKey(msg.channel, msg.ts);
+    return this.inOrder(key, async () => {
+      const turn = buildGuestTurn(config, {
+        now: this.now(),
+        how: "uninvited",
+        conversation,
+        requester: await dir.user(msg.user!),
+        alsoInvited: [],
+        thread: [],
+        message: msg.text.trim(),
+      });
+      const result = await this.deps.runAgent({ config, system: this.system(guest), content: [{ type: "text", text: redactSecrets(turn) }], toolbox: NO_TOOLS });
+      budget.record(costUsd(result.usage, config.model.pricing));
+
+      const parsed = parseDecision(result.text);
+      if (parsed.silent || result.stopReason === "refusal" || !parsed.text) return { action: "silent", reason: "the guest in residence let the message pass" };
+      if ((parsed.confidence ?? 0) < rules.minConfidence) return { action: "silent", reason: `not sure enough to come uninvited (${parsed.confidence ?? 0})` };
+      // The caps are read again: another message may have used them while the model was thinking.
+      if (daily.count("salon-uninvited") >= rules.maxPerDay || daily.count("salon") >= this.settings.maxPerDay) {
+        return { action: "ignored", reason: "daily cap on uninvited readings" };
+      }
+
+      const reply = `${guestSignature(config, guest)}\n${config.messages.salonUninvited}\n${this.body(parsed.text)}`;
+      if (config.behavior.mode !== "on") {
+        this.draft({ guest: guest.slug, channel: msg.channel, ts: msg.ts, how: "uninvited", reply });
+        return { action: "drafted", text: reply };
+      }
+      await this.post({ channel: msg.channel, thread_ts: msg.ts, text: reply }, guest);
+      daily.hit("salon");
+      daily.hit("salon-uninvited");
+      this.perThread.hit(`${guest.slug}:${key}`);
+      return { action: "replied", text: reply };
+    });
   }
 
   /** Post under the guest's own name. Without the optional scope, the line that opens the message still names it. */

@@ -7,7 +7,7 @@
 
 **la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
 
-Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; dix-neuf agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 203 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; vingt agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 203 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
@@ -43,7 +43,7 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
-- **Dix-neuf agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un Outilleur qui lit vos messages, à votre demande, et vous dit quels outils vous iraient, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Vingt agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un Outilleur qui lit vos messages, à votre demande, et vous dit quels outils vous iraient, un Psychologue qui propose le questionnaire des seize types et écrit en privé à ceux qui le demandent, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
 - **Un salon de 203 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Seize auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
 - **Un chat gratuit, sans Slack.** `npm run chat` ouvre une salle dans le navigateur : les invités et les agents y sont tous, deux d'entre eux peuvent débattre entre eux, et le modèle peut tourner sur votre machine, sans clé ni facture. Voir [Le chat](#le-chat).
 - **Des plantes qui préviennent.** En prime, le script qui lit des sondes Ecowitt et écrit quand une plante a soif, avec la dose à verser. Voir [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
@@ -180,6 +180,7 @@ Dans un débat, le mot de la fin dit aussi ce que la décision change pour ceux 
 | `slack_post_message` | Poster dans un autre canal ou fil | Admins | Le demandeur confirme |
 | `slack_send_dm` | Écrire à quelqu'un ; le message dit qui l'a demandé | Admins | Le demandeur confirme |
 | `memory_search`, `memory_save`, `memory_forget` | Notes gardées d'une conversation à l'autre | Tous | Non |
+| `courrier_subscribe`, `courrier_unsubscribe` | [Le courrier](#le-courrier--un-mot-en-privé-de-temps-en-temps) : noter qu'une personne demande les mots privés de l'agent, ou les arrêter. En message privé seulement, et pour celui qui écrit, jamais pour un autre | Tous | Non |
 | `web_search`, `web_fetch` | Recherche et lecture web, exécutées par Anthropic | Tous | Non |
 | `http_get` | Lire vos propres API, sur une liste d'hôtes | Admins | Non |
 | Serveurs MCP | Agenda, CRM, base de données… | Admins par défaut | Impossible, voir plus bas |
@@ -525,7 +526,7 @@ Pour un service qui expose déjà un serveur MCP, quelques lignes dans la config
 
 ## Les agents types
 
-Dix-neuf fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
+Vingt fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
 
 | Commande | Prénom | Rôle | Prend la parole de lui-même quand… |
 |---|---|---|---|
@@ -543,13 +544,14 @@ Dix-neuf fiches prêtes à l'emploi, à embaucher en une commande. L'idée du ca
 | `romantique-pragmatique` | VivIAne | Romantique pragmatique : ce qui s'est déréglé dans la vie moderne, réparé par un outil ou une habitude | un projet ajoute des écrans le soir, ou retire la lumière du jour ou le mouvement |
 | `poete` | SylvIA | Poète : un poème par an, le premier jour du printemps | jamais, sauf le jour du poème |
 | `outilleur` | BastIAn | L'Outilleur : il lit vos messages, à votre demande, ou ce que vous lui envoyez, et conseille les outils physiques et numériques qui vous vont | quelqu'un refait à la main, encore et encore, ce qu'un outil de l'équipe ferait, ou va acheter un outil qu'elle a déjà |
+| `psychologue` | LilIAn | Le Psychologue : il propose le questionnaire des seize types, garde pour lui les quatre lettres qu'on lui confie, et écrit de temps en temps, en privé, un conseil qui va avec | un fil s'apprête à juger quelqu'un, ou à attribuer un poste, d'après un type de personnalité |
 | `comptable` | VIAnney | Comptable | un chiffre ne tombe pas juste, ou l'effet sur la trésorerie est oublié |
 | `secretaire-de-direction` | FabIAn | Secrétaire de direction | une décision est prise sans responsable ni date |
 | `designer` | LivIA | Designer | ce qui va être publié ne sera pas lisible |
 | `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
 | `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
 
-Les quatorze premiers sont les rôles signature, les cinq derniers les classiques.
+Les quinze premiers sont les rôles signature, les cinq derniers les classiques.
 
 **Une photo suffit.** CamélIA lit l'image jointe au message : où est la fenêtre, à quelle distance, où est le radiateur. Elle demande ce qu'une photo ne dit pas (l'orientation, la température l'hiver), puis propose deux ou trois plantes, chacune avec son pot et son rythme d'arrosage. Pour les garder en vie ensuite : [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
 
@@ -600,6 +602,46 @@ BastIAn part de ce qu'il observe, pas d'un catalogue. Deux façons de lui donner
 Sa réponse : ce qu'il a compté (combien de messages par jour, combien se ressemblent, à quelles heures), puis trois outils au plus, le plus utile d'abord. Pour chacun, ce qu'il remplace, ce qu'il coûte en argent et en heures d'apprentissage, et une option gratuite ou déjà payée par l'équipe quand il y en a une. Des outils numériques (abréviations de texte, lanceur, dictée, agenda, automatisations) comme des outils physiques (clavier, second écran, casque, lampe, carnet). Quand le meilleur outil est de n'en ajouter aucun, il le dit.
 
 Ce qu'il ne fait jamais : lire les messages de quelqu'un à la demande d'un autre, responsable compris ; tirer de ce qu'il lit un jugement sur la personne ; toucher une commission ; recommander un outil qui envoie les données de l'entreprise ailleurs sans le dire. La première règle est écrite dans sa fiche ; l'accès, lui, est tenu par le code, comme pour tout agent : personne n'obtient par lui ce qu'il ne pourrait pas lire lui-même.
+
+### Le Psychologue, et les seize types
+
+LilIAn propose à chacun, une fois, de passer le questionnaire des seize types. Personne n'y est obligé, et il ne relance pas. Qui le souhaite lui envoie ses quatre lettres en message privé ; à ceux qui le demandent, il écrit ensuite de temps en temps un conseil qui va avec.
+
+**Quel questionnaire ?** Il donne deux portes, et dit laquelle est laquelle :
+
+- **Le questionnaire MBTI officiel** est la référence : c'est le seul qui soit l'instrument lui-même. Il est payant, et se termine par une étape guidée où la personne confirme le type qui lui correspond ([mbtionline.com](https://www.mbtionline.com/)).
+- **16Personalities** est la porte gratuite : une douzaine de minutes, en français. Il mesure cinq traits et les rend sous la forme de quatre lettres et d'une cinquième ([16personalities.com/fr](https://www.16personalities.com/fr)).
+
+**Ce qu'un type dit, et ne dit pas.** Une préférence, pas une aptitude. La plupart des gens retrouvent les mêmes lettres d'une passation à l'autre, mais quelqu'un qui est près du milieu d'une échelle peut en changer. Le questionnaire ne prédit pas la performance, et n'a jamais été conçu pour recruter ni pour évaluer. La recherche en personnalité travaille, elle, avec cinq traits continus (les « Big Five »), dont les quatre lettres sont une image simplifiée. LilIAn le dit : il prend les seize types comme une langue pour parler du travail, pas comme une mesure.
+
+Ce qu'il ne fait jamais : demander un type dans un canal, le répéter à qui que ce soit, direction comprise ; deviner le type de quelqu'un d'après ses messages ; laisser un type servir à recruter, évaluer, promouvoir ou écarter ; jouer au thérapeute. Dans un canal, il ne nomme le type de personne.
+
+### Le courrier : un mot en privé, de temps en temps
+
+L'Outilleur et le Psychologue écrivent aussi d'eux-mêmes, en message privé, **aux seules personnes qui le leur ont demandé**. Le réglage vaut pour n'importe quel agent :
+
+```yaml
+behavior:
+  courrier:
+    brief: "Un outil, numérique ou physique, qui va avec le travail que cette personne vous a décrit."
+    everyDays: 21          # entre deux mots à la même personne
+    maxPerDay: 5           # tout le monde confondu
+    invitation:            # postée une seule fois
+      channel: "#general"
+      text: "Racontez-moi en message privé comment vous travaillez, et demandez-moi de vous écrire de temps en temps."
+```
+
+- **On le demande soi-même.** « Écris-moi de temps en temps », en message privé. L'agent note ce que la personne lui a dit d'elle (son travail, ses quatre lettres), dans ses mots à elle. Les deux outils qui font cela n'existent qu'en message privé, et n'agissent que pour celui qui écrit : personne n'abonne quelqu'un d'autre, un responsable pas plus qu'un collègue.
+- **Un mot ne s'écrit qu'avec ce que la personne a dit.** Pour l'écrire, l'agent n'a aucun outil : il ne lit les messages de personne, et ne parle de personne d'autre.
+- **« stop » arrête tout.** Le mot seul, en message privé (« arrête » et « désabonne-moi » aussi). C'est le code qui obéit, avant que le modèle ait rien lu, et ce que la personne avait dit d'elle est effacé.
+- **Rare.** Un mot toutes les deux ou trois semaines par personne, cinq par jour en tout, les jours ouvrés, entre dix et dix-huit heures. La dernière ligne, écrite par le code, rappelle pourquoi on le reçoit et comment l'arrêter.
+
+Un mot de LilIAn, tel que le modèle l'a écrit à l'essai. La personne, inventée, avait dit : « Mes quatre lettres : ISFJ. Je tiens le planning de l'équipe et l'accueil des clients. Je dis oui à tout, et je finis mes propres dossiers le soir. »
+
+> **LilIAn** Une habitude à essayer cette semaine : *le oui différé*. Quand on vous demande quelque chose, répondez « Je regarde le planning et je vous redis d'ici midi » plutôt que oui sur le moment. Avant de répondre, placez la demande dans un vrai créneau, à côté de vos propres dossiers, que vous inscrivez eux aussi au planning, en journée. […] Vos lettres disent une préférence, pas un verdict : gardez l'idée si elle vous sert.\
+> _Vous recevez ce mot parce que vous me l'avez demandé. Répondez « stop » et j'arrête._
+
+Ce qui est gardé : qui a demandé, ce qu'il a dit de lui, la date du dernier mot et la première ligne des précédents, dans `data/courrier.json`, sur votre machine.
 
 ### Le Productiviste, et les mois de vie
 
@@ -692,6 +734,36 @@ Certaines figures comptent dans deux familles : 203 fiches en tout.
 - **Si l'équipe y prend goût, l'invité renvoie à l'œuvre.** À partir de sa troisième réponse dans un fil, ou dès que quelqu'un dit aimer l'échange, il termine par une ligne : l'œuvre par laquelle commencer, et pourquoi. Un livre à lire, mais aussi une musique à écouter, un tableau ou un bâtiment à aller voir, une pièce à voir jouer. Une IA à la manière d'un auteur est une porte ; la pièce, c'est l'œuvre.
 - **Une adresse pour l'écouter, jamais inventée.** Une fiche peut porter une adresse (`link`) : Rameau donne celle d'un enregistrement des *Sauvages* sur YouTube, Mozart, Chopin et Debussy celle d'une recherche sur YouTube, qui ne peut pas disparaître comme une vidéo (`ecouter("Chopin Nocturne op. 9 no. 2")`). L'invité recopie l'adresse de sa fiche telle quelle ; sans adresse sur la fiche, il n'en écrit aucune.
 
+### Les invités à demeure
+
+Un dirigeant qui aime Sun Tzu peut le garder à demeure : l'invité lit alors les canaux publics que vous lui ouvrez et, de temps en temps, donne sa lecture **sans qu'on l'appelle**. Trois invités au plus, et jamais un auteur vivant.
+
+```yaml
+salon:
+  enabled: true
+  residents: [sun-tzu, gandhi]
+  residence:
+    channels: ["*"]        # canaux publics où ils écoutent
+    maxPerDay: 2           # lectures non sollicitées par jour, tous résidents confondus
+```
+
+Deux messages d'une équipe inventée, et ce que le modèle a répondu à l'essai :
+
+> **Léa** Un concurrent vient d'ouvrir à deux rues avec des prix 20 % sous les nôtres. On hésite entre baisser nos tarifs dès lundi, ou tenir nos prix et mettre l'argent dans le service.
+>
+> **Sun Tzu IA** _Sun Tzu IA · une IA qui lit ce sujet à travers l'œuvre de Sun Tzu. Un pastiche, jamais une citation._\
+> _À demeure ici : personne n'a appelé, cet invité passe de temps en temps._\
+> Dans l'esprit de _L'Art de la guerre_ (un concurrent n'est pas un ennemi, la lecture vaut par analogie) : baisser de 20 % dès lundi, c'est aller là où l'autre est plein, et une guerre des prix se paie chaque jour sans que personne n'y gagne à la longue. Le service est peut-être le point vide, mais il faut le savoir de première main, pas le supposer. Avant lundi : que disent vos clients de ce qui les fait venir chez vous, et combien coûterait chaque mois de prix baissés ?
+
+> **Léa** Rappel : la réunion d'équipe de jeudi est décalée à 15 h, même salle.
+>
+> _(Sun Tzu n'a rien dit.)_
+
+- **Il se tait presque toujours.** Il ne regarde que le premier message d'un fil, dans un canal public, quand ce message est assez long pour porter un sujet et ne s'adresse pas à l'agent. Il ne parle que si son œuvre change vraiment la lecture ; sinon, rien n'est posté.
+- **Deux lignes écrites par le code** ouvrent chaque passage : la signature habituelle, et une seconde qui dit que personne ne l'a appelé.
+- **Peu, et à tour de rôle.** Deux passages par jour au plus, tous résidents confondus, un seul par fil, et quelques coups d'œil par heure. S'il y a plusieurs résidents, ils regardent chacun leur tour.
+- **Le reste ne change pas.** Une lecture, jamais une décision ; rien dans une conversation privée, ni dans un canal partagé avec une autre entreprise ; l'agent principal reçoit le message comme d'habitude.
+
 ### Deux penseurs par discipline
 
 Vingt-sept disciplines, deux invités pour chacune et une question à leur poser : Descartes et Nietzsche en philosophie, Poincaré et Emmy Noether en mathématiques, Marie Curie et Einstein en physique, Ada Lovelace et Turing en informatique, Rousseau et Paulo Freire en éducation… La liste est dans [`src/invites/disciplines.ts`](src/invites/disciplines.ts), et les vingt-sept débats, tels que le modèle les a tenus, dans [`examples/debats/`](examples/debats/README.md).
@@ -734,7 +806,7 @@ npm run chat
 
 Puis ouvrez `http://localhost:3210`. Dans la salle :
 
-- **Tout le monde est là.** Les 203 invités et les dix-neuf agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
+- **Tout le monde est là.** Les 203 invités et les vingt agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
 - **Nietzsche par défaut.** Dans le canal `#salon`, un message qui n'invite personne reçoit sa réponse. Dans les autres canaux, personne ne parle sans être appelé.
 - **Ils débattent entre eux.** Le bouton *Débat* prend deux participants, une question et un à quatre tours ; une liste propose les vingt-sept paires par discipline. À la fin, la question revient aux humains.
 - **Les mêmes garde-fous qu'ailleurs.** La ligne qui dit « IA » est écrite par le code, un avis n'est jamais une décision, un secret est masqué, et un plafond d'appels par jour (300 par défaut) arrête un débat oublié.
@@ -922,6 +994,8 @@ La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extra
 - Le persona et les débats n'envoient que le fil où ils se tiennent, sans fichier ni image.
 - **Le salon.** Un invité ne reçoit que le fil où on l'appelle, sans fichier ni image, et sa fiche. Les fiches sont dans le dépôt : rien n'y vient de vos données.
 - **Le chat.** Ce que vous écrivez dans la salle part vers le modèle que vous avez choisi : l'API d'Anthropic, ou votre propre machine avec un modèle local. La conversation reste dans `data/chat.json` ; une photo est envoyée au modèle et n'est pas conservée.
+- **Le courrier.** Pour écrire un mot privé, l'agent n'envoie au modèle que ce que la personne lui a dit d'elle et la première ligne de ses mots précédents. Ces lignes sont dans `data/courrier.json`, et « stop » les efface.
+- **Les invités à demeure.** Un invité à demeure reçoit le premier message d'un fil de canal public, sans fichier ni image, pour décider s'il a quelque chose à en dire.
 - Les notes, le compteur de dépense, les compteurs de débats et les brouillons restent sur votre machine, dans `data/`.
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.

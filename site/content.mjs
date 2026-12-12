@@ -51,7 +51,7 @@ export const T = {
     uses: { kicker: "Usages", h: "À quoi ça sert", p: "Quatre usages, du plus studieux au plus léger." },
     examples: {
       kicker: "Exemples",
-      h: "Six fils à lire",
+      h: "Huit fils à lire",
       p: "Chaque exemple montre un fil tel qu'il se lit dans Slack, ce qu'il faut y voir, et la commande pour l'essayer chez vous.",
       notes: "Ce qu'il faut y voir",
       try: "Pour l'essayer",
@@ -117,6 +117,26 @@ export const T = {
           links: [{ t: "Le salon dans le README : ce qu'un invité fait, et ne fait pas", path: "README.md", hash: "le-salon" }],
         },
         {
+          id: "demeure",
+          title: "Garder un penseur à demeure",
+          lede: "Vous aimez Sun Tzu, ou Gandhi ? Gardez-le à demeure : il lit les canaux publics que vous lui ouvrez et, de temps en temps, donne sa lecture sans qu'on l'appelle. Presque toujours, il se tait.",
+          channel: "general",
+          source: "Essai du 12 décembre 2026 avec le code du dépôt. L'équipe et ses messages sont inventés ; les deux lectures, et le silence, sont ceux du modèle.",
+          thread: [
+            { name: "Léa", html: "Un concurrent vient d'ouvrir à deux rues avec des prix 20 % sous les nôtres. On hésite entre baisser nos tarifs dès lundi, ou tenir nos prix et mettre l'argent dans le service. Je n'ai pas d'avis arrêté, je pose le sujet." },
+            { name: "Sun Tzu IA", ai: true, sig: "Sun Tzu IA · une IA qui lit ce sujet à travers l'œuvre de Sun Tzu. Un pastiche, jamais une citation.", html: "<i>À demeure ici : personne n'a appelé, cet invité passe de temps en temps.</i><br>Dans l'esprit de <i>L'Art de la guerre</i> (un concurrent n'est pas un ennemi, la lecture vaut par analogie) : baisser de 20 % dès lundi, c'est aller là où l'autre est plein, et une guerre des prix se paie chaque jour sans que personne n'y gagne à la longue. Le service est peut-être le point vide, mais il faut le savoir de première main, pas le supposer. Avant lundi : que disent vos clients de ce qui les fait venir chez vous, et combien coûterait chaque mois de prix baissés ?" },
+            { name: "Léa", html: "Le fournisseur de linge nous a livré en retard trois fois ce mois-ci. Une partie de l'équipe veut lui appliquer les pénalités du contrat dès maintenant, l'autre préfère lui laisser une dernière chance. Qu'est-ce qu'on fait ?" },
+            { name: "Gandhi IA", ai: true, sig: "Gandhi IA · une IA qui lit ce sujet à travers l'œuvre de Gandhi. Un pastiche, jamais une citation.", html: "<i>À demeure ici : personne n'a appelé, cet invité passe de temps en temps.</i><br>Pénalités ou dernière chance : je chercherais d'abord une troisième voie, celle qui laisse la porte ouverte. Avant de punir ou de pardonner, allez lui parler, les trois dates en main : pourquoi ces retards, et que peut-il changer qu'il soit sûr de tenir, sans perdre la face ? Les pénalités du contrat restent sur la table, dites franchement et non brandies comme une menace. Qui, chez vous, porte le poids de ces retards au quotidien, et qu'est-ce qui l'aiderait le plus : la pénalité ou cette conversation ?" },
+          ],
+          notes: [
+            "Deux lignes sont écrites par le code : la signature, et celle qui dit que personne ne l'a appelé.",
+            "Au même essai, sur un simple rappel de réunion décalée, Sun Tzu n'a rien dit. Il ne parle que si son œuvre change la lecture.",
+            "Trois invités à demeure au plus, jamais un auteur vivant, deux passages par jour en tout, un seul par fil. Une lecture, jamais une décision.",
+          ],
+          cmds: [{ cmd: "npm run salon -- show sun-tzu", note: "Affiche sa fiche. Pour le garder à demeure, une ligne dans la configuration : salon.residents: [sun-tzu]." }],
+          links: [{ t: "Les invités à demeure dans le README", path: "README.md", hash: "les-invités-à-demeure" }],
+        },
+        {
           id: "statisticien",
           title: "Demander au statisticien avant de généraliser",
           lede: "HaenlIA est l'un des agents types : docteur en statistique, il veille à la qualité des données et connaît les théories du prix. On l'appelle par son prénom.",
@@ -151,6 +171,31 @@ export const T = {
           ],
           cmds: [{ cmd: "npm run productiviste", note: "Affiche le tableau des habitudes, avec ce que chacune rend par an et sur trente ans." }],
           links: [{ t: "Le Productiviste, et les mois de vie", path: "README.md", hash: "le-productiviste-et-les-mois-de-vie" }],
+        },
+        {
+          id: "courrier",
+          title: "Recevoir un mot en privé, de temps en temps",
+          lede: "Le Psychologue propose le questionnaire des seize types ; l'Outilleur demande comment vous travaillez. À ceux qui le leur demandent, et à eux seuls, ils écrivent ensuite en privé : un conseil qui va avec le type, un outil qui va avec le travail.",
+          channel: "message privé",
+          source: "Essai du 12 décembre 2026 avec le code du dépôt. La personne est inventée ; le mot est celui du modèle, sa dernière ligne celle du code.",
+          thread: [
+            { name: "Léa", html: "Mes quatre lettres : ISFJ. Je tiens le planning de l'équipe et l'accueil des clients. Je dis oui à tout, et je finis mes propres dossiers le soir. Écris-moi de temps en temps." },
+            { name: "LilIAn", ai: true, html: "Bonjour Léa,<br><br>Une habitude à essayer cette semaine : <b>le oui différé</b>. Quand on vous demande quelque chose, répondez « Je regarde le planning et je vous redis d'ici midi » plutôt que oui sur le moment. Avant de répondre, placez la demande dans un vrai créneau, à côté de vos propres dossiers, que vous inscrivez eux aussi au planning, en journée.<br><br>Le I de vos lettres décrit souvent quelqu'un qui réfléchit mieux au calme qu'à chaud. Le F, quelqu'un qui tient à ne pas décevoir. En face à face, ce sont deux raisons de dire oui trop vite. Le J aime un plan qui tient, et ce délai vous laisse vérifier qu'il tient aussi pour vous. Un oui donné une heure plus tard reste un oui, simplement choisi.<br><br>Vos lettres disent une préférence, pas un verdict : gardez l'idée si elle vous sert.<br><i>Vous recevez ce mot parce que vous me l'avez demandé. Répondez « stop » et j'arrête.</i>" },
+          ],
+          notes: [
+            "Personne ne reçoit rien sans l'avoir demandé soi-même, en message privé. « stop » arrête tout, et efface ce qu'on avait dit de soi.",
+            "Le mot s'écrit avec ce que la personne a dit, et rien d'autre : pour l'écrire, l'agent ne lit les messages de personne.",
+            "Le type reste entre la personne et lui : jamais répété, direction comprise, jamais nommé dans un canal, jamais un critère pour évaluer qui que ce soit.",
+            "Quel questionnaire ? Le MBTI officiel, payant, est la référence ; 16Personalities est la porte gratuite, en français. Un type dit une préférence, pas une aptitude.",
+          ],
+          cmds: [
+            { cmd: "npm run archetype -- new psychologue", note: "Écrit la fiche de LilIAn, avec son invitation et le rythme de ses mots." },
+            { cmd: "npm run archetype -- new outilleur", note: "La même chose pour BastIAn, qui conseille un outil à la fois, numérique ou physique." },
+          ],
+          links: [
+            { t: "Le courrier dans le README", path: "README.md", hash: "le-courrier--un-mot-en-privé-de-temps-en-temps" },
+            { t: "Le Psychologue, et les seize types", path: "README.md", hash: "le-psychologue-et-les-seize-types" },
+          ],
         },
         {
           id: "persona",
@@ -354,7 +399,7 @@ export const T = {
     uses: { kicker: "Uses", h: "What it is for", p: "Four uses, from the most studious to the lightest." },
     examples: {
       kicker: "Examples",
-      h: "Six threads to read",
+      h: "Eight threads to read",
       p: "Each example shows a thread as it reads in Slack, what to notice in it, and the command to try it at home.",
       notes: "What to notice",
       try: "To try it",
@@ -420,6 +465,26 @@ export const T = {
           links: [{ t: "Le salon in the README: what a guest does, and does not do", path: "README.en.md", hash: "le-salon" }],
         },
         {
+          id: "demeure",
+          title: "Keep a thinker in residence",
+          lede: "You love Sun Tzu, or Gandhi? Keep him in residence: he reads the public channels you open to him and, now and then, gives his reading without being called. Almost always, he stays silent.",
+          channel: "general",
+          source: "Trial run of 12 December 2026 with the code of the repository. The team and its messages are invented; the two readings, and the silence, are the model's.",
+          thread: [
+            { name: "Lea", html: "A competitor just opened two streets away with prices 20% below ours. We are torn between cutting our rates from Monday, or holding our prices and putting the money into service. I have no settled view, I am putting the subject on the table." },
+            { name: "Sun Tzu IA", ai: true, sig: "Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation.", html: "<i>In residence here: nobody called, this guest drops in now and then.</i><br>Cutting 20% answers the newcomer on the ground they chose, where they are strongest. In the spirit of <i>The Art of War</i>, go where the other is empty, not where they are full, and count the cost of any campaign before it starts: no one gains from a long war, and a price war is one. Before Monday, separate what is known first-hand (which customers actually leave, and why) from what is only supposed. Business is not war, and the customer is the ground here, not the enemy. Where is this competitor empty, in a place where you are already full?" },
+            { name: "Lea", html: "The linen supplier delivered late three times this month. Part of the team wants to apply the contract's penalties right now, the other would rather give them one last chance. What do we do?" },
+            { name: "Gandhi IA", ai: true, sig: "Gandhi IA · an AI reading this through the works of Gandhi. A pastiche, never a quotation.", html: "<i>In residence here: nobody called, this guest drops in now and then.</i><br>Penalties or one last chance: both are decided without the supplier in the room. I would first ask them, openly, why the linen came late three times, and say plainly what the contract allows and when you will apply it. That keeps the door open without hiding the cost, and lets them mend things without being humiliated. Who is the weakest person this touches: your colleagues left short of linen, or someone at a small supplier, and which choice helps them?" },
+          ],
+          notes: [
+            "Two lines are written by the code: the signature, and the one saying that nobody called him.",
+            "In the same trial run, on a plain reminder that a meeting had moved, Sun Tzu said nothing. He speaks only if his works change the reading.",
+            "Three guests in residence at most, never a living author, two visits a day in all, one per thread. A reading, never a decision.",
+          ],
+          cmds: [{ cmd: "npm run salon -- show sun-tzu", note: "Shows his card. To keep him in residence, one line in the config: salon.residents: [sun-tzu]." }],
+          links: [{ t: "Guests in residence in the README", path: "README.en.md", hash: "guests-in-residence" }],
+        },
+        {
           id: "statisticien",
           title: "Ask the statistician before rolling it out",
           lede: "HaenlIA is one of the ready-made agents: a PhD in statistics who watches the quality of the data and knows the theories of price. You call him by his first name.",
@@ -454,6 +519,31 @@ export const T = {
           ],
           cmds: [{ cmd: "npm run productiviste", note: "Prints the table of habits, with what each returns per year and over thirty years." }],
           links: [{ t: "The Productivist, and the months of life", path: "README.en.md", hash: "the-productivist-and-the-months-of-life" }],
+        },
+        {
+          id: "courrier",
+          title: "Get a private word, now and then",
+          lede: "The Psychologist offers the sixteen-types questionnaire; the Toolsmith asks how you work. To those who ask them, and to them only, they then write in private: a piece of advice that fits the type, a tool that fits the work.",
+          channel: "direct message",
+          source: "Trial run of 12 December 2026 with the code of the repository. The person is invented; the letter is the model's, its last line the code's.",
+          thread: [
+            { name: "Léa", html: "My four letters: ISFJ. I run the team's schedule and the front desk. I say yes to everything, and I finish my own work in the evening. Write to me now and then." },
+            { name: "LilIAn", ai: true, html: "Léa,<br><br>This week, try putting your own work on the team schedule you run: two one-hour blocks, written in like any other appointment, at a quieter time for the front desk. When someone asks for something during that hour, answer as you would for a colleague who is busy: \"I'm on something until 11, I'll look at it right after.\"<br><br>Why this fits what you told me: with the F in your letters, the needs of the person in front of you tend to come first, and with the J, what is written in the plan tends to be kept. The block uses the second to give the first a limit, so your own work moves back into the day instead of the evening.<br><br>Your four letters describe a preference, not a verdict; if this habit doesn't suit you, drop it. One thing to notice on Friday: did anyone actually mind waiting an hour?<br><i>You receive this because you asked me to write to you. Reply \"stop\" and I stop.</i>" },
+          ],
+          notes: [
+            "Nobody receives anything without having asked, themselves, in a direct message. \"stop\" ends it, and deletes what they had said about themselves.",
+            "The letter is written from what the person said, and nothing else: to write it, the agent reads nobody's messages.",
+            "The type stays between the person and him: never repeated, a manager included, never named in a channel, never a ground to evaluate anyone.",
+            "Which questionnaire? The official MBTI, paid, is the reference; 16Personalities is the free door. A type says a preference, not an ability.",
+          ],
+          cmds: [
+            { cmd: "npm run archetype -- new psychologue", note: "Writes LilIAn's card, with his invitation and the pace of his letters." },
+            { cmd: "npm run archetype -- new outilleur", note: "The same for BastIAn, who advises one tool at a time, digital or physical." },
+          ],
+          links: [
+            { t: "Le courrier in the README", path: "README.en.md", hash: "le-courrier-a-private-word-now-and-then" },
+            { t: "The Psychologist, and the sixteen types", path: "README.en.md", hash: "the-psychologist-and-the-sixteen-types" },
+          ],
         },
         {
           id: "persona",

@@ -4,8 +4,10 @@ import type { WebClient } from "@slack/web-api";
 import { z } from "zod";
 import type { Approvals } from "./approvals.js";
 import type { Config, ToolPolicyOverride } from "./config.js";
+import { ABOUT_MAX, subscribe, unsubscribe, type CourrierBook } from "./courrier.js";
 import type { Memory, NoteScope } from "./memory.js";
 import { containsSecret, redactSecrets } from "./redact.js";
+import type { JsonStore } from "./store.js";
 import {
   downloadSlackFile,
   renderTranscript,
@@ -40,6 +42,8 @@ export const TOOL_DEFAULTS: Record<string, ToolPolicy> = {
   memory_search: { enabled: true, audience: "everyone", approval: "auto" },
   memory_save: { enabled: true, audience: "everyone", approval: "auto" },
   memory_forget: { enabled: true, audience: "everyone", approval: "auto" },
+  courrier_subscribe: { enabled: true, audience: "everyone", approval: "auto" },
+  courrier_unsubscribe: { enabled: true, audience: "everyone", approval: "auto" },
   http_get: { enabled: true, audience: "admins", approval: "auto" },
 };
 
@@ -65,6 +69,8 @@ export interface ToolContext {
   dir: SlackDirectory;
   visibility: Visibility;
   memory: Memory;
+  /** Le courrier: who asked for the agent's private letters. Absent when the config has none. */
+  courrier?: JsonStore<CourrierBook>;
   approvals: Approvals;
   botUserId: string;
   requester: { id: string; isAdmin: boolean };
@@ -441,6 +447,34 @@ export function buildTools(ctx: ToolContext): Toolbox {
       return json({ saved: note.id, recalled: isPublic ? "everywhere" : "only in this conversation" });
     },
   );
+
+  // Le courrier: offered only in a direct message, and only ever about the person who is writing.
+  const book = ctx.courrier;
+  if (book && config.behavior.courrier && ctx.conversation.type === "dm") {
+    add(
+      "courrier_subscribe",
+      "Note that the person you are talking with asked, in so many words, to receive your private letters, or update " +
+        "what you know of them when they tell you something new for those letters. `about`: what they told you about " +
+        "themselves that your letters must fit, in their own terms. Never anything they did not say, never anything " +
+        "about someone else. Do not call it for someone who has not asked.",
+      z.object({ about: z.string().min(3).max(ABOUT_MAX) }),
+      async ({ about }) => {
+        if (containsSecret(about)) return "Not saved: this looks like a credential.";
+        if (!ctx.live) return NOT_LIVE;
+        subscribe(book, requester.id, about, new Date());
+        return json({ subscribed: true, one_letter_at_most_every_days: config.behavior.courrier!.everyDays, to_stop: 'they reply "stop"' });
+      },
+    );
+    add(
+      "courrier_unsubscribe",
+      "Stop your private letters to the person you are talking with, and delete what they had told you about themselves.",
+      z.object({}),
+      async () => {
+        if (!ctx.live) return NOT_LIVE;
+        return unsubscribe(book, requester.id) ? "Stopped, and what they had told you is deleted." : "They were not receiving your letters.";
+      },
+    );
+  }
 
   add(
     "memory_forget",

@@ -6,6 +6,7 @@ import type { AgentRunner } from "./agent.js";
 import type { Approvals } from "./approvals.js";
 import { costUsd, type Budget } from "./budget.js";
 import type { Config } from "./config.js";
+import type { CourrierBook } from "./courrier.js";
 import type { PostedReply } from "./debate.js";
 import { clampReply, parseDecision, RateCap, toSlackMrkdwn } from "./humanize.js";
 import type { Memory } from "./memory.js";
@@ -33,6 +34,8 @@ export interface TeammateDeps {
   dir: SlackDirectory;
   visibility: Visibility;
   memory: Memory;
+  /** Le courrier: who asked for the agent's private letters. */
+  courrier?: JsonStore<CourrierBook>;
   budget: Budget;
   approvals: Approvals;
   /** Threads the agent has spoken in, as "channel:thread_ts". */
@@ -191,6 +194,7 @@ export class Teammate {
           dir,
           visibility: this.deps.visibility,
           memory: this.deps.memory,
+          courrier: this.deps.courrier,
           approvals: this.deps.approvals,
           botUserId: this.deps.botUserId,
           requester: { id: requester.id, isAdmin },

@@ -75,6 +75,16 @@ behavior:
     minConfidence: 80
     maxPerHour: 6
     maxPerThread: 5
+  # Le courrier: now and then, a private word to the people who asked for it, and to nobody
+  # else. They ask in a direct message; "stop" ends it and deletes what they had said.
+  # courrier:
+  #   brief: "One tool, digital or physical, that fits the work this person described to you."
+  #   everyDays: 14            # between two letters to the same person
+  #   maxPerDay: 5             # everyone together
+  #   hour: 10                 # from this hour, on working days, in the timezone above
+  #   invitation:              # posted once, to tell the team it exists
+  #     channel: "#general"
+  #     text: "Tell me in a direct message how you work, and ask me to write to you now and then."
 
 # ---------------------------------------------------------------- access
 access:
@@ -143,6 +153,11 @@ access:
 #   maxPerThread: 4             # per guest and per thread
 #   maxPerDay: 30
 #   allowSharedChannels: false
+#   residents: [sun-tzu]        # guests in residence: at most three, who may speak without being invited
+#   residence:
+#     channels: ["*"]           # public channels where they listen
+#     minConfidence: 60         # how sure they must be that their reading changes something
+#     maxPerDay: 2              # uninvited readings per day, all residents together
 
 # ---------------------------------------------------------------- les Shadow IA
 # An AI stand-in for a member of the team, built from their own work messages and from what

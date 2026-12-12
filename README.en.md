@@ -9,7 +9,7 @@
 
 **la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
 
-Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; nineteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; twenty ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 203 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
@@ -45,7 +45,7 @@ An invented thread, at Acme, to show what that looks like:
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
-- **Nineteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, a Toolsmith who reads your messages, at your request, and tells you which tools would suit you, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **Twenty ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, a Toolsmith who reads your messages, at your request, and tells you which tools would suit you, a Psychologist who offers the sixteen-types questionnaire and writes in private to those who ask, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
 - **A salon of 203 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Sixteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
 - **A free chat, without Slack.** `npm run chat` opens a room in the browser: every guest and every agent is there, two of them can debate between themselves, and the model can run on your own machine, with no key and no bill. See [The chat](#the-chat).
 - **Plants that say when they are thirsty.** As a bonus, the script that reads Ecowitt probes and writes when a plant needs water, with the dose to pour. See [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
@@ -182,6 +182,7 @@ In a debate, the last word also says what the decision changes for the people wh
 | `slack_post_message` | Post in another channel or thread | Admins | The requester confirms |
 | `slack_send_dm` | Message someone; the message says who asked | Admins | The requester confirms |
 | `memory_search`, `memory_save`, `memory_forget` | Notes kept from one conversation to the next | Everyone | No |
+| `courrier_subscribe`, `courrier_unsubscribe` | [Le courrier](#le-courrier-a-private-word-now-and-then): note that a person asks for the agent's private letters, or stop them. In a direct message only, and for the person who is writing, never for someone else | Everyone | No |
 | `web_search`, `web_fetch` | Web search and reading, run by Anthropic | Everyone | No |
 | `http_get` | Read your own APIs, on a list of hosts | Admins | No |
 | MCP servers | Calendar, CRM, database... | Admins by default | Not possible, see below |
@@ -528,7 +529,7 @@ For a service that already exposes an MCP server, a few lines of configuration a
 
 ## Ready-made agents
 
-Nineteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
+Twenty cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
 
 | Command | First name | Role | Speaks up on its own when… |
 |---|---|---|---|
@@ -546,13 +547,14 @@ Nineteen cards, ready to use, hired in one command. The idea behind the cast: a 
 | `romantique-pragmatique` | VivIAne | Pragmatic romantic: what has gone wrong in modern life, mended with a tool or a habit | a plan adds screens at night, or takes away daylight or movement |
 | `poete` | SylvIA | Poet: one poem a year, on the first day of spring | never, except on the day of the poem |
 | `outilleur` | BastIAn | The Toolsmith: he reads your messages, at your request, or what you send him, and advises the physical and digital tools that suit you | someone does by hand, again and again, what a tool the team has would do, or is about to buy a tool it already owns |
+| `psychologue` | LilIAn | The Psychologist: he offers the sixteen-types questionnaire, keeps to himself the four letters people give him, and now and then writes them, in private, a piece of advice that fits | a thread is about to judge someone, or to hand out a job, from a personality type |
 | `comptable` | VIAnney | Accountant | a figure does not add up, or the effect on cash is forgotten |
 | `secretaire-de-direction` | FabIAn | Executive assistant | a decision is taken without an owner or a date |
 | `designer` | LivIA | Designer | what is about to be published will not be readable |
 | `juriste` | OrIAne | Legal counsel | a commitment is being made in a thread and nobody read it as one |
 | `analyste-de-donnees` | JulIA | Data analyst | a number is wrong, or a conclusion rests on too little data |
 
-The first fourteen are the house roles, the last five the classics. The commands are in French, on purpose.
+The first fifteen are the house roles, the last five the classics. The commands are in French, on purpose.
 
 **A photo is enough.** CamélIA reads the image attached to the message: where the window is, how far, where the radiator is. She asks for what a photo cannot tell (the orientation, the temperature in winter), then proposes two or three plants, each with its pot and its watering rhythm. To keep them alive afterwards: [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
 
@@ -603,6 +605,46 @@ BastIAn starts from what he observes, not from a catalogue. Two ways to give him
 His answer: what he counted (how many messages a day, how many look alike, at what hours), then three tools at most, the most useful first. For each, what it replaces, what it costs in money and in hours to learn, and a free option, or one the team already pays for, when there is one. Digital tools (text shortcuts, a launcher, dictation, calendar, automations) as well as physical ones (keyboard, second screen, headset, lamp, notebook). When the best tool is to add none, he says so.
 
 What he never does: read someone's messages at the request of someone else, a manager included; turn what he reads into a judgment on the person; take a commission; recommend a tool that sends the company's data elsewhere without saying so. The first rule is written in his card; access itself is held by the code, as for every agent: nobody gets through him what they could not read themselves.
+
+### The Psychologist, and the sixteen types
+
+LilIAn invites everyone, once, to take the sixteen-types questionnaire. Nobody has to, and he does not ask twice. Those who wish send him their four letters in a direct message; to those who ask, he then writes now and then a piece of advice that fits.
+
+**Which questionnaire?** He gives two doors, and says which is which:
+
+- **The official MBTI questionnaire** is the reference: the only one that is the instrument itself. It is paid, and ends with a guided step where the person confirms the type that fits them ([mbtionline.com](https://www.mbtionline.com/)).
+- **16Personalities** is the free door: about twelve minutes, in many languages. It measures five traits and renders them as four letters and a fifth ([16personalities.com](https://www.16personalities.com/)).
+
+**What a type says, and does not say.** A preference, not an ability. Most people get the same letters again from one sitting to the next, but someone near the middle of a scale can change letter. The questionnaire does not predict performance, and was never built to hire or to evaluate. Personality research itself works with five continuous traits (the Big Five), of which the four letters are a simplified picture. LilIAn says so: he takes the sixteen types as a language to talk about work, not as a measurement.
+
+What he never does: ask for a type in a channel, or repeat it to anyone, a manager included; guess someone's type from their messages; let a type be used to hire, evaluate, promote or exclude; play the therapist. In a channel, he names nobody's type.
+
+### Le courrier: a private word, now and then
+
+The Toolsmith and the Psychologist also write on their own, in a direct message, **only to the people who asked them to**. The setting works for any agent:
+
+```yaml
+behavior:
+  courrier:
+    brief: "One tool, digital or physical, that fits the work this person described to you."
+    everyDays: 21          # between two letters to the same person
+    maxPerDay: 5           # everyone together
+    invitation:            # posted once
+      channel: "#general"
+      text: "Tell me in a direct message how you work, and ask me to write to you now and then."
+```
+
+- **You ask for it yourself.** "Write to me now and then", in a direct message. The agent notes what the person told it about themselves (their work, their four letters), in their own terms. The two tools that do this exist in a direct message only, and act only for the person who is writing: nobody signs up someone else, a manager no more than a colleague.
+- **A letter is written from what the person said, and nothing else.** To write it, the agent has no tool: it reads nobody's messages, and mentions nobody else.
+- **"stop" ends it.** The word alone, in a direct message ("unsubscribe" too). The code obeys, before the model has read anything, and what the person had said about themselves is deleted.
+- **Rare.** One letter every two or three weeks per person, five a day in all, on working days, between ten and six. The last line, written by the code, says why you receive it and how to stop it.
+
+A letter from LilIAn, as the model wrote it in a trial run. The person, invented, had said: "My four letters: ISFJ. I run the team's schedule and the front desk. I say yes to everything, and I finish my own work in the evening."
+
+> **LilIAn** This week, try putting your own work on the team schedule you run: two one-hour blocks, written in like any other appointment, at a quieter time for the front desk. When someone asks for something during that hour, answer as you would for a colleague who is busy: "I'm on something until 11, I'll look at it right after." […] Your four letters describe a preference, not a verdict; if this habit doesn't suit you, drop it.\
+> _You receive this because you asked me to write to you. Reply "stop" and I stop._
+
+What is kept: who asked, what they said about themselves, the date of the last letter and the first line of the earlier ones, in `data/courrier.json`, on your machine.
 
 ### The Productivist, and the months of life
 
@@ -698,6 +740,36 @@ Some figures count in two families: 203 cards in all.
 - **If the team takes a liking to a guest, the guest sends them to the work.** From its third reply in a thread, or as soon as someone says they enjoy the exchange, it ends with one line: the work to go to first, and why. A book to read, but also a piece of music to listen to, a painting or a building to go and see, a play to watch. An AI in an author's manner is a door; the room is the work.
 - **An address where to hear it, never made up.** A card may carry an address (`link`): Rameau gives that of a recording of *Les Sauvages* on YouTube, Mozart, Chopin and Debussy that of a search on YouTube, which cannot go dead the way one video can (`ecouter("Chopin Nocturne op. 9 no. 2")`). The guest copies the address of its card as it is written; with no address on the card, it writes none.
 
+### Guests in residence
+
+A leader who loves Sun Tzu can keep him in residence: the guest then reads the public channels you open to him and, now and then, gives his reading **without being called**. Three guests at most, and never a living author.
+
+```yaml
+salon:
+  enabled: true
+  residents: [sun-tzu, gandhi]
+  residence:
+    channels: ["*"]        # public channels where they listen
+    maxPerDay: 2           # unprompted readings per day, all residents together
+```
+
+Two messages from an invented team, and what the model answered in a trial run:
+
+> **Lea** A competitor just opened two streets away with prices 20% below ours. We are torn between cutting our rates from Monday, or holding our prices and putting the money into service.
+>
+> **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
+> _In residence here: nobody called, this guest drops in now and then._\
+> Cutting 20% answers the newcomer on the ground they chose, where they are strongest. In the spirit of _The Art of War_, go where the other is empty, not where they are full, and count the cost of any campaign before it starts: no one gains from a long war, and a price war is one. Before Monday, separate what is known first-hand (which customers actually leave, and why) from what is only supposed. Business is not war, and the customer is the ground here, not the enemy. Where is this competitor empty, in a place where you are already full?
+
+> **Lea** Reminder: Thursday's team meeting moves to 3 pm, same room.
+>
+> _(Sun Tzu said nothing.)_
+
+- **He is almost always silent.** He looks only at the first message of a thread, in a public channel, when that message is long enough to carry a subject and is not addressed to the agent. He speaks only if his works really change the reading; otherwise nothing is posted.
+- **Two lines written by the code** open each visit: the usual signature, and a second one saying that nobody called him.
+- **Seldom, and in turn.** Two visits a day at most, all residents together, one per thread, and a few looks an hour. With several residents, each looks in turn.
+- **The rest does not change.** A reading, never a decision; nothing in a private conversation, nor in a channel shared with another company; the main agent receives the message as usual.
+
 ### Two thinkers per discipline
 
 Twenty-seven disciplines, two guests for each and a question to put to them: Descartes and Nietzsche in philosophy, Poincaré and Emmy Noether in mathematics, Marie Curie and Einstein in physics, Ada Lovelace and Turing in computer science, Rousseau and Paulo Freire in education… The list is in [`src/invites/disciplines.ts`](src/invites/disciplines.ts), and the twenty-seven debates, as the model held them, in [`examples/debats/`](examples/debats/README.md).
@@ -740,7 +812,7 @@ npm run chat
 
 Then open `http://localhost:3210`. In the room:
 
-- **Everyone is there.** The 203 guests and the nineteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
+- **Everyone is there.** The 203 guests and the twenty ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
 - **Nietzsche by default.** In the `#salon` channel, a message that invites nobody gets his answer. In the other channels, nobody speaks without being called.
 - **They debate between themselves.** The *Debate* button takes two participants, a question and one to four rounds; a list offers the twenty-seven pairs by discipline. At the end, the question goes back to the people.
 - **The same guardrails as elsewhere.** The line that says "AI" is written by the code, an opinion is never a decision, a secret is masked, and a cap on model calls per day (300 by default) stops a debate someone forgot.
@@ -928,6 +1000,8 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 - The persona and the debates only send the thread they take place in, with no file and no image.
 - **Le salon.** A guest receives only the thread it is called in, with no file and no image, and its card. The cards are in the repository: nothing in them comes from your data.
 - **The chat.** What you write in the room goes to the model you chose: Anthropic's API, or your own machine with a local model. The conversation stays in `data/chat.json`; a photo is sent to the model and is not kept.
+- **Le courrier.** To write a private letter, the agent sends the model only what the person told it about themselves and the first line of its earlier letters. Those lines are in `data/courrier.json`, and "stop" deletes them.
+- **Guests in residence.** A guest in residence receives the first message of a thread in a public channel, with no file and no image, to decide whether it has something to say about it.
 - Notes, the spending counter, the debate counters and drafts stay on your machine, under `data/`.
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.

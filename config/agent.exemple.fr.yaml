@@ -45,6 +45,16 @@ leader:
 behavior:
   mode: listen           # off | listen (réfléchit, ne poste rien, brouillons dans data/drafts.jsonl) | on
   maxReplyChars: 900
+  # Le courrier : de temps en temps, un mot en privé à ceux qui l'ont demandé, et à personne
+  # d'autre. On le demande en message privé ; « stop » l'arrête et efface ce qu'on avait dit de soi.
+  # courrier:
+  #   brief: "Un outil, numérique ou physique, qui va avec le travail que cette personne vous a décrit."
+  #   everyDays: 14            # entre deux mots à la même personne
+  #   maxPerDay: 5             # tout le monde confondu
+  #   hour: 10                 # à partir de cette heure, les jours ouvrés
+  #   invitation:              # postée une seule fois, pour dire à l'équipe que cela existe
+  #     channel: "#general"
+  #     text: "Racontez-moi en message privé comment vous travaillez, et demandez-moi de vous écrire de temps en temps."
 
 access:
   admins: []             # ex. [U0123ABCDEF]
@@ -89,8 +99,16 @@ access:
 #   maxReplyChars: 700
 #   maxPerThread: 4             # par invité et par fil
 #   maxPerDay: 30
+#   residents: [sun-tzu]        # invités à demeure : trois au plus, qui peuvent parler sans être appelés
+#   residence:
+#     channels: ["*"]           # canaux publics où ils écoutent
+#     minConfidence: 60         # à quel point ils doivent être sûrs que leur lecture change quelque chose
+#     maxPerDay: 2              # lectures non sollicitées par jour, tous résidents confondus
 # messages:
 #   salonSignature: "_{name} IA · une IA qui lit ce sujet à travers l'œuvre de {name}. Un pastiche, jamais une citation._"
+#   salonUninvited: "_À demeure ici : personne n'a appelé, cet invité passe de temps en temps._"
+#   courrierFooter: "_Vous recevez ce mot parce que vous me l'avez demandé. Répondez « stop » et j'arrête._"
+#   courrierStopped: "C'est fait : je ne vous écrirai plus, sauf si vous me le redemandez, et ce que vous m'aviez dit de vous est effacé."
 #   salonSignatureLiving: "_{name} IA · une IA qui applique la méthode publiée de {name}, qui est en vie et n'a rien dit de tout cela._"
 #   salonSignatureFiction: "_{name} IA · une IA à la manière d'un personnage de {work}, de {author}. Fiction, sans une réplique de l'original._"
 #   salonSignatureSchool: "_{name} IA · une IA qui applique les thèses d'une école de pensée. Une lecture, pas un verdict._"

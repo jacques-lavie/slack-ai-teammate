@@ -157,6 +157,34 @@ const configSchema = z
           })
           .strict()
           .optional(),
+        /**
+         * Le courrier: now and then, a private word to the people who asked for it, in a direct
+         * message, and to nobody else. "stop" ends it. Written for the Toolsmith and the
+         * Psychologist; it works for any agent. Off unless set.
+         */
+        courrier: z
+          .object({
+            /** What each letter is. The agent writes it from this and from what the person told it about themselves. */
+            brief: z.string().min(10),
+            /** Days between two letters to the same person. */
+            everyDays: z.number().int().min(1).default(14),
+            /** Letters per day (UTC), everyone together. */
+            maxPerDay: z.number().int().min(0).default(5),
+            /** The hour (0-17) from which letters leave, on working days, in the timezone of this config. Never after 18. */
+            hour: z.number().int().min(0).max(17).default(10),
+            maxChars: z.number().int().min(200).max(3500).default(900),
+            /** Once, in one channel: how the agent tells the team it writes to those who ask. */
+            invitation: z
+              .object({
+                /** A channel ID, or "#name" for a public channel the agent is a member of. */
+                channel: z.string().min(1),
+                text: z.string().min(10),
+              })
+              .strict()
+              .optional(),
+          })
+          .strict()
+          .optional(),
       })
       .strict()
       .prefault({}),
@@ -304,6 +332,32 @@ const configSchema = z
         maxReplyChars: z.number().int().min(200).max(3500).default(700),
         /** Guests stay out of channels shared with another organisation unless this is true. */
         allowSharedChannels: z.boolean().default(false),
+        /**
+         * Guests in residence: the thinkers a leader wants at the table all year ("I read Sun Tzu:
+         * let Sun Tzu sit in"). Nobody has to invite them. Now and then, when a message opens a
+         * subject that is squarely in their work, one of them gives a short reading in the thread.
+         * Three at most, by slug, among the guests let in above. A living author is never one.
+         */
+        residents: z.array(z.string().min(1)).max(3).default([]),
+        /** How rarely a guest in residence speaks without being invited. */
+        residence: z
+          .object({
+            /** Public channels where they listen: channel IDs, or "*" for every public channel the agent is in. */
+            channels: z.array(z.union([slackChannelId, z.literal("*")])).default(["*"]),
+            /**
+             * How sure the guest must be (0-100) that its reading changes how the team looks at the subject.
+             * Guests judge themselves severely: on a subject squarely theirs they say 60 to 70.
+             */
+            minConfidence: z.number().min(0).max(100).default(60),
+            /** Uninvited readings per day (UTC), all residents together. They count in maxPerDay too. */
+            maxPerDay: z.number().int().min(0).default(2),
+            /** Messages shown to a resident per hour. Each one is a call to the model, whether or not it speaks. */
+            maxLooksPerHour: z.number().int().min(0).default(6),
+            /** Only a message that opens a subject and says enough: shorter ones are never shown. */
+            minChars: z.number().int().min(40).default(160),
+          })
+          .strict()
+          .prefault({}),
       })
       .strict()
       .optional(),
@@ -432,6 +486,12 @@ const configSchema = z
         salonSignatureComposite: guestSignature(
           "_{name} IA · an AI playing a type of character written for this project. A way of looking: not a person, not a diagnosis._",
         ),
+        /** The last line of every letter of le courrier. Written by the code, never by the model. */
+        courrierFooter: z.string().default('_You receive this because you asked me to write to you. Reply "stop" and I stop._'),
+        /** What a person reads after "stop". */
+        courrierStopped: z.string().default("Done: I will not write to you again unless you ask, and what you had told me about yourself is deleted."),
+        /** The second line of a message a guest in residence posts without having been invited. Written by the code. */
+        salonUninvited: z.string().default("_In residence here: nobody called, this guest drops in now and then._"),
         /** Le mot de la fin: what opens the last line of a debate. */
         motDeLaFin: z.string().default("To decide:"),
         /** The last line when the agent wrote none. */
