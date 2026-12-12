@@ -6,7 +6,7 @@ import { test } from "node:test";
 import type { AgentInput, AgentResult } from "../src/agent.js";
 import { Budget, emptyUsage } from "../src/budget.js";
 import type { Config } from "../src/config.js";
-import { DailyCap } from "../src/humanize.js";
+import { clampReply, DailyCap, toSlackMrkdwn } from "../src/humanize.js";
 import {
   debatDe,
   DEBATS_PAR_DISCIPLINE,
@@ -23,6 +23,7 @@ import {
   trio,
 } from "../src/invites/index.js";
 import { TEAM_PRINCIPLE } from "../src/principle.js";
+import { redactSecrets } from "../src/redact.js";
 import type { IncomingMessage } from "../src/router.js";
 import {
   buildGuestSystemPrompt,
@@ -656,7 +657,14 @@ test("a guest the team enjoys sends them to the work: a book, or a piece to list
     assert.ok(buildGuestSystemPrompt(config, g).includes(g.link ?? "missing"), slug);
   }
   // Every address on a card is a plain https one, with nothing after it that a chat would mangle.
-  for (const g of GUESTS) if (g.link) assert.match(g.link, /^https:\/\/[^\s<>|]+$/, g.slug);
+  for (const g of GUESTS) if (g.link) assert.match(g.link, /^https:\/\/[^\s<>|'()*]+$/, g.slug);
+  assert.equal(ecouter("L'après-midi (d'un faune)"), "https://www.youtube.com/results?search_query=L%27apr%C3%A8s-midi+%28d%27un+faune%29");
+  // The address goes through the same cleaning as the rest of the reply, and comes out whole.
+  for (const g of GUESTS) {
+    if (!g.link) continue;
+    const line = `Start with _this one_, **four** minutes: ${g.link}`;
+    assert.ok(clampReply(toSlackMrkdwn(redactSecrets(line)), 700).endsWith(g.link), g.slug);
+  }
   assert.match(buildGuestSystemPrompt(config, guest("tolstoi")), /The Death of Ivan Ilyich/);
   assert.match(buildGuestSystemPrompt(config, guest("tyrion")), /the books themselves/);
   const turn = buildGuestTurn(config, {

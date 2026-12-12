@@ -79,7 +79,10 @@ export interface Guest {
 /**
  * A place to listen to a piece: the address of a search on YouTube. A search cannot go dead the
  * way one video can, and it favours nobody's upload. For a recording you have checked yourself,
- * write its address in `link` instead.
+ * write its address in `link` instead. Apostrophes and brackets are encoded too, so that a chat
+ * does not stop the link in the middle of a title.
  */
 export const ecouter = (what: string): string =>
-  `https://www.youtube.com/results?search_query=${encodeURIComponent(what).replace(/%20/g, "+")}`;
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(what)
+    .replace(/%20/g, "+")
+    .replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`;
