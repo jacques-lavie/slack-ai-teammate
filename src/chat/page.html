@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>la.vie</title>
+<style>
+  :root { --bg:#faf8f4; --panel:#f1ede5; --ink:#1d1b16; --soft:#6d675c; --line:#ddd6c8; --accent:#a8402b; --mine:#fff; --guest:#2f4a6b; --agent:#3d6b45; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17161a; --panel:#1f1e23; --ink:#ece8df; --soft:#9c968a; --line:#33313a; --accent:#e0795f; --mine:#222127; --guest:#8fb1dc; --agent:#8fc79a; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; background: var(--bg); color: var(--ink); display: grid; grid-template-columns: 230px 1fr 270px; }
+  aside { background: var(--panel); overflow-y: auto; padding: 16px 12px; }
+  #left { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+  #right { border-left: 1px solid var(--line); }
+  h1 { font: 600 22px/1 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -.01em; }
+  h1 span { color: var(--accent); }
+  .slogan { color: var(--soft); font: italic 13px Georgia, serif; margin: 4px 0 0; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 14px 0 6px; font-weight: 600; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  input, select, textarea { background: var(--mine); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; font-size: 16px; }
+  textarea { resize: none; min-height: 44px; max-height: 180px; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--mine); border-radius: 8px; padding: 7px 11px; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  .chan, .who { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chan:hover, .who:hover { background: var(--line); }
+  .chan.on { background: var(--accent); color: #fff; }
+  .chan.unread { font-weight: 700; }
+  .who small { color: var(--soft); }
+  .foot { margin-top: auto; color: var(--soft); font-size: 12px; }
+  main { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  header strong { font-size: 17px; margin-right: auto; }
+  #debate { display: none; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); grid-template-columns: 1fr 1fr; }
+  #debate.open { display: grid; }
+  #debate .wide { grid-column: 1 / -1; }
+  #debate .row { display: flex; gap: 8px; }
+  #log { flex: 1; overflow-y: auto; padding: 14px 18px; }
+  .hint { color: var(--soft); max-width: 560px; margin: 28px auto; text-align: center; font-family: Georgia, serif; font-style: italic; }
+  .msg { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 7px 0; }
+  .av { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--soft); }
+  .msg.guest .av { background: var(--guest); } .msg.agent .av { background: var(--agent); } .msg.room .av { background: var(--accent); }
+  .msg.guest .name { color: var(--guest); } .msg.agent .name { color: var(--agent); }
+  .name { font-weight: 700; } .time { color: var(--soft); font-size: 12px; margin-left: 6px; }
+  .sig { color: var(--soft); font-size: 12.5px; font-style: italic; }
+  .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.room .body { color: var(--soft); font-style: italic; }
+  #typing { height: 20px; padding: 0 18px; color: var(--soft); font-size: 13px; font-style: italic; }
+  #error { color: var(--accent); padding: 0 18px; font-size: 13px; min-height: 0; }
+  form#composer { display: flex; gap: 8px; padding: 10px 18px 16px; align-items: flex-end; }
+  #chip { display: none; align-items: center; gap: 6px; font-size: 12.5px; color: var(--soft); padding: 0 18px; }
+  #chip.on { display: flex; }
+  #file { display: none; }
+  .only-small { display: none; }
+  @media (max-width: 900px) {
+    body { grid-template-columns: 1fr; }
+    aside { display: none; position: fixed; inset: 0; z-index: 5; }
+    aside.open { display: flex; flex-direction: column; }
+    .only-small { display: inline-block; }
+    #debate { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<aside id="left">
+  <div>
+    <h1>la<span>.</span>vie</h1>
+    <p class="slogan" id="slogan"></p>
+  </div>
+  <div>
+    <h2 id="t-channels"></h2>
+    <div id="channels"></div>
+    <input id="newchannel" maxlength="30" autocomplete="off">
+  </div>
+  <div>
+    <h2 id="t-you"></h2>
+    <input id="author" maxlength="40" autocomplete="off">
+  </div>
+  <button class="only-small" data-close="left" type="button">OK</button>
+  <p class="foot" id="backend"></p>
+</aside>
+
+<main>
+  <header>
+    <button class="only-small" data-open="left" type="button">#</button>
+    <strong id="title"></strong>
+    <button id="debate-toggle" type="button"></button>
+    <button class="only-small" data-open="right" type="button" id="t-guests-button"></button>
+  </header>
+  <section id="debate">
+    <select id="discipline" class="wide"></select>
+    <select id="a"></select>
+    <select id="b"></select>
+    <input id="question" class="wide" maxlength="600" autocomplete="off">
+    <div class="row wide">
+      <select id="rounds" style="width:auto"></select>
+      <button class="primary" id="debate-start" type="button"></button>
+    </div>
+  </section>
+  <div id="log"></div>
+  <div id="typing"></div>
+  <div id="error"></div>
+  <div id="chip"><span id="chipname"></span><button type="button" id="chipx">×</button></div>
+  <form id="composer">
+    <button type="button" id="attach" title="Photo">+</button>
+    <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp">
+    <textarea id="text" rows="1" maxlength="4000"></textarea>
+    <button class="primary" id="send" type="submit"></button>
+  </form>
+</main>
+
+<aside id="right">
+  <button class="only-small" data-close="right" type="button">OK</button>
+  <input id="search" autocomplete="off">
+  <div id="people"></div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+  var fr = (navigator.language || "en").toLowerCase().indexOf("fr") === 0;
+  document.documentElement.lang = fr ? "fr" : "en";
+  var T = fr ? {
+    slogan: "C'est la.vie.", channels: "Canaux", newchannel: "+ nouveau canal", you: "Vous", author: "Votre prénom", debate: "Débat", guests: "Invités",
+    search: "Chercher un invité, un agent…", send: "Envoyer", text: "Écrivez. « Invite Zeus », « Qu'en dirait Tolstoï ? », « CamélIA, voici mon bureau »…",
+    discipline: "Une discipline, deux penseurs…", question: "La question à débattre", rounds: " tour(s)", start: "Lancer le débat", typing: "On écrit…",
+    hintSalon: "Ici, quand vous n'invitez personne, c'est Nietzsche qui répond. Invitez qui vous voulez dans la colonne de droite, ou faites débattre deux invités entre eux.",
+    hint: "Personne ne répond ici sans être invité. « Invite Sun Tzu : … », « Qu'en dirait le Français type ? », « ArIAne, … ».",
+    big: "Photo trop lourde : 3,5 Mo au plus.", model: "Modèle : ", invite: function (c) { return "Invite " + c + " : "; },
+    fam: { auteurs: "Auteurs", ecoles: "Écoles de pensée", fiction: "Personnages de fiction", mbti: "Figures des seize types", pays: "Un penseur par pays", disciplines: "Savants et artistes", dieux: "Dieux grecs et romains", types: "Les seize types", nations: "Caractères nationaux", regards: "Regards", agents: "Agents" }
+  } : {
+    slogan: "C'est la.vie.", channels: "Channels", newchannel: "+ new channel", you: "You", author: "Your first name", debate: "Debate", guests: "Guests",
+    search: "Find a guest, an agent…", send: "Send", text: "Write. \"Invite Zeus\", \"What would Tolstoy say?\", \"CamélIA, here is my office\"…",
+    discipline: "One discipline, two thinkers…", question: "The question to debate", rounds: " round(s)", start: "Start the debate", typing: "Someone is writing…",
+    hintSalon: "Here, when you invite nobody, Nietzsche answers. Invite anyone from the right-hand column, or have two guests debate between themselves.",
+    hint: "Nobody answers here without an invitation. \"Invite Sun Tzu: …\", \"What would the typical Englishman say?\", \"ArIAne, …\".",
+    big: "The photo is too large: 3.5 MB at most.", model: "Model: ", invite: function (c) { return "Invite " + c + ": "; },
+    fam: { auteurs: "Authors", ecoles: "Schools of thought", fiction: "Characters of fiction", mbti: "Figures of the sixteen types", pays: "One thinker per country", disciplines: "Scholars and artists", dieux: "Greek and Roman gods", types: "The sixteen types", nations: "National characters", regards: "Ways of thinking", agents: "Agents" }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt !== undefined) n.textContent = txt; return n; };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var S = { channel: store.get("la.vie.channel") || "salon", channels: [], people: [], debats: {}, pending: 0, image: null, unread: {}, seen: {} };
+
+  $("slogan").textContent = T.slogan; $("t-channels").textContent = T.channels; $("t-you").textContent = T.you;
+  $("newchannel").placeholder = T.newchannel; $("author").placeholder = T.author; $("author").value = store.get("la.vie.author") || "";
+  $("debate-toggle").textContent = T.debate; $("t-guests-button").textContent = T.guests; $("search").placeholder = T.search;
+  $("send").textContent = T.send; $("text").placeholder = T.text; $("question").placeholder = T.question; $("debate-start").textContent = T.start;
+  [1, 2, 3, 4].forEach(function (n) { var o = el("option", "", n + T.rounds); o.value = String(n); if (n === 2) o.selected = true; $("rounds").appendChild(o); });
+
+  // Text is only ever set as text: nothing a model or a person writes is read as HTML.
+  function rich(parent, text) {
+    String(text).split(/(\*[^*\n]+\*|_[^_\n]+_)/).forEach(function (part) {
+      if (/^\*[^*\n]+\*$/.test(part)) parent.appendChild(el("strong", "", part.slice(1, -1)));
+      else if (/^_[^_\n]+_$/.test(part)) parent.appendChild(el("em", "", part.slice(1, -1)));
+      else if (part) parent.appendChild(document.createTextNode(part));
+    });
+  }
+  function draw(m) {
+    if (S.seen[m.id]) return; S.seen[m.id] = true;
+    var hint = $("log").querySelector(".hint"); if (hint) hint.remove();
+    var row = el("div", "msg " + m.kind);
+    row.appendChild(el("div", "av", (m.author || "?").trim().charAt(0).toUpperCase()));
+    var box = el("div");
+    var head = el("div"); head.appendChild(el("span", "name", m.author));
+    head.appendChild(el("span", "time", new Date(m.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })));
+    box.appendChild(head);
+    if (m.signature) box.appendChild(el("div", "sig", m.signature.replace(/^_+|_+$/g, "")));
+    var body = el("div", "body"); rich(body, m.text + (m.image ? "  [photo]" : "")); box.appendChild(body);
+    row.appendChild(box); $("log").appendChild(row); $("log").scrollTop = $("log").scrollHeight;
+  }
+  function channels() {
+    $("channels").textContent = "";
+    S.channels.forEach(function (c) {
+      var b = el("button", "chan" + (c === S.channel ? " on" : "") + (S.unread[c] ? " unread" : ""), "# " + c); b.type = "button";
+      b.onclick = function () { open(c); }; $("channels").appendChild(b);
+    });
+  }
+  function people() {
+    var q = $("search").value.trim().toLowerCase(), last = "";
+    $("people").textContent = "";
+    S.people.forEach(function (p) {
+      if (q && (p.label + " " + p.call + " " + (T.fam[p.family] || "")).toLowerCase().indexOf(q) < 0) return;
+      if (p.family !== last) { $("people").appendChild(el("h2", "", T.fam[p.family] || p.family)); last = p.family; }
+      var b = el("button", "who", p.label); b.type = "button";
+      b.onclick = function () {
+        $("text").value = p.kind === "agent" ? p.call + ", " : T.invite(p.call);
+        $("right").classList.remove("open"); $("text").focus();
+      };
+      $("people").appendChild(b);
+    });
+  }
+  function selects() {
+    ["a", "b"].forEach(function (id, i) {
+      var s = $(id), group = null, last = ""; s.textContent = "";
+      S.people.forEach(function (p) {
+        if (p.family !== last) { group = el("optgroup"); group.label = T.fam[p.family] || p.family; s.appendChild(group); last = p.family; }
+        var o = el("option", "", p.label); o.value = p.id; group.appendChild(o);
+      });
+      s.value = i === 0 ? "nietzsche" : "rousseau";
+    });
+    var d = $("discipline"); d.textContent = ""; var first = el("option", "", T.discipline); first.value = ""; d.appendChild(first);
+    Object.keys(S.debats).forEach(function (k) { var o = el("option", "", fr ? S.debats[k].discipline.fr : S.debats[k].discipline.en); o.value = k; d.appendChild(o); });
+  }
+  function load() {
+    return fetch("/api/state?channel=" + encodeURIComponent(S.channel)).then(function (r) { return r.json(); }).then(function (st) {
+      S.channels = st.channels; S.people = st.participants; S.debats = st.debats;
+      if (S.channels.indexOf(S.channel) < 0) S.channel = S.channels[0];
+      $("backend").textContent = T.model + st.backend; $("title").textContent = "# " + S.channel;
+      $("log").textContent = ""; S.seen = {};
+      if (st.messages.length === 0) $("log").appendChild(el("p", "hint", S.channel === "salon" ? T.hintSalon : T.hint));
+      st.messages.forEach(draw); channels(); people();
+      if (!$("a").options.length) selects();
+    });
+  }
+  function open(c) { S.channel = c; S.unread[c] = false; store.set("la.vie.channel", c); $("left").classList.remove("open"); load(); }
+  function busy(n) { S.pending += n; $("typing").textContent = S.pending > 0 ? T.typing : ""; }
+  function post(path, body) {
+    $("error").textContent = ""; busy(1);
+    return fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) $("error").textContent = r.error || "?"; return r; })
+      .catch(function (e) { $("error").textContent = String(e && e.message || e); return { ok: false }; })
+      .then(function (r) { busy(-1); return r; });
+  }
+  function author() { var a = $("author").value.trim(); store.set("la.vie.author", a); return a; }
+
+  $("composer").onsubmit = function (e) {
+    e.preventDefault();
+    var text = $("text").value.trim(); if (!text && !S.image) return;
+    var body = { channel: S.channel, author: author(), text: text }; if (S.image) body.image = S.image;
+    $("text").value = ""; S.image = null; $("chip").classList.remove("on"); $("file").value = "";
+    post("/api/say", body);
+  };
+  $("text").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("send").click(); } };
+  $("attach").onclick = function () { $("file").click(); };
+  $("file").onchange = function () {
+    var f = $("file").files[0]; if (!f) return;
+    if (f.size > 3500000) { $("error").textContent = T.big; $("file").value = ""; return; }
+    var reader = new FileReader();
+    reader.onload = function () { S.image = String(reader.result); $("chipname").textContent = f.name; $("chip").classList.add("on"); };
+    reader.readAsDataURL(f);
+  };
+  $("chipx").onclick = function () { S.image = null; $("file").value = ""; $("chip").classList.remove("on"); };
+  $("newchannel").onkeydown = function (e) {
+    if (e.key !== "Enter") return; var name = $("newchannel").value.trim(); if (!name) return;
+    post("/api/channel", { name: name }).then(function (r) { if (r.ok) { $("newchannel").value = ""; open(r.channel); } });
+  };
+  $("search").oninput = people;
+  $("debate-toggle").onclick = function () { $("debate").classList.toggle("open"); };
+  $("discipline").onchange = function () {
+    var d = S.debats[$("discipline").value]; if (!d) return;
+    $("a").value = d.guests[0]; $("b").value = d.guests[1]; $("question").value = fr ? d.question.fr : d.question.en;
+  };
+  $("debate-start").onclick = function () {
+    var q = $("question").value.trim(); if (!q) { $("question").focus(); return; }
+    $("debate").classList.remove("open");
+    post("/api/debate", { channel: S.channel, author: author(), participants: [$("a").value, $("b").value], question: q, rounds: Number($("rounds").value) });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) { b.onclick = function () { $(b.getAttribute("data-open")).classList.add("open"); }; });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) { b.onclick = function () { $(b.getAttribute("data-close")).classList.remove("open"); }; });
+
+  load().then(function () {
+    var es = new EventSource("/api/events"), lost = false;
+    es.onmessage = function (e) {
+      var m = JSON.parse(e.data);
+      if (S.channels.indexOf(m.channel) < 0) S.channels.push(m.channel);
+      if (m.channel === S.channel) draw(m); else { S.unread[m.channel] = true; }
+      channels();
+    };
+    es.onerror = function () { lost = true; };
+    es.onopen = function () { if (lost) { lost = false; load(); } };
+  });
+})();
+</script>
+</body>
+</html>

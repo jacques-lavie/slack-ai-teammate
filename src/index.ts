@@ -1,3 +1,12 @@
+/*
+ * la.vie
+ * C'est la.vie.
+ *
+ *   J'ai fait quelque chose de tellement intelligent
+ *   Même moi je ne le comprendrai pas
+ *
+ * En hommage à G., Mishenka, Nietzsche et La Vie.
+ */
 import path from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import bolt from "@slack/bolt";
@@ -12,6 +21,7 @@ import { DailyCap } from "./humanize.js";
 import { Memory, type Note } from "./memory.js";
 import { loadPersona } from "./persona.js";
 import { loadGuests, SalonDesk } from "./salon.js";
+import { YearlyPost } from "./yearly.js";
 import { loadShadows, ShadowDesk, type HandoverItem } from "./shadow.js";
 import { buildIdentity } from "./prompt.js";
 import type { IncomingMessage, SlackFileRef } from "./router.js";
@@ -324,6 +334,21 @@ async function main(): Promise<void> {
 
   await app.start();
   await personaApp?.start();
+
+  if (config.behavior.yearly) {
+    const yearly = new YearlyPost({
+      config,
+      runAgent,
+      budget,
+      done: new JsonStore<Record<string, string>>(path.join(env.dataDir, "yearly.json"), () => ({})),
+      post: async ({ channel, text }) => {
+        await app.client.chat.postMessage({ channel, text, unfurl_links: false, unfurl_media: false });
+      },
+    });
+    const tick = (): void => void yearly.tick().catch((error: unknown) => console.error(error instanceof Error ? error.message : error));
+    tick();
+    setInterval(tick, 60 * 60_000).unref();
+  }
   console.log(
     JSON.stringify({
       at: new Date().toISOString(),

@@ -1,8 +1,13 @@
 # la.vie
 
+*C'est la.vie.*
+
+> — C'est une révolte, Sire ?\
+> — Non, c'est la révolution humaniste.
+
 **la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
 
-Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; quinze agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; et un salon de 112 invités, de Nietzsche à La Fontaine, qu'on appelle dans un fil pour lire un sujet à travers une œuvre.
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; dix-huit agents types à embaucher ; un Shadow IA qui répond pour un collègue en congé ; un salon de 201 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
@@ -36,8 +41,10 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
-- **Quinze agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
-- **Un salon de 112 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Douze auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
+- **Dix-huit agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
+- **Un salon de 201 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Quatorze auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
+- **Un chat gratuit, sans Slack.** `npm run chat` ouvre une salle dans le navigateur : les invités et les agents y sont tous, deux d'entre eux peuvent débattre entre eux, et le modèle peut tourner sur votre machine, sans clé ni facture. Voir [Le chat](#le-chat).
+- **Des plantes qui préviennent.** En prime, le script qui lit des sondes Ecowitt et écrit quand une plante a soif, avec la dose à verser. Voir [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
 - **Slack, et à l'essai Teams et Mattermost.** Les mêmes agents et les mêmes règles sur trois messageries. Voir [Teams et Mattermost](#teams-et-mattermost).
 - **Un Shadow IA par membre.** Une IA qui répond aux questions de travail adressées à un collègue en congé, à partir de ses messages professionnels et de ce qu'il a choisi de partager. Rien de privé, accord de la personne obligatoire, et c'est l'entreprise qui décide quand il peut parler. Voir [Le Shadow IA](#le-shadow-ia).
 - **Un prénom qui dit « IA ».** Tous les agents portent un prénom français avec « IA » en capitales, et un shadow signe chacun de ses messages : personne ne prend une IA pour un collègue.
@@ -516,7 +523,7 @@ Pour un service qui expose déjà un serveur MCP, quelques lignes dans la config
 
 ## Les agents types
 
-Quinze fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
+Dix-huit fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casting : une entreprise productive **et** où les gens vont bien. À côté des classiques, il y a donc les rôles qu'une petite société n'a presque jamais dans ses effectifs.
 
 | Commande | Prénom | Rôle | Prend la parole de lui-même quand… |
 |---|---|---|---|
@@ -530,13 +537,32 @@ Quinze fiches prêtes à l'emploi, à embaucher en une commande. L'idée du cast
 | `chief-sciences-humaines` | SophIA | Chief des sciences humaines | une décision suppose un comportement que la recherche contredit |
 | `productiviste` | MaximilIAn | Le Productiviste | quelqu'un dit manquer de temps pour une tâche faite surtout de frappe, de lecture ou de va-et-vient entre fenêtres |
 | `haenl1` | HaenlIA | Statisticien, docteur en statistique : qualité des données et théories du prix | une décision repose sur un chiffre que les données ne portent pas, ou un prix va être fixé sans estimation de la demande |
+| `chief-plant-officer` | CamélIA | Chief Plant Officer : une photo du lieu, et elle dit quelles plantes y vivront | on s'apprête à acheter des plantes pour un endroit où elles mourront |
+| `romantique-pragmatique` | VivIAne | Romantique pragmatique : ce qui s'est déréglé dans la vie moderne, réparé par un outil ou une habitude | un projet ajoute des écrans le soir, ou retire la lumière du jour ou le mouvement |
+| `poete` | SylvIA | Poète : un poème par an, le premier jour du printemps | jamais, sauf le jour du poème |
 | `comptable` | VIAnney | Comptable | un chiffre ne tombe pas juste, ou l'effet sur la trésorerie est oublié |
 | `secretaire-de-direction` | FabIAn | Secrétaire de direction | une décision est prise sans responsable ni date |
 | `designer` | LivIA | Designer | ce qui va être publié ne sera pas lisible |
 | `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
 | `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
 
-Les dix premiers sont les rôles signature, les cinq derniers les classiques.
+Les treize premiers sont les rôles signature, les cinq derniers les classiques.
+
+**Une photo suffit.** CamélIA lit l'image jointe au message : où est la fenêtre, à quelle distance, où est le radiateur. Elle demande ce qu'une photo ne dit pas (l'orientation, la température l'hiver), puis propose deux ou trois plantes, chacune avec son pot et son rythme d'arrosage. Pour les garder en vie ensuite : [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
+
+**La romantique pragmatique.** VivIAne cherche ce que la vie moderne a déréglé, et le répare avec ce qui tient dans une journée de travail. Les écrans qui retardent le sommeil : moins de lumière le soir, et f.lux ou Night Shift sur les ordinateurs. Des lieux où rien ne vit : des plantes, une fenêtre qui s'ouvre. Des corps faits pour marcher, assis dix heures : l'endurance est sans doute le vrai talent de l'animal humain, donc des réunions en marchant. Elle dit ce que la recherche établit et où elle est mince, et ne donne aucun conseil médical.
+
+**Un poème par an.** SylvIA ne prend jamais la parole d'elle-même, sauf un jour : le premier du printemps, elle poste un poème dans le canal que vous lui donnez, écrit dans l'oreille des plus grands poètes, sans un vers emprunté. Le réglage vaut pour n'importe quel agent :
+
+```yaml
+behavior:
+  yearly:
+    date: "03-21"        # mois-jour, dans le fuseau de la configuration
+    channel: "#general"  # un canal dont l'agent est membre, ou son identifiant
+    brief: "Le poème de l'année pour l'équipe, douze à vingt vers."
+```
+
+Un seul poème par année, même si le processus redémarre ce jour-là. En mode `listen`, il est écrit dans les journaux et n'est pas posté.
 
 ```bash
 npm run archetype -- list
@@ -614,17 +640,26 @@ D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`ex
 
 | Famille | Combien | Qui |
 |---|---|---|
-| `auteurs` | 12 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
+| `auteurs` | 14 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon, Rousseau, Tolstoï. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
 | `ecoles` | 1 | Le néodarwinien : dix-huit thèses de la synthèse moderne, de Weismann à Dawkins, et ce qu'elle ne dit pas |
 | `fiction` | 12 | Les personnages principaux de *Game of Thrones* : Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Trois figures pour chacun des seize types : `npm run salon -- mbti` |
 | `pays` | 50 | Un penseur par pays : `npm run salon -- pays` |
+| `disciplines` | 23 | Les savants et les artistes qui manquaient pour faire débattre deux penseurs par discipline : Pascal, Poincaré, Emmy Noether, Marie Curie, Lavoisier, Mendeleïev, Claude Bernard, Keynes, Durkheim, Max Weber, Marc Bloch, Montesquieu, Beccaria, Tocqueville, Saussure, Debussy, Molière, Shakespeare, Le Corbusier, Vitruve, Turing, Ada Lovelace, Humboldt |
+| `dieux` | 15 | Les dieux grecs et romains, sous leurs deux noms : Zeus (Jupiter), Héra, Athéna, Apollon, Artémis, Arès, Aphrodite, Hermès, Héphaïstos, Poséidon, Déméter, Dionysos, Hadès, Hestia, et Prométhée. Un récit, pas une croyance |
+| `types` | 16 | Les seize types en personnages : « invite l'INFP », « qu'en dirait un ESTJ ? » |
+| `nations` | 29 | Des caractères nationaux, caricatures tendres de ce qu'un pays a de meilleur : « qu'en dirait le Français type ? » |
+| `regards` | 6 | Six façons de penser : TDAH, autiste, dyslexique, haut potentiel, hypersensible, et le regard à froid. Jamais un diagnostic |
 
-Certaines figures comptent dans deux familles : 112 fiches en tout.
+Certaines figures comptent dans deux familles : 201 fiches en tout.
 
 - Un type MBTI prêté à quelqu'un qui n'a jamais passé le test est une convention de lecture, pas un fait. L'invité ne cite jamais son type.
 - Un seul nom par pays est un choix, et il se discute : changez-le, ou ajoutez le vôtre, dans [`src/invites/pays.ts`](src/invites/pays.ts).
 - Les personnages de fiction sont décrits avec nos mots, sans une réplique de l'œuvre. Ce projet n'est lié ni à George R. R. Martin ni à HBO.
+- Un dieu parle à la première personne, comme les poètes anciens l'ont raconté, et la ligne au-dessus de son message dit que c'est un récit. La voix de Zeus doit son ton aux *Mémoires de Zeus* de Maurice Druon, sans une phrase du livre.
+- Les seize types sont une grille populaire que les psychologues discutent : le personnage le dit, et ne dit jamais à quelqu'un quel est son type.
+- Un caractère national est une caricature tendre : il taquine des manières (discuter, manger, décider, être en retard), jamais la valeur d'un peuple, une religion ou une apparence, et il s'efface si le fil parle de l'origine d'une personne réelle.
+- Un regard n'est ni une personne ni un diagnostic : il ne dit jamais de quelqu'un qu'il « est » ou « a » quoi que ce soit, et ne donne aucun conseil médical. Le regard à froid sert à voir venir une manipulation, jamais à en mener une.
 
 ### Ce qu'un invité fait, et ne fait pas
 
@@ -637,6 +672,15 @@ Certaines figures comptent dans deux familles : 112 fiches en tout.
 - **Aucun outil.** Il ne lit que le fil où on l'appelle : ni fichier, ni recherche, ni mémoire.
 - **Des plafonds.** Deux invités par message, 700 caractères par réponse, quatre réponses par invité et par fil, trente par jour. Jamais dans un canal partagé avec une autre organisation.
 
+### Nietzsche par défaut, et le livre à la fin
+
+- **Quand on n'invite personne en particulier, c'est Nietzsche qui vient** : « invite quelqu'un », « qu'en dirait le salon ? ». Changez d'hôte avec `salon.defaultGuest`, ou videz le réglage pour que personne ne vienne.
+- **Si l'équipe y prend goût, l'invité renvoie au livre.** À partir de sa troisième réponse dans un fil, ou dès que quelqu'un dit aimer l'échange, il termine par une ligne : le livre à ouvrir en premier, et pourquoi. Une IA à la manière d'un auteur est une porte ; la pièce, c'est le livre.
+
+### Deux penseurs par discipline
+
+Vingt-sept disciplines, deux invités pour chacune et une question à leur poser : Descartes et Nietzsche en philosophie, Poincaré et Emmy Noether en mathématiques, Marie Curie et Einstein en physique, Ada Lovelace et Turing en informatique, Rousseau et Paulo Freire en éducation… La liste est dans [`src/invites/disciplines.ts`](src/invites/disciplines.ts), et les vingt-sept débats, tels que le modèle les a tenus, dans [`examples/debats/`](examples/debats/README.md).
+
 ### L'ouvrir
 
 Le salon est fermé tant que la configuration ne l'ouvre pas :
@@ -646,6 +690,7 @@ salon:
   enabled: true
   # families: [auteurs, ecoles]              # par défaut : toutes
   # only: [nietzsche, gandhi, la-fontaine]   # ou une liste fermée
+  # defaultGuest: nietzsche                  # qui vient quand on n'invite personne
 ```
 
 Pour essayer sans Slack :
@@ -663,6 +708,34 @@ npm run salon -- ask sun-tzu,gandhi "Faut-il baisser nos prix de 15 % ?"
 ```
 
 `ask` appelle l'API Claude et n'écrit nulle part. Les fiches sont dans [`src/invites/`](src/invites/) : ajoutez les vôtres.
+
+## Le chat
+
+Pas de Slack, pas de Teams, pas de Mattermost ? Le salon et les agents types tiennent aussi dans une salle à vous, dans le navigateur :
+
+```bash
+npm run chat
+```
+
+Puis ouvrez `http://localhost:3210`. Dans la salle :
+
+- **Tout le monde est là.** Les 201 invités et les dix-huit agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
+- **Nietzsche par défaut.** Dans le canal `#salon`, un message qui n'invite personne reçoit sa réponse. Dans les autres canaux, personne ne parle sans être appelé.
+- **Ils débattent entre eux.** Le bouton *Débat* prend deux participants, une question et un à quatre tours ; une liste propose les vingt-sept paires par discipline. À la fin, la question revient aux humains.
+- **Les mêmes garde-fous qu'ailleurs.** La ligne qui dit « IA » est écrite par le code, un avis n'est jamais une décision, un secret est masqué, et un plafond d'appels par jour (300 par défaut) arrête un débat oublié.
+
+Deux façons de faire penser la salle :
+
+| | Commande | Coût |
+|---|---|---|
+| Claude | `ANTHROPIC_API_KEY=... npm run chat` | vos jetons chez Anthropic ; les meilleures réponses, et il lit les photos |
+| Un modèle sur votre machine | `CHAT_BACKEND=local CHAT_MODEL=llama3.2 npm run chat` | rien : [Ollama](https://ollama.com), ou tout serveur au format OpenAI (`CHAT_BASE_URL`) |
+
+Le logiciel est gratuit dans les deux cas. Avec un modèle local, les invités valent ce que vaut le modèle, et une photo demande un modèle qui voit.
+
+La salle n'écoute que votre ordinateur (`127.0.0.1`), parce qu'elle n'a pas de mot de passe : qui l'atteint dépense vos jetons. `CHAT_HOST=0.0.0.0` l'ouvre à votre réseau, à vos risques. La conversation est gardée dans `data/chat.json` ; les photos ne sont pas conservées. Les autres réglages sont en tête de [`scripts/chat.ts`](scripts/chat.ts).
+
+Ce chat est une salle pour essayer et pour jouer, pas une messagerie d'équipe : ni comptes, ni fils, ni recherche. La voie Claude a été essayée en vrai ; la voie locale est testée contre un faux serveur, pas encore contre un vrai Ollama.
 
 ## Le Shadow IA
 
@@ -824,11 +897,16 @@ Donnez-leur des rôles qui ne se recouvrent pas et dites dans `whenToAsk` quand 
 
 Le persona du fondateur fait exception : il tourne dans le même processus que l'agent dont la configuration le déclare, parce que c'est ce processus qui distribue les tours d'un débat. Deux agents lancés séparément s'ignorent, comme ils ignorent tous les bots, et ne débattent pas.
 
+## En prime : des plantes qui préviennent
+
+La Chief Plant Officer choisit les plantes ; encore faut-il les arroser. [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md) contient le script qui s'en charge chez l'auteur de ce dépôt : des sondes Ecowitt dans les pots, et un mail tous les trois jours, seulement quand une plante a soif, avec la dose pour chacune. Un fichier Python, aucun service payant, et le mode d'emploi pas à pas.
+
 ## Où vont les données
 
 - Les messages adressés à l'agent, le contexte qu'il lit pour répondre et les images jointes sont envoyés à l'API d'Anthropic.
 - Le persona et les débats n'envoient que le fil où ils se tiennent, sans fichier ni image.
 - **Le salon.** Un invité ne reçoit que le fil où on l'appelle, sans fichier ni image, et sa fiche. Les fiches sont dans le dépôt : rien n'y vient de vos données.
+- **Le chat.** Ce que vous écrivez dans la salle part vers le modèle que vous avez choisi : l'API d'Anthropic, ou votre propre machine avec un modèle local. La conversation reste dans `data/chat.json` ; une photo est envoyée au modèle et n'est pas conservée.
 - Les notes, le compteur de dépense, les compteurs de débats et les brouillons restent sur votre machine, dans `data/`.
 - Les journaux ne contiennent pas le texte des messages, sauf `LOG_CONTENT=1`.
 - L'agent a pour consigne de ne rien noter sur la santé, la vie privée ou la situation professionnelle de quelqu'un, et aucun secret. Une note prise dans une conversation privée n'est rappelée que dans cette conversation.
@@ -854,6 +932,8 @@ Le persona du fondateur fait exception : il tourne dans le même processus que l
 - Un invité du salon est un pastiche tiré d'une fiche : il n'a pas le texte des œuvres sous les yeux et peut se tromper sur un passage. Vérifiez une référence avant de la reprendre.
 - L'invitation se reconnaît en français et en anglais. Dans une autre langue, appelez l'invité par son nom en tête de message.
 - Les versions Teams et Mattermost sont à l'essai : testées contre de faux serveurs, pas encore sur une vraie installation. Ni persona, ni débats, ni accords par boutons, ni fichiers sur ces plateformes.
+- Le chat intégré n'a ni comptes ni mot de passe : il est fait pour un ordinateur, pas pour être exposé sur Internet. Sa voie locale (Ollama) est testée contre un faux serveur seulement.
+- Le poème annuel demande un processus qui tourne ce jour-là : s'il est arrêté toute la journée, le poème de l'année n'est pas rattrapé.
 - Les gains du Productiviste sont des hypothèses chiffrées, pas des mesures : ils valent ce que valent les heures que vous y entrez.
 
 ## Tests

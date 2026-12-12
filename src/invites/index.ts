@@ -1,17 +1,39 @@
 import { MBTI_TYPES, type MbtiType } from "../mbti.js";
 import { fold } from "../text.js";
 import { AUTEURS } from "./auteurs.js";
+import { ROUSSEAU, TOLSTOI } from "./classiques.js";
+import { DIEUX } from "./dieux.js";
+import { DEBATS_PAR_DISCIPLINE, SAVANTS, type DebatDeDiscipline } from "./disciplines.js";
 import { ECOLES } from "./ecoles.js";
 import { FICTION } from "./fiction.js";
 import { FIGURES, MBTI_TRIOS } from "./mbti.js";
+import { NATIONS } from "./nations.js";
 import { PENSEUR_PAR_PAYS, PENSEURS } from "./pays.js";
+import { REGARDS } from "./regards.js";
+import { TYPES16 } from "./types16.js";
 import type { Guest, GuestFamily } from "./types.js";
 
 export { GUEST_FAMILIES, type Guest, type GuestFamily } from "./types.js";
-export { MBTI_TRIOS, PENSEUR_PAR_PAYS };
+export { DEBATS_PAR_DISCIPLINE, MBTI_TRIOS, PENSEUR_PAR_PAYS, type DebatDeDiscipline };
+
+/** The guest who answers when a message invites the salon without naming anyone. */
+export const DEFAULT_GUEST = "nietzsche";
 
 /** Every guest of le salon, family by family. */
-export const GUESTS: readonly Guest[] = [...AUTEURS, ...ECOLES, ...FICTION, ...FIGURES, ...PENSEURS];
+export const GUESTS: readonly Guest[] = [
+  ...AUTEURS,
+  ROUSSEAU,
+  TOLSTOI,
+  ...ECOLES,
+  ...FICTION,
+  ...FIGURES,
+  ...PENSEURS,
+  ...SAVANTS,
+  ...DIEUX,
+  ...TYPES16,
+  ...NATIONS,
+  ...REGARDS,
+];
 
 const key = (text: string): string =>
   fold(text)
@@ -44,3 +66,12 @@ export function penseurDe(country: string, guests: readonly Guest[] = GUESTS): G
 }
 
 export { MBTI_TYPES };
+
+/** The two guests paired for a discipline ("mathematiques", "Droit", "Computer science..."), and the question put to them. */
+export function debatDe(discipline: string, guests: readonly Guest[] = GUESTS): { debat: DebatDeDiscipline; pair: [Guest, Guest] } | undefined {
+  const q = key(discipline);
+  const entry = Object.entries(DEBATS_PAR_DISCIPLINE).find(([slug, d]) => [slug, d.discipline.fr, d.discipline.en].some((n) => key(n) === q));
+  if (!entry) return undefined;
+  const pair = entry[1].guests.map((slug) => guests.find((g) => g.slug === slug));
+  return pair[0] && pair[1] ? { debat: entry[1], pair: [pair[0], pair[1]] } : undefined;
+}

@@ -144,6 +144,19 @@ const configSchema = z
           })
           .strict()
           .prefault({}),
+        /** Once a year, on one date, one post in one channel: le poete on the first day of spring. Off unless set. */
+        yearly: z
+          .object({
+            /** "MM-DD", read in the timezone of this config. */
+            date: z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, "MM-DD, for example 03-21"),
+            /** A channel ID, or "#name" for a public channel the agent is a member of. */
+            channel: z.string().min(1),
+            /** What to write that day. */
+            brief: z.string().min(10),
+            maxChars: z.number().int().min(200).max(3500).default(1500),
+          })
+          .strict()
+          .optional(),
       })
       .strict()
       .prefault({}),
@@ -276,10 +289,12 @@ const configSchema = z
     salon: z
       .object({
         enabled: z.boolean().default(false),
-        /** The families let in: auteurs, ecoles, fiction, mbti, pays. Default: all of them. */
+        /** The families let in: auteurs, ecoles, fiction, mbti, pays, disciplines, dieux, types, nations, regards. Default: all of them. */
         families: z.array(z.enum(GUEST_FAMILIES)).default([...GUEST_FAMILIES]),
         /** Or only these guests, by slug. When set, `families` is ignored. */
         only: z.array(z.string().min(1)).default([]),
+        /** Who answers when a message invites the salon without naming anyone ("invite quelqu'un"). Empty: nobody. */
+        defaultGuest: z.string().default("nietzsche"),
         /** How many guests one message may invite. They answer in the order they are named. */
         maxGuestsPerMessage: z.number().int().min(1).max(3).default(2),
         /** Replies per day (UTC), all guests together. */
@@ -411,6 +426,12 @@ const configSchema = z
         ),
         /** The same, for a school of thought. */
         salonSignatureSchool: guestSignature("_{name} IA · an AI applying the theses of a school of thought. A reading, not a verdict._"),
+        /** The same, for a god of myth. */
+        salonSignatureMyth: guestSignature("_{name} IA · an AI playing a god of Greek and Roman myth, as the ancient poets told it. A story, not a belief._"),
+        /** The same, for a type of character: one of the sixteen types, a nation, a way of thinking. */
+        salonSignatureComposite: guestSignature(
+          "_{name} IA · an AI playing a type of character written for this project. A way of looking: not a person, not a diagnosis._",
+        ),
         /** Le mot de la fin: what opens the last line of a debate. */
         motDeLaFin: z.string().default("To decide:"),
         /** The last line when the agent wrote none. */

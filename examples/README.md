@@ -14,6 +14,7 @@ Read one, and you have the idea: an agent that knows the trade gives a position,
 | [`06-on-its-own.md`](06-on-its-own.md) | Bike workshops | The persona speaks up without being asked, once, then leaves the thread to the people |
 | [`07-silence.md`](07-silence.md) | Online shop | Seven moments where the persona or the debate stayed silent, and which rule decided |
 | [`08-le-salon.md`](08-le-salon.md) | Several | Guests called into a thread: two authors answering each other, a fable, a school of thought, a living author kept in the third person, a character of fiction |
+| [`debats/`](debats/README.md) | 27 disciplines | Two thinkers per discipline debate a question of today, in French and in English: Descartes and Nietzsche, Marie Curie and Einstein, Ada Lovelace and Turing… Held by the model, published unedited |
 | [`persona.example.json`](persona.example.json) | | A complete persona card, with the French fields, as `npm run distill-persona` would write it and a person would approve it |
 
 ## How to read a thread

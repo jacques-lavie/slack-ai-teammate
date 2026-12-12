@@ -18,3 +18,5 @@ data/
 *.webp
 *.log
 .DS_Store
+# Local tooling.
+.claude/

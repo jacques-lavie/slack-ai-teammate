@@ -2,7 +2,7 @@
  * Le salon: look at the guests, and try one without touching Slack.
  *
  *   npm run salon -- list                      every guest, family by family
- *   npm run salon -- list auteurs              one family: auteurs, ecoles, fiction, mbti, pays
+ *   npm run salon -- list auteurs              one family: auteurs, ecoles, fiction, mbti, pays, disciplines, dieux, types, nations, regards
  *   npm run salon -- show nietzsche            the card of a guest
  *   npm run salon -- prompt nietzsche          the system prompt built from the card, no API call
  *   npm run salon -- mbti [ENFP]               three figures for each of the sixteen types

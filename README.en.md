@@ -1,8 +1,15 @@
 # la.vie
 
+*C'est la.vie.*
+
+> — C'est une révolte, Sire ?\
+> — Non, c'est la révolution humaniste.
+>
+> *"Is it a revolt, Sire?" "No. It is the humanist revolution."*
+
 **la.vie** is a model of a team where AI agents work next to people, in their chat: each has a first name, a character, a way of writing tuned to the leader's profile, and broad access held by guardrails. This repository, `slack-ai-teammate`, is its code: for Slack first, and experimentally for Microsoft Teams and Mattermost.
 
-Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; fifteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; and a salon of 112 guests, from Nietzsche to La Fontaine, whom you call into a thread to read a subject through a body of work.
+Around the main agent, depending on what you switch on: a second agent that carries the founder's eye and debates with the first one, in front of the team, in four replies at most; eighteen ready-made agents to hire; a Shadow IA that answers for a colleague on leave; a salon of 201 guests, from Nietzsche to Zeus, whom you call into a thread to read a subject through a body of work; and, for those who have neither Slack nor Teams nor Mattermost, a chat that opens in the browser.
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
@@ -36,8 +43,10 @@ An invented thread, at Acme, to show what that looks like:
 - **Broad access.** Read channels, threads and files, search the whole workspace, look people up, keep notes, search the web, query your APIs and MCP servers, post elsewhere or message someone.
 - **Held.** Nobody gets through the agent what they could not read in Slack themselves. Every write on someone's behalf waits for a human go-ahead. A daily spending cap, a listen-only mode and silence by default are written in code, not left to the model.
 - **Empathetic by default.** Every agent reads the state of the person before it answers and fits its answer to it: the essential first for someone in a hurry, a few words for a difficulty, never a reproach for a mistake. In deeds, not in stock phrases.
-- **Fifteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
-- **A salon of 112 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Twelve authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country. A reading, never a decision. See [Le salon](#le-salon).
+- **Eighteen ready-made agents to hire.** An ergonomist with a PhD in Feng Shui and in Western ergonomics, a Chief Happiness Officer, a macroeconomist, a Chief Chaos Officer, a Productivist who counts the months of life a habit gives back, a statistician with a PhD who knows the theories of pricing, a Chief Plant Officer who chooses the plants for a place from a photo, a pragmatic romantic, a poet who writes one poem a year, an accountant, a designer… One command writes the card. See [Ready-made agents](#ready-made-agents).
+- **A salon of 201 guests.** "Invite Nietzsche", "what would Sun Tzu say?": an AI reads your subject through the works and answers under the name "Nietzsche IA". Fourteen authors on long cards, a neo-Darwinian, the main characters of *Game of Thrones*, three figures per MBTI type, one thinker per country, two thinkers per discipline, the Greek and Roman gods, the sixteen types, twenty-nine national characters, six ways of thinking. When you invite nobody in particular, Nietzsche comes. A reading, never a decision. See [Le salon](#le-salon).
+- **A free chat, without Slack.** `npm run chat` opens a room in the browser: every guest and every agent is there, two of them can debate between themselves, and the model can run on your own machine, with no key and no bill. See [The chat](#the-chat).
+- **Plants that say when they are thirsty.** As a bonus, the script that reads Ecowitt probes and writes when a plant needs water, with the dose to pour. See [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
 - **Slack, and experimentally Teams and Mattermost.** The same agents and the same rules on three chat platforms. See [Teams and Mattermost](#teams-and-mattermost).
 - **A Shadow IA for each member.** An AI that answers the work questions addressed to a colleague on leave, from their work messages and from what they chose to share. Nothing private, the person's consent is required, and the company decides when it may speak. See [Shadow IA](#shadow-ia).
 - **A first name that says "IA".** Every agent bears a French first name with "IA" in capitals, and a shadow signs each of its messages: nobody takes an AI for a colleague.
@@ -517,7 +526,7 @@ For a service that already exposes an MCP server, a few lines of configuration a
 
 ## Ready-made agents
 
-Fifteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
+Eighteen cards, ready to use, hired in one command. The idea behind the cast: a company that is productive **and** where people are well. So next to the classics sit the roles a small company almost never has on its payroll.
 
 | Command | First name | Role | Speaks up on its own when… |
 |---|---|---|---|
@@ -531,13 +540,32 @@ Fifteen cards, ready to use, hired in one command. The idea behind the cast: a c
 | `chief-sciences-humaines` | SophIA | Chief Humanities Officer | a decision assumes a behaviour that research contradicts |
 | `productiviste` | MaximilIAn | The Productivist | someone says they lack the time for a task that is mostly typing, reading or switching windows |
 | `haenl1` | HaenlIA | Statistician, PhD in statistics: data quality and pricing theory | a decision rests on a figure the data cannot support, or a price is about to be set with no estimate of demand |
+| `chief-plant-officer` | CamélIA | Chief Plant Officer: a photo of the place, and she says which plants will live there | someone is about to buy plants for a spot where they will die |
+| `romantique-pragmatique` | VivIAne | Pragmatic romantic: what has gone wrong in modern life, mended with a tool or a habit | a plan adds screens at night, or takes away daylight or movement |
+| `poete` | SylvIA | Poet: one poem a year, on the first day of spring | never, except on the day of the poem |
 | `comptable` | VIAnney | Accountant | a figure does not add up, or the effect on cash is forgotten |
 | `secretaire-de-direction` | FabIAn | Executive assistant | a decision is taken without an owner or a date |
 | `designer` | LivIA | Designer | what is about to be published will not be readable |
 | `juriste` | OrIAne | Legal counsel | a commitment is being made in a thread and nobody read it as one |
 | `analyste-de-donnees` | JulIA | Data analyst | a number is wrong, or a conclusion rests on too little data |
 
-The first ten are the house roles, the last five the classics. The commands are in French, on purpose.
+The first thirteen are the house roles, the last five the classics. The commands are in French, on purpose.
+
+**A photo is enough.** CamélIA reads the image attached to the message: where the window is, how far, where the radiator is. She asks for what a photo cannot tell (the orientation, the temperature in winter), then proposes two or three plants, each with its pot and its watering rhythm. To keep them alive afterwards: [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md).
+
+**The pragmatic romantic.** VivIAne looks for what modern life has put out of tune, and mends it with something that fits in a working day. Screens that push sleep back: less light in the evening, and f.lux or Night Shift on the computers. Places with nothing alive in them: plants, a window that opens. Bodies made to walk, seated ten hours: endurance is probably the real talent of the human animal, so walking meetings. She says what research establishes and where it is thin, and gives no medical advice.
+
+**One poem a year.** SylvIA never speaks unasked, except on one day: on the first day of spring she posts a poem in the channel you give her, written with the greatest poets in her ear and not one borrowed line. The setting works for any agent:
+
+```yaml
+behavior:
+  yearly:
+    date: "03-21"        # month-day, in the timezone of the config
+    channel: "#general"  # a channel the agent is a member of, or its ID
+    brief: "This year's poem for the team, twelve to twenty lines."
+```
+
+One poem a year, even if the process restarts on that day. In `listen` mode it is written to the logs and not posted.
 
 ```bash
 npm run archetype -- list
@@ -618,17 +646,26 @@ The whole thread, and others with a character of fiction or a school of thought,
 
 | Family | How many | Who |
 |---|---|---|
-| `auteurs` | 12 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
+| `auteurs` | 14 | Nietzsche, Gandhi, Emmanuel Todd, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoleon, Rousseau, Tolstoy. Long cards: works, theses, habits of thought, misreadings not to repeat, limits |
 | `ecoles` | 1 | The neo-Darwinian: eighteen theses of the modern synthesis, from Weismann to Dawkins, and what it does not say |
 | `fiction` | 12 | The main characters of *Game of Thrones*: Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Three figures for each of the sixteen types: `npm run salon -- mbti` |
 | `pays` | 50 | One thinker per country: `npm run salon -- pays` |
+| `disciplines` | 23 | The scholars and artists who were missing to have two thinkers debate in each discipline: Pascal, Poincaré, Emmy Noether, Marie Curie, Lavoisier, Mendeleev, Claude Bernard, Keynes, Durkheim, Max Weber, Marc Bloch, Montesquieu, Beccaria, Tocqueville, Saussure, Debussy, Molière, Shakespeare, Le Corbusier, Vitruvius, Turing, Ada Lovelace, Humboldt |
+| `dieux` | 15 | The Greek and Roman gods, under both their names: Zeus (Jupiter), Hera, Athena, Apollo, Artemis, Ares, Aphrodite, Hermes, Hephaestus, Poseidon, Demeter, Dionysus, Hades, Hestia, and Prometheus. A story, not a belief |
+| `types` | 16 | The sixteen types as characters: "invite the INFP", "what would an ESTJ say?" |
+| `nations` | 29 | National characters, affectionate caricatures of the best a country has: "what would the typical Englishman say?", « qu'en dirait le Français type ? » |
+| `regards` | 6 | Six ways of thinking: ADHD, autistic, dyslexic, gifted, highly sensitive, and the cold reading. Never a diagnosis |
 
-Some figures count in two families: 112 cards in all.
+Some figures count in two families: 201 cards in all.
 
 - An MBTI type lent to someone who never took the test is a convention of reading, not a fact. A guest never names its type.
 - One name per country is a choice, and it can be argued with: change it, or add yours, in [`src/invites/pays.ts`](src/invites/pays.ts).
 - The characters of fiction are described in our own words, with no line of the original. This project is not affiliated with George R. R. Martin or HBO.
+- A god speaks in the first person, as the ancient poets told it, and the line above the message says it is a story. The voice of Zeus owes its tone to Maurice Druon's *Les Mémoires de Zeus*, without one sentence of the book.
+- The sixteen types are a popular grid that psychologists dispute: the character says so, and never tells anyone what their type is.
+- A national character is an affectionate caricature: it teases manners (how one argues, eats, decides, is late), never a people's worth, a religion or an appearance, and it steps aside if the thread is about a real person's origin.
+- A way of thinking is neither a person nor a diagnosis: it never says of anyone that they "are" or "have" anything, and gives no medical advice. The cold reading is there to see a manipulation coming, never to carry one out.
 
 ### What a guest does, and does not do
 
@@ -641,6 +678,15 @@ Some figures count in two families: 112 cards in all.
 - **No tools.** It reads the thread it is called in, and nothing else: no file, no search, no memory.
 - **Caps.** Two guests per message, 700 characters per reply, four replies per guest and per thread, thirty a day. Never in a channel shared with another organisation.
 
+### Nietzsche by default, and the book at the end
+
+- **When you invite nobody in particular, Nietzsche comes**: "invite someone", "what would the salon say?". Change the host with `salon.defaultGuest`, or empty the setting so that nobody comes.
+- **If the team takes a liking to a guest, the guest sends them to the book.** From its third reply in a thread, or as soon as someone says they enjoy the exchange, it ends with one line: the book to open first, and why. An AI in an author's manner is a door; the room is the book.
+
+### Two thinkers per discipline
+
+Twenty-seven disciplines, two guests for each and a question to put to them: Descartes and Nietzsche in philosophy, Poincaré and Emmy Noether in mathematics, Marie Curie and Einstein in physics, Ada Lovelace and Turing in computer science, Rousseau and Paulo Freire in education… The list is in [`src/invites/disciplines.ts`](src/invites/disciplines.ts), and the twenty-seven debates, as the model held them, in [`examples/debats/`](examples/debats/README.md).
+
 ### Opening it
 
 Le salon is closed until the config opens it:
@@ -650,6 +696,7 @@ salon:
   enabled: true
   # families: [auteurs, ecoles]              # default: all of them
   # only: [nietzsche, gandhi, la-fontaine]   # or a closed list
+  # defaultGuest: nietzsche                  # who comes when nobody is named
 ```
 
 To try it without Slack:
@@ -667,6 +714,34 @@ npm run salon -- ask sun-tzu,gandhi "Should we cut our prices by 15%?"
 ```
 
 `ask` calls the Claude API and posts nowhere. The cards are in [`src/invites/`](src/invites/): add yours.
+
+## The chat
+
+No Slack, no Teams, no Mattermost? Le salon and the ready-made agents also fit in a room of your own, in the browser:
+
+```bash
+npm run chat
+```
+
+Then open `http://localhost:3210`. In the room:
+
+- **Everyone is there.** The 201 guests and the eighteen ready-made agents, in the right-hand column. One click prepares the invitation; "Invite Zeus", "What would Tolstoy say?" or "CamélIA, here is my office", with a photo, do the rest.
+- **Nietzsche by default.** In the `#salon` channel, a message that invites nobody gets his answer. In the other channels, nobody speaks without being called.
+- **They debate between themselves.** The *Debate* button takes two participants, a question and one to four rounds; a list offers the twenty-seven pairs by discipline. At the end, the question goes back to the people.
+- **The same guardrails as elsewhere.** The line that says "AI" is written by the code, an opinion is never a decision, a secret is masked, and a cap on model calls per day (300 by default) stops a debate someone forgot.
+
+Two ways to make the room think:
+
+| | Command | Cost |
+|---|---|---|
+| Claude | `ANTHROPIC_API_KEY=... npm run chat` | your tokens at Anthropic; the best answers, and it reads photos |
+| A model on your own machine | `CHAT_BACKEND=local CHAT_MODEL=llama3.2 npm run chat` | nothing: [Ollama](https://ollama.com), or any server that speaks the OpenAI format (`CHAT_BASE_URL`) |
+
+The software is free either way. With a local model the guests are as good as the model, and a photo needs a model that sees.
+
+The room listens on your computer only (`127.0.0.1`), because it has no password: whoever reaches it spends your tokens. `CHAT_HOST=0.0.0.0` opens it to your network, at your own risk. The conversation is kept in `data/chat.json`; photos are not kept. The other settings are at the top of [`scripts/chat.ts`](scripts/chat.ts).
+
+This chat is a room to try things and to play, not a team messenger: no accounts, no threads, no search. The Claude path has been tried for real; the local path is tested against a fake server, not yet against a real Ollama.
 
 ## Shadow IA
 
@@ -828,11 +903,16 @@ Give them roles that do not overlap, and say in `whenToAsk` when to go to the ot
 
 The founder persona is the exception: it runs in the same process as the agent whose config declares it, because that process is what hands out the turns of a debate. Two agents started separately ignore each other, as they ignore every bot, and do not debate.
 
+## A bonus: plants that say when they are thirsty
+
+The Chief Plant Officer chooses the plants; they still have to be watered. [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.en.md) holds the script that does it at the home of this repository's author: Ecowitt probes in the pots, and an email every three days, only when a plant is thirsty, with the dose for each. One Python file, no paid service, and step-by-step instructions.
+
 ## Where the data goes
 
 - Messages addressed to the agent, the context it reads to answer, and attached images are sent to Anthropic's API.
 - The persona and the debates only send the thread they take place in, with no file and no image.
 - **Le salon.** A guest receives only the thread it is called in, with no file and no image, and its card. The cards are in the repository: nothing in them comes from your data.
+- **The chat.** What you write in the room goes to the model you chose: Anthropic's API, or your own machine with a local model. The conversation stays in `data/chat.json`; a photo is sent to the model and is not kept.
 - Notes, the spending counter, the debate counters and drafts stay on your machine, under `data/`.
 - Logs do not contain message text unless `LOG_CONTENT=1`.
 - The agent is told to save nothing about someone's health, private life or employment situation, and no secret. A note taken in a private conversation is only recalled in that conversation.
@@ -858,6 +938,8 @@ The founder persona is the exception: it runs in the same process as the agent w
 - A guest of the salon is a pastiche drawn from a card: it does not have the text of the works in front of it and can be wrong about a passage. Check a reference before you reuse it.
 - An invitation is recognised in French and in English. In another language, call the guest by name at the head of the message.
 - The Teams and Mattermost versions are experimental: tested against fake servers, not yet on a live installation. No persona, no debates, no go-ahead by buttons and no files on these platforms.
+- The built-in chat has no accounts and no password: it is made for one computer, not to be exposed on the Internet. Its local path (Ollama) is tested against a fake server only.
+- The yearly poem needs a process that is running on that day: if it is stopped all day, that year's poem is not caught up.
 - The Productivist's gains are assumptions with figures, not measurements: they are worth what the hours you enter are worth.
 
 ## Tests

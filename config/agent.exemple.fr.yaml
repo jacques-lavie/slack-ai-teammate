@@ -94,6 +94,8 @@ access:
 #   salonSignatureLiving: "_{name} IA · une IA qui applique la méthode publiée de {name}, qui est en vie et n'a rien dit de tout cela._"
 #   salonSignatureFiction: "_{name} IA · une IA à la manière d'un personnage de {work}, de {author}. Fiction, sans une réplique de l'original._"
 #   salonSignatureSchool: "_{name} IA · une IA qui applique les thèses d'une école de pensée. Une lecture, pas un verdict._"
+#   salonSignatureMyth: "_{name} IA · une IA qui joue un dieu de la mythologie grecque et romaine, tel que les poètes anciens l'ont raconté. Un récit, pas une croyance._"
+#   salonSignatureComposite: "_{name} IA · une IA qui joue un personnage type écrit pour ce projet. Une façon de regarder : ni une personne, ni un diagnostic._"
 
 # Les débats entre agents (il faut la persona ci-dessus).
 # debate:

@@ -1,7 +1,7 @@
 {
   "name": "slack-ai-teammate",
   "version": "0.1.0",
-  "description": "la.vie: humanized AI teammates for Slack, and experimentally for Microsoft Teams and Mattermost. A first name that says IA, empathy by default, a founder persona, short debates between agents, fifteen ready-made agents to hire, a Shadow IA that stands in for a member on leave, and a salon of 112 guests from Nietzsche to La Fontaine.",
+  "description": "la.vie: humanized AI teammates for Slack, and experimentally for Microsoft Teams and Mattermost. A first name that says IA, empathy by default, a founder persona, short debates between agents, eighteen ready-made agents to hire, a Shadow IA that stands in for a member on leave, a salon of 201 guests from Nietzsche to Zeus, and a free chat in the browser for those without Slack. C'est la.vie.",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -23,6 +23,8 @@
     "archetype": "tsx scripts/archetype.ts",
     "shadow": "tsx scripts/shadow.ts",
     "salon": "tsx scripts/salon.ts",
+    "chat": "tsx scripts/chat.ts",
+    "debats": "tsx scripts/debats.ts",
     "productiviste": "tsx scripts/productiviste.ts",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"

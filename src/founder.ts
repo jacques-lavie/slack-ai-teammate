@@ -25,6 +25,9 @@ import { voicePackLines } from "./voice.js";
  * and no data, so it has nothing to leak; it gives a view and never a decision; it speaks
  * up on its own only in public channels, on a message that looks like an idea, a few times
  * a day at most.
+ *
+ *   I didn't die
+ *   I became code
  */
 
 // ---------------------------------------------------------------- called by its name

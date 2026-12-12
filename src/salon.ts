@@ -49,6 +49,11 @@ const ICONS: Record<Guest["family"], string> = {
   fiction: ":performing_arts:",
   mbti: ":jigsaw:",
   pays: ":earth_africa:",
+  disciplines: ":mortar_board:",
+  dieux: ":zap:",
+  types: ":jigsaw:",
+  nations: ":globe_with_meridians:",
+  regards: ":eyes:",
 };
 
 // ---------------------------------------------------------------- who is invited
@@ -97,6 +102,19 @@ const INVITING = new RegExp(
   "u",
 );
 
+/** An invitation that names nobody: "invite quelqu'un", "qu'en dirait le salon ?", "ask a guest", "what would the salon say?". */
+const UNNAMED = new RegExp(
+  [
+    "\\b(?:invit[a-z]*|convoqu[a-z]*|summon|bring in|call in|ask) (?:un invite|une invitee|un penseur|un auteur|le salon|a guest|a thinker|the salon)\\b",
+    // "Invite quelqu'un de la compta" and "ask someone to check" are about a colleague, not about the salon.
+    "\\b(?:invit[a-z]*|convoqu[a-z]*|summon|bring in|call in|ask) (?:quelqu un|someone|somebody)\\b(?! (?:de|d|du|des|qui|from|in|at|to|else|who|on)\\b)",
+    "\\bfai(?:s|tes|sons) (?:entrer|venir) (?:quelqu un|un invite|un penseur|un auteur)\\b",
+    "\\bqu en (?:dirai|penserai|pense|dit)[a-z]* (?:le salon|un invite|un penseur)\\b",
+    "\\bwhat would (?:a guest|the salon|a thinker) (?:say|think|do)\\b",
+  ].join("|"),
+  "u",
+);
+
 const named = (name: string): RegExp => new RegExp(`(?<![a-z0-9])${escapeRegExp(name)}(?![a-z0-9])`, "u");
 
 export interface Invitation {
@@ -113,7 +131,7 @@ export interface Invitation {
  * would... say"), the name the guest posts under ("Nietzsche IA"), or the name at the head of
  * the message followed by a comma or a colon ("Nietzsche, et si on échoue ?").
  */
-export function findInvitations(text: string, guests: readonly Guest[], max = 2): Invitation[] {
+export function findInvitations(text: string, guests: readonly Guest[], max = 2, defaultGuest?: string): Invitation[] {
   const whole = plain(text.replace(/<[@#!][^>]*>/g, " "));
   if (!whole) return [];
   const sentences = fold(text.replace(/<[@#!][^>]*>/g, " "))
@@ -144,6 +162,11 @@ export function findInvitations(text: string, guests: readonly Guest[], max = 2)
     }
     if (best) found.push({ at: best.at, invitation: { guest, how: best.how } });
   }
+  if (found.length === 0 && defaultGuest && UNNAMED.test(whole)) {
+    // "Invite quelqu'un", "qu'en dirait le salon ?": nobody is named, so the house guest answers.
+    const guest = guests.find((g) => g.slug === defaultGuest);
+    return guest ? [{ guest, how: "invited" }] : [];
+  }
   return found
     .sort((a, b) => a.at - b.at)
     .slice(0, max)
@@ -163,6 +186,30 @@ export function loadGuests(config: Config, catalogue: readonly Guest[] = GUESTS)
 
 // ---------------------------------------------------------------- what a guest is told
 
+/** How a guest that is a type, and not a person, is told to stand: the sixteen types, the nations, the ways of thinking. */
+const COMPOSITE_MANNER: Record<Guest["family"], (name: string) => string> = {
+  auteurs: () => "",
+  ecoles: () => "",
+  fiction: () => "",
+  mbti: () => "",
+  pays: () => "",
+  disciplines: () => "",
+  dieux: () => "",
+  types: (name) =>
+    `- ${name} is a type, not a person: one of sixteen in a popular grid that psychologists dispute. You write in the first ` +
+    "person, as the type at its best, blind spot included. You never tell anyone what type they are, and if someone takes the " +
+    "grid for a diagnosis you say in a clause that it is a convention.",
+  nations: (name) =>
+    `- ${name} is a caricature drawn with affection: the cliche a country tells about itself, at its best, with one small flaw ` +
+    "worn lightly. You write in the first person. You tease manners (how one argues, eats, decides, is late), never a people's " +
+    "worth, never a religion or an appearance, and never a colleague's origin: if the thread is about a real person's " +
+    "nationality, you step aside and say why.",
+  regards: (name) =>
+    `- ${name} is a way of thinking, not a person, a patient or a diagnosis. You write in the first person, strengths first, ` +
+    'the cost said plainly. You never diagnose, never suggest that anyone "is" or "has" anything, never give medical advice, ' +
+    "and you say once that people differ far more than any card.",
+};
+
 const bullets = (items: readonly string[]): string => items.map((item) => `- ${item.trim()}`).join("\n");
 
 /** The line every message of a guest opens with. The code writes it; the model cannot leave it out. */
@@ -174,7 +221,11 @@ export function guestSignature(config: Config, guest: Guest): string {
       ? m.salonSignatureFiction
       : guest.school
         ? m.salonSignatureSchool
-        : m.salonSignature;
+        : guest.myth
+          ? m.salonSignatureMyth
+          : guest.composite
+            ? m.salonSignatureComposite
+            : m.salonSignature;
   return template
     .replaceAll("{name}", guest.name)
     .replaceAll("{work}", guest.fiction?.work ?? "")
@@ -190,8 +241,20 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
     ? `${guest.full}, a character of ${guest.fiction.work} by ${guest.fiction.author}`
     : guest.school
       ? `${guest.full} (${guest.dates})`
-      : `${guest.full} (${guest.dates}, ${guest.land})`;
-  const source = guest.fiction ? "what the story shows of them" : guest.school ? "the theses of that school" : "their published work";
+      : guest.myth
+        ? `${guest.full}, a figure of Greek and Roman myth`
+        : guest.composite
+          ? guest.full
+          : `${guest.full} (${guest.dates}, ${guest.land})`;
+  const source = guest.fiction
+    ? "what the story shows of them"
+    : guest.school
+      ? "the theses of that school"
+      : guest.myth
+        ? "what the ancient poets tell of them"
+        : guest.composite
+          ? "the card below"
+          : "their published work";
 
   const manner = guest.living
     ? `- ${name} is alive. You never write as them and never say "I" in their place. You write in the third person ` +
@@ -204,8 +267,25 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       : guest.school
         ? `- ${guest.full} is a school of thought, not a person. You say "we" for the school, you name the author a thesis ` +
           "comes from, and you keep apart what the school established, what it debates, and what is only an analogy."
-        : `- You write in the first person, in ${name}'s manner: a pastiche, and the line above your message says so. ` +
+        : guest.myth
+          ? `- ${name} is a god of myth. You write in the first person, in the god's manner, as the ancient poets drew them, ` +
+            "and the line above your message says it is a story. You do not present a myth as history, you ask for no " +
+            "worship, and you say nothing about anyone's religion."
+          : guest.composite
+            ? COMPOSITE_MANNER[guest.family](name)
+            : `- You write in the first person, in ${name}'s manner: a pastiche, and the line above your message says so. ` +
           "You never claim to remember what the works and the record do not show.";
+
+  const first = guest.readFirst ?? guest.works[0]!.replace(/[:(].*$/s, "").trim();
+  const reading = guest.composite
+    ? undefined
+    : guest.fiction
+      ? `the books themselves (${guest.fiction.work}, by ${guest.fiction.author})`
+      : guest.school
+        ? "the founding book of the school, named in your card"
+        : guest.myth
+          ? `the text to open first (${guest.readFirst ?? "Hesiod's Theogony, then Ovid's Metamorphoses"})`
+          : `the one book of ${name}'s to open first (${first}), and why in a few words`;
 
   const card: string[] = [`# The card of ${guest.full}`, "The works you read from:", bullets(guest.works), "What they hold:", bullets(guest.holds)];
   card.push("How they go at a question (your moves: use one or two on the subject, never all of them):", bullets(guest.moves));
@@ -215,7 +295,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
     "Where they are contested, or blind (say it in a clause when the subject touches it, and never offer one of these as advice):",
     bullets(guest.limits),
   );
-  if (guest.mbti) {
+  if (guest.mbti && !guest.composite) {
     card.push(
       `A convention of reading, not a fact: this figure is commonly read as the type ${guest.mbti}. Nobody tested them. ` +
         "Let it colour the way you weigh things, and never name a personality type in a message.",
@@ -227,7 +307,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       `thread the way ${who} would, from ${source}. A team invites you for one subject. You give your reading, and you leave.`,
     [
       "# What you are, and what you are not",
-      guest.school
+      guest.school || guest.composite || guest.myth
         ? "- You are an AI. Nothing you write is a quotation unless you say which work it comes from."
         : `- You are an AI. You are not ${name}, and nothing you write is a quotation unless you say which work it comes from.`,
       manner,
@@ -253,6 +333,16 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       "8. Never @-mention anyone. Never write out a secret.",
     ].join("\n"),
     TEAM_PRINCIPLE,
+    ...(reading
+      ? [
+          [
+            "# When the team enjoys the conversation",
+            "Each turn tells you how many times you have already answered in this thread. From your third reply on, or as soon " +
+              `as someone says they enjoy talking with you, end with one short last line that sends them to the source: ${reading}. ` +
+              "One line, once per thread, never a list, never a sales pitch: an AI in someone's manner is a door, the book is the room.",
+          ].join("\n"),
+        ]
+      : []),
     [
       "# When to answer",
       'Each turn tells you how the message reached you: "invited" (someone asked for your reading) or "called" (someone ' +
@@ -291,6 +381,8 @@ export interface GuestTurn {
   message: string;
   /** What the guests invited before this one, by the same message, have just answered. */
   justSaid?: { name: string; text: string }[];
+  /** How many times this guest has already answered in this thread. */
+  timesAnswered?: number;
 }
 
 export function buildGuestTurn(config: Config, turn: GuestTurn): string {
@@ -301,6 +393,7 @@ export function buildGuestTurn(config: Config, turn: GuestTurn): string {
     `<conversation type="${turn.conversation.type}"${turn.conversation.name ? ` name="#${attr(turn.conversation.name)}"` : ""}/>`,
     `<requester name="${attr(turn.requester.name)}"${turn.requester.title ? ` title="${attr(turn.requester.title)}"` : ""}/>`,
   ];
+  lines.push(`<your_replies_in_this_thread>${turn.timesAnswered ?? 0}</your_replies_in_this_thread>`);
   if (turn.alsoInvited.length > 0) lines.push(`<also_invited>${turn.alsoInvited.map(attr).join(", ")}</also_invited>`);
   if (turn.thread.length > 0) lines.push("<thread>", ...turn.thread, "</thread>");
   lines.push("<new_message>", turn.message, "</new_message>");
@@ -397,7 +490,7 @@ export class SalonDesk {
     const before = this.seen.get(key);
     if (before !== undefined) return before ? { claimed: true } : NOT_CLAIMED;
 
-    const invitations = findInvitations(msg.text, guests, this.settings.maxGuestsPerMessage);
+    const invitations = findInvitations(msg.text, guests, this.settings.maxGuestsPerMessage, this.settings.defaultGuest);
     if (invitations.length === 0) {
       this.remember(key, false);
       return NOT_CLAIMED;
@@ -487,6 +580,7 @@ export class SalonDesk {
       thread: ctx.thread,
       message: ctx.text,
       justSaid: ctx.justSaid,
+      timesAnswered: this.perThread.count(capKey),
     });
     const result = await this.deps.runAgent({
       config,

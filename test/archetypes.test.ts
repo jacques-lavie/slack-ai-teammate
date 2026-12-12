@@ -19,6 +19,9 @@ const SIGNATURE = [
   "chief-sciences-humaines",
   "productiviste",
   "haenl1",
+  "chief-plant-officer",
+  "romantique-pragmatique",
+  "poete",
 ];
 const CLASSIQUES = ["comptable", "secretaire-de-direction", "designer", "juriste", "analyste-de-donnees"];
 

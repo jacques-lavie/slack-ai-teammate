@@ -7,7 +7,20 @@ import type { AgentInput, AgentResult } from "../src/agent.js";
 import { Budget, emptyUsage } from "../src/budget.js";
 import type { Config } from "../src/config.js";
 import { DailyCap } from "../src/humanize.js";
-import { findGuest, GUEST_FAMILIES, GUESTS, guestsOf, MBTI_TRIOS, MBTI_TYPES, PENSEUR_PAR_PAYS, penseurDe, trio } from "../src/invites/index.js";
+import {
+  debatDe,
+  DEBATS_PAR_DISCIPLINE,
+  DEFAULT_GUEST,
+  findGuest,
+  GUEST_FAMILIES,
+  GUESTS,
+  guestsOf,
+  MBTI_TRIOS,
+  MBTI_TYPES,
+  PENSEUR_PAR_PAYS,
+  penseurDe,
+  trio,
+} from "../src/invites/index.js";
 import { TEAM_PRINCIPLE } from "../src/principle.js";
 import type { IncomingMessage } from "../src/router.js";
 import {
@@ -64,6 +77,8 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "druon",
     "oscar-wilde",
     "napoleon",
+    "rousseau",
+    "tolstoi",
   ]);
   const n = guest("nietzsche");
   assert.ok(n.holds.length >= 12 && n.moves.length >= 6 && (n.misread?.length ?? 0) >= 6);
@@ -88,7 +103,7 @@ test("three figures for each of the sixteen types, forty-eight in all", () => {
   for (const { type, slug } of all) assert.equal(guest(slug).mbti, type, slug);
   for (const type of MBTI_TYPES) assert.equal(trio(type).length, 3);
   // A type on a card means the card sits in a trio.
-  for (const g of GUESTS.filter((x) => x.mbti)) assert.ok(MBTI_TRIOS[g.mbti!].includes(g.slug), g.slug);
+  for (const g of GUESTS.filter((x) => x.mbti && !x.composite)) assert.ok(MBTI_TRIOS[g.mbti!].includes(g.slug), g.slug);
 });
 
 test("one thinker per country, each with a card", () => {
@@ -485,4 +500,131 @@ test("a long reply is cut to the salon's length", async () => {
   await desk.handle(message("Invite Nietzsche"));
   const body = (posts()[0]?.text as string).split("\n").slice(1).join("\n");
   assert.ok(body.length <= 200, String(body.length));
+});
+
+// ---------------------------------------------------------------- the newer families
+
+test("Rousseau and Tolstoï are read in depth, and still stand for their country", () => {
+  for (const slug of ["rousseau", "tolstoi"]) {
+    const g = guest(slug);
+    assert.equal(g.family, "auteurs");
+    assert.ok(g.holds.length >= 10 && g.moves.length >= 6 && g.limits.length >= 4 && g.readFirst, slug);
+  }
+  assert.equal(penseurDe("Suisse")?.slug, "rousseau");
+  assert.equal(penseurDe("Russie")?.slug, "tolstoi");
+  assert.deepEqual(invited("What would Tolstoy say?"), ["tolstoi"]);
+  assert.deepEqual(invited("Invite Jean-Jacques Rousseau"), ["rousseau"]);
+});
+
+test("the gods answer to their Greek name and to their Roman one, as a story", () => {
+  const gods = guestsOf("dieux");
+  assert.equal(gods.length, 15);
+  for (const g of gods) assert.equal(g.myth, true, g.slug);
+  assert.deepEqual(invited("Invite Zeus"), ["zeus"]);
+  assert.deepEqual(invited("Qu'en dirait Jupiter ?"), ["zeus"]);
+  assert.deepEqual(invited("What would Minerva say?"), ["athena"]);
+  // The month and the planet invite nobody: the god of war comes by his Greek name.
+  assert.deepEqual(invited("Que penserait le client de mars ?"), []);
+  assert.deepEqual(invited("Invite Arès"), ["ares"]);
+  const config = makeConfig({ salon: { enabled: true } });
+  const zeus = buildGuestSystemPrompt(config, guest("zeus"));
+  assert.match(zeus, /a figure of Greek and Roman myth/);
+  assert.match(zeus, /You do not present a myth as history/);
+  assert.match(zeus, /Druon/);
+  assert.match(guestSignature(config, guest("zeus")), /^_Zeus IA · an AI playing a god/);
+});
+
+test("the sixteen types are characters one can invite, and they say they are a convention", () => {
+  const types = guestsOf("types");
+  assert.deepEqual(types.map((g) => g.mbti).sort(), [...MBTI_TYPES].sort());
+  for (const g of types) assert.equal(g.composite, true, g.slug);
+  assert.deepEqual(invited("Invite l'INFP sur ce sujet"), ["type-infp"]);
+  assert.deepEqual(invited("What would an ESTJ say?"), ["type-estj"]);
+  const prompt = buildGuestSystemPrompt(makeConfig({ salon: { enabled: true } }), guest("type-enfp"));
+  assert.match(prompt, /a type, not a person/);
+  assert.match(prompt, /You never tell anyone what type they are/);
+  assert.ok(!prompt.includes("When the team enjoys the conversation"));
+});
+
+test("a nation is a caricature drawn with affection, called by a name nobody says by accident", () => {
+  const nations = guestsOf("nations");
+  assert.ok(nations.length >= 29);
+  for (const g of nations) assert.ok(g.composite && g.callOnlyBy && g.callOnlyBy.length >= 3, g.slug);
+  assert.deepEqual(invited("Qu'en dirait le Français type ?"), ["nation-france"]);
+  assert.deepEqual(invited("Invite l'Italienne type"), ["nation-italie"]);
+  assert.deepEqual(invited("What would the typical Englishman say?"), ["nation-royaume-uni"]);
+  // The language is not the character.
+  assert.deepEqual(invited("Demande à Paul de répondre en français"), []);
+  assert.deepEqual(invited("Ask the Italian supplier"), []);
+  const prompt = buildGuestSystemPrompt(makeConfig({ salon: { enabled: true } }), guest("nation-france"));
+  assert.match(prompt, /a caricature drawn with affection/);
+  assert.match(prompt, /never a colleague's origin/);
+});
+
+test("a way of thinking is never a diagnosis", () => {
+  const regards = guestsOf("regards");
+  assert.equal(regards.length, 6);
+  assert.deepEqual(invited("Invite le regard TDAH"), ["regard-tdah"]);
+  assert.deepEqual(invited("What would the autistic mind say?"), ["regard-autiste"]);
+  // Talking about a condition invites nobody.
+  assert.deepEqual(invited("Que penserait le médecin du TDAH de Paul ?"), []);
+  const config = makeConfig({ salon: { enabled: true } });
+  for (const g of regards) {
+    const prompt = buildGuestSystemPrompt(config, g);
+    assert.match(prompt, /not a person, a patient or a diagnosis/, g.slug);
+    assert.match(prompt, /You never diagnose/, g.slug);
+  }
+  assert.match(guest("regard-psychopathe").limits.join(" "), /never to carry one out/);
+  assert.match(guestSignature(config, guest("regard-autiste")), /not a person, not a diagnosis/);
+});
+
+test("two thinkers for each discipline, and a question for both", () => {
+  const debats = Object.entries(DEBATS_PAR_DISCIPLINE);
+  assert.ok(debats.length >= 27);
+  for (const [slug, d] of debats) {
+    for (const g of d.guests) assert.ok(GUESTS.some((x) => x.slug === g), `${slug}: ${g}`);
+    assert.notEqual(d.guests[0], d.guests[1], slug);
+    assert.ok(d.question.fr.endsWith("?") && d.question.en.endsWith("?"), slug);
+    // The pairing can be invited in one message, in the order given.
+    const pair = d.guests.map((g) => guest(g));
+    assert.deepEqual(invited(`Invite ${pair[0]!.callOnlyBy?.[0] ?? pair[0]!.name} et ${pair[1]!.callOnlyBy?.[0] ?? pair[1]!.name} : ${d.question.fr}`), [...d.guests], slug);
+  }
+  assert.deepEqual(debatDe("Mathématiques")?.pair.map((g) => g.slug), ["poincare", "noether"]);
+  assert.equal(debatDe("computer science and artificial intelligence")?.debat.guests[1], "turing");
+  assert.equal(debatDe("alchimie"), undefined);
+});
+
+test("when nobody is named, Nietzsche answers", () => {
+  assert.equal(DEFAULT_GUEST, "nietzsche");
+  const byDefault = (text: string) => findInvitations(text, GUESTS, 2, DEFAULT_GUEST).map((i) => i.guest.slug);
+  assert.deepEqual(byDefault("Invite quelqu'un sur ce sujet"), ["nietzsche"]);
+  assert.deepEqual(byDefault("Qu'en dirait le salon ?"), ["nietzsche"]);
+  assert.deepEqual(byDefault("What would a guest say?"), ["nietzsche"]);
+  // A named guest keeps the floor, and a sentence that invites nobody still invites nobody.
+  assert.deepEqual(byDefault("Invite Balzac"), ["balzac"]);
+  assert.deepEqual(byDefault("On invite le client à déjeuner"), []);
+  assert.deepEqual(byDefault("Invite quelqu'un de la compta à la réunion"), []);
+  assert.deepEqual(byDefault("Can you ask someone to check the invoice?"), []);
+  assert.deepEqual(invited("Invite quelqu'un sur ce sujet"), []);
+  assert.equal(makeConfig({ salon: { enabled: true } }).salon?.defaultGuest, "nietzsche");
+});
+
+test("a guest the team enjoys sends them to the book", () => {
+  const config = makeConfig({ salon: { enabled: true } });
+  const nietzsche = buildGuestSystemPrompt(config, guest("nietzsche"));
+  assert.match(nietzsche, /# When the team enjoys the conversation/);
+  assert.match(nietzsche, /From your third reply on/);
+  assert.match(buildGuestSystemPrompt(config, guest("tolstoi")), /The Death of Ivan Ilyich/);
+  assert.match(buildGuestSystemPrompt(config, guest("tyrion")), /the books themselves/);
+  const turn = buildGuestTurn(config, {
+    now: new Date("2026-01-05T10:00:00Z"),
+    how: "invited",
+    conversation: { type: "public_channel", name: "general" },
+    requester: { name: "Alice" },
+    alsoInvited: [],
+    thread: [],
+    message: "Encore !",
+    timesAnswered: 2,
+  });
+  assert.match(turn, /<your_replies_in_this_thread>2<\/your_replies_in_this_thread>/);
 });
