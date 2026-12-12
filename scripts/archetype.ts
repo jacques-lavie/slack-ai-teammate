@@ -21,7 +21,7 @@ const option = (name: string): string | undefined => {
 
 function list(): void {
   for (const family of ["signature", "classique"] as const) {
-    console.log(family === "signature" ? "\nLes rôles maison (signature)" : "\nLes classiques");
+    console.log(family === "signature" ? "\nLes rôles signature" : "\nLes classiques");
     for (const a of ARCHETYPES.filter((x) => x.family === family)) {
       console.log(`  ${a.slug.padEnd(34)} ${a.name.padEnd(10)} ${a.title.en}`);
     }

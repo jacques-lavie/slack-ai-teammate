@@ -530,7 +530,7 @@ Treize fiches prêtes à l'emploi, à embaucher en une commande. L'idée du cast
 | `juriste` | OrIAne | Juriste | un engagement se prend dans un fil sans que personne l'ait lu comme tel |
 | `analyste-de-donnees` | JulIA | Analyste de données | un chiffre est faux, ou l'on conclut sur trop peu de données |
 
-Les huit premiers sont les rôles maison, les cinq derniers les classiques.
+Les huit premiers sont les rôles signature, les cinq derniers les classiques.
 
 ```bash
 npm run archetype -- list
@@ -551,7 +551,7 @@ Ce que chaque fiche porte, en plus du rôle et de la voix :
 - **Une seule raison de parler sans qu'on l'appelle.** C'est la dernière colonne du tableau. Hors de cette situation, l'agent se tait. Les réglages qui l'accompagnent sont volontairement serrés : confiance d'au moins 85 sur 100, une intervention par fil, deux par heure.
 - **Une façon de rendre les gens plus forts.** L'ergonome donne la règle qui permet de vérifier la pièce suivante seul ; le comptable montre où se lit le chiffre ; le Chief Chaos Officer apprend à l'équipe la question du pré-mortem.
 - **Ce qu'il ne fait jamais.** L'ergonome ne présente pas le Feng Shui comme une science, la Chief Happiness Officer ne mesure le moral de personne, le Chief Productivity Officer ne chronomètre aucun salarié, la juriste ne remplace pas l'avocat.
-- **Un prénom français qui porte « IA »,** comme tous les prénoms par défaut de la maison, et une couleur pour son avatar.
+- **Un prénom français qui porte « IA »,** comme tous les prénoms par défaut du projet, et une couleur pour son avatar.
 
 Un agent né d'une fiche démarre en mode `listen` : il réfléchit, n'écrit rien, et ses brouillons vont dans `data/drafts.jsonl`. Vous les lisez, puis vous passez à `on`. Les fiches sont dans [`src/archetypes.ts`](src/archetypes.ts) : ajoutez les vôtres.
 
