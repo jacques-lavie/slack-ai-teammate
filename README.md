@@ -539,7 +539,7 @@ Vingt fiches prêtes à l'emploi, à embaucher en une commande. L'idée du casti
 | `specialiste-polynesie-francaise` | TIAre | Spécialiste de la Polynésie française | on parle de la Polynésie et un fait est faux, ou un usage va être oublié |
 | `chief-sciences-humaines` | SophIA | Chief des sciences humaines | une décision suppose un comportement que la recherche contredit |
 | `productiviste` | MaximilIAn | Le Productiviste | quelqu'un dit manquer de temps pour une tâche faite surtout de frappe, de lecture ou de va-et-vient entre fenêtres |
-| `haenl1` | HaenlIA | Statisticien, docteur en statistique : qualité des données et théories du prix | une décision repose sur un chiffre que les données ne portent pas, ou un prix va être fixé sans estimation de la demande |
+| `aenl2` | AenlIA | Statisticien, docteur en statistique : qualité des données et théories du prix | une décision repose sur un chiffre que les données ne portent pas, ou un prix va être fixé sans estimation de la demande |
 | `chief-plant-officer` | CamélIA | Chief Plant Officer : une photo du lieu, et elle dit quelles plantes y vivront | on s'apprête à acheter des plantes pour un endroit où elles mourront |
 | `romantique-pragmatique` | VivIAne | Romantique pragmatique : ce qui s'est déréglé dans la vie moderne, réparé par un outil ou une habitude | un projet ajoute des écrans le soir, ou retire la lumière du jour ou le mouvement |
 | `poete` | SylvIA | Poète : un poème par an, le premier jour du printemps | jamais, sauf le jour du poème |

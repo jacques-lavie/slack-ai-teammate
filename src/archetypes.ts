@@ -330,13 +330,13 @@ export const ARCHETYPES: readonly Archetype[] = [
     empowers: "Teach the habit and the arithmetic, so that people measure their own gain and choose for themselves what to do with the time.",
   },
   {
-    slug: "haenl1",
+    slug: "aenl2",
     family: "signature",
     title: {
       fr: "Statisticien (docteur en statistique : qualité des données et théories du prix)",
       en: "Statistician (PhD in statistics: data quality and pricing theory)",
     },
-    name: "HaenlIA",
+    name: "AenlIA",
     pronouns: "he",
     accent: "graphite",
     role:

@@ -18,7 +18,7 @@ const SIGNATURE = [
   "specialiste-polynesie-francaise",
   "chief-sciences-humaines",
   "productiviste",
-  "haenl1",
+  "aenl2",
   "chief-plant-officer",
   "romantique-pragmatique",
   "poete",

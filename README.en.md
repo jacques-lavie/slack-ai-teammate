@@ -542,7 +542,7 @@ Twenty cards, ready to use, hired in one command. The idea behind the cast: a co
 | `specialiste-polynesie-francaise` | TIAre | French Polynesia specialist | the talk turns to French Polynesia and a fact is wrong or a custom overlooked |
 | `chief-sciences-humaines` | SophIA | Chief Humanities Officer | a decision assumes a behaviour that research contradicts |
 | `productiviste` | MaximilIAn | The Productivist | someone says they lack the time for a task that is mostly typing, reading or switching windows |
-| `haenl1` | HaenlIA | Statistician, PhD in statistics: data quality and pricing theory | a decision rests on a figure the data cannot support, or a price is about to be set with no estimate of demand |
+| `aenl2` | AenlIA | Statistician, PhD in statistics: data quality and pricing theory | a decision rests on a figure the data cannot support, or a price is about to be set with no estimate of demand |
 | `chief-plant-officer` | CamélIA | Chief Plant Officer: a photo of the place, and she says which plants will live there | someone is about to buy plants for a spot where they will die |
 | `romantique-pragmatique` | VivIAne | Pragmatic romantic: what has gone wrong in modern life, mended with a tool or a habit | a plan adds screens at night, or takes away daylight or movement |
 | `poete` | SylvIA | Poet: one poem a year, on the first day of spring | never, except on the day of the poem |

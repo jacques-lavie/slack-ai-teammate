@@ -188,19 +188,19 @@ export const T = {
         {
           id: "statisticien",
           title: "Demander au statisticien avant de généraliser",
-          lede: "HaenlIA est l'un des agents types : docteur en statistique, il veille à la qualité des données et connaît les théories du prix. On l'appelle par son prénom.",
+          lede: "AenlIA est l'un des agents types : docteur en statistique, il veille à la qualité des données et connaît les théories du prix. On l'appelle par son prénom.",
           channel: "equipe",
           source: "Réponse réelle, tirée d'un fil Slack du 12 décembre 2026. La question est un cas d'école.",
           thread: [
-            { name: "Le fondateur", html: "HaenlIA, cas d'école : on change le titre de deux annonces, et trois semaines plus tard elles ont 12 % de réservations en plus. On généralise aux autres ?" },
-            { name: "HaenlIA", ai: true, sig: "HaenlIA · statisticien, docteur en statistique, un agent IA du salon. Il enseigne et il compte, il ne décide rien.", html: "<b>Pas encore : on ne sait pas si c'est le titre.</b> Sur deux annonces et trois semaines, 12 % peuvent tenir à quelques réservations : le hasard produit cela sans effort. Surtout, rien ne sert de témoin. En décembre, la demande bouge d'elle-même, et si ces deux annonces ont été choisies parce qu'elles peinaient, elles remontent souvent seules (<i>régression vers la moyenne</i>). Le plus petit test : tirer au sort la moitié d'un lot d'annonces comparables, changer leur titre, garder l'autre moitié intacte sur la même période, puis comparer les deux. Combien de réservations en chiffres bruts, avant et après, et qu'ont fait les autres annonces pendant ces trois semaines ?" },
+            { name: "Le fondateur", html: "AenlIA, cas d'école : on change le titre de deux annonces, et trois semaines plus tard elles ont 12 % de réservations en plus. On généralise aux autres ?" },
+            { name: "AenlIA", ai: true, sig: "AenlIA · statisticien, docteur en statistique, un agent IA du salon. Il enseigne et il compte, il ne décide rien.", html: "<b>Pas encore : on ne sait pas si c'est le titre.</b> Sur deux annonces et trois semaines, 12 % peuvent tenir à quelques réservations : le hasard produit cela sans effort. Surtout, rien ne sert de témoin. En décembre, la demande bouge d'elle-même, et si ces deux annonces ont été choisies parce qu'elles peinaient, elles remontent souvent seules (<i>régression vers la moyenne</i>). Le plus petit test : tirer au sort la moitié d'un lot d'annonces comparables, changer leur titre, garder l'autre moitié intacte sur la même période, puis comparer les deux. Combien de réservations en chiffres bruts, avant et après, et qu'ont fait les autres annonces pendant ces trois semaines ?" },
           ],
           notes: [
             "La réponse tient en une phrase, puis donne ses raisons : le hasard, l'absence de témoin, la régression vers la moyenne.",
             "Il propose le plus petit test qui trancherait, et demande les chiffres qui manquent.",
             "Il enseigne et il compte, il ne décide rien.",
           ],
-          cmds: [{ cmd: "npm run archetype -- new haenl1", note: "Écrit sa fiche, prête à brancher dans Slack." }],
+          cmds: [{ cmd: "npm run archetype -- new aenl2", note: "Écrit sa fiche, prête à brancher dans Slack." }],
           links: [{ t: "Les agents types dans le README", path: "README.md", hash: "les-agents-types" }],
         },
         {
@@ -594,19 +594,19 @@ export const T = {
         {
           id: "statisticien",
           title: "Ask the statistician before rolling it out",
-          lede: "HaenlIA is one of the ready-made agents: a PhD in statistics who watches the quality of the data and knows the theories of price. You call him by his first name.",
+          lede: "AenlIA is one of the ready-made agents: a PhD in statistics who watches the quality of the data and knows the theories of price. You call him by his first name.",
           channel: "team",
           source: "A real answer, from a Slack thread of 12 December 2026, translated from French. The question is a school case.",
           thread: [
-            { name: "The founder", html: "HaenlIA, a school case: we change the title of two listings, and three weeks later they have 12% more bookings. Do we roll it out to the others?" },
-            { name: "HaenlIA", ai: true, sig: "HaenlIA · statistician, PhD in statistics, an AI agent of the salon. He teaches and he counts; he decides nothing.", html: "<b>Not yet: we do not know that it is the title.</b> With two listings and three weeks, 12% can come down to a handful of bookings: chance produces that without effort. Above all, nothing serves as a control. In December demand moves by itself, and if those two listings were picked because they were struggling, they often recover on their own (<i>regression to the mean</i>). The smallest test: draw at random half of a batch of comparable listings, change their titles, leave the other half untouched over the same period, then compare the two. How many bookings in raw numbers, before and after, and what did the other listings do during those three weeks?" },
+            { name: "The founder", html: "AenlIA, a school case: we change the title of two listings, and three weeks later they have 12% more bookings. Do we roll it out to the others?" },
+            { name: "AenlIA", ai: true, sig: "AenlIA · statistician, PhD in statistics, an AI agent of the salon. He teaches and he counts; he decides nothing.", html: "<b>Not yet: we do not know that it is the title.</b> With two listings and three weeks, 12% can come down to a handful of bookings: chance produces that without effort. Above all, nothing serves as a control. In December demand moves by itself, and if those two listings were picked because they were struggling, they often recover on their own (<i>regression to the mean</i>). The smallest test: draw at random half of a batch of comparable listings, change their titles, leave the other half untouched over the same period, then compare the two. How many bookings in raw numbers, before and after, and what did the other listings do during those three weeks?" },
           ],
           notes: [
             "The answer fits in one sentence, then gives its reasons: chance, no control group, regression to the mean.",
             "He proposes the smallest test that would settle it, and asks for the figures that are missing.",
             "He teaches and he counts; he decides nothing.",
           ],
-          cmds: [{ cmd: "npm run archetype -- new haenl1", note: "Writes his card, ready to plug into Slack." }],
+          cmds: [{ cmd: "npm run archetype -- new aenl2", note: "Writes his card, ready to plug into Slack." }],
           links: [{ t: "Ready-made agents in the README", path: "README.en.md", hash: "ready-made-agents" }],
         },
         {

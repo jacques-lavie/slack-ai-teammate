@@ -72,7 +72,7 @@ test("the Productivist's card points to the calculator and refuses miracles; the
   assert.ok(coach.never.some((n) => /costs comprehension/.test(n)));
   assert.ok(coach.never.some((n) => /sleep, health/.test(n)));
 
-  const stat = findArchetype("haenl1")!;
+  const stat = findArchetype("aenl2")!;
   assert.match(stat.title.en, /PhD in statistics/);
   for (const needle of ["Data quality", "Simpson's paradox", "difference-in-differences", "price elasticity", "Littlewood", "two-part", "Vickrey", "decoy effect", "van Westendorp"]) {
     assert.ok(stat.expertise.includes(needle), needle);
