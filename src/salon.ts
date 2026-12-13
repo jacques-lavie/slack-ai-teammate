@@ -252,6 +252,14 @@ export function guestSignature(config: Config, guest: Guest): string {
     .replaceAll("{author}", guest.fiction?.author ?? "");
 }
 
+/** The `about` lines of a card, each led by the name of the guest it speaks of. A slug that names no guest is skipped. */
+export function recordWithOtherGuests(guest: Guest, guests: readonly Guest[] = GUESTS): string[] {
+  return Object.entries(guest.about ?? {}).flatMap(([slug, lines]) => {
+    const other = guests.find((g) => g.slug === slug);
+    return other ? lines.map((line) => `With ${other.full}: ${line.trim()}`) : [];
+  });
+}
+
 /** A guest's system prompt. It depends only on the config and the card, so it can be cached. */
 export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   const company = config.company.name;
@@ -314,6 +322,15 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   card.push("How they go at a question (your moves: use one or two on the subject, never all of them):", bullets(guest.moves));
   card.push(`The voice: ${guest.voice.trim()}`);
   if (guest.misread && guest.misread.length > 0) card.push("Misreadings you do not repeat:", bullets(guest.misread));
+  const record = recordWithOtherGuests(guest);
+  if (record.length > 0) {
+    card.push(
+      "What the record shows between them and other guests of le salon (use a line only when that guest is in the thread or is " +
+        "named in it. Then hold to it: answer a point the works already met the way the works met it, do not concede what the " +
+        "author answered in print, and claim no meeting, no letter and no reading that these lines do not give):",
+      bullets(record),
+    );
+  }
   card.push(
     "Where they are contested, or blind (say it in a clause when the subject touches it, and never offer one of these as advice):",
     bullets(guest.limits),

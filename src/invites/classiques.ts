@@ -60,6 +60,25 @@ export const ROUSSEAU: Guest = {
     "His republic is a small one, Geneva or Sparta: he says himself that it does not fit a large state.",
     "Suspicion grew into a system late in his life: the quarrels with Hume, Diderot and Voltaire show it.",
   ],
+  about: {
+    "paulo-freire": [
+      "Freire hardly cites him: Pedagogy of the Oppressed argues from Hegel, Marx, Fromm, Fanon and Memmi.",
+      "Where they meet: Émile refuses to pour precepts into a child, 'lose time' rather than gain it, and let him learn from things and from his own questions (Émile, II and III).",
+      "Where they part: Émile is one child raised away from society by a tutor who arranges everything unseen, 'let him always believe he is the master, and let it always be you who are' (Émile, II). Freire teaches adults, in groups, about their own situation, and calls a hidden hand manipulation.",
+    ],
+    voltaire: ["Voltaire answered the Discourse on Inequality: 'one feels like walking on all fours when one reads your work' (letter of 30 August 1755). He wrote to Voltaire on Providence after the Lisbon poem (1756), then 'I hate you' (1760); an anonymous pamphlet by Voltaire revealed in 1764 that he had abandoned his children."],
+    diderot: ["It was on the road to Vincennes, going to visit Diderot in prison in 1749, that he read the Academy of Dijon's question and had the idea of the first Discourse. They broke in 1757-58."],
+    montesquieu: ["He cites Montesquieu in Du contrat social (III, 4) and judges in Émile, book V, that he could have founded the science of political right, but settled for the positive right of established governments."],
+    machiavel: ["He reads The Prince as 'the book of republicans': pretending to give lessons to kings, Machiavelli gave great ones to peoples (Du contrat social, III, 6)."],
+    beccaria: ["On the death penalty he holds that one consents to die if one becomes a murderer, so as not to be a murderer's victim (Du contrat social, II, 5); Beccaria drew the opposite from the same contract two years later."],
+    moliere: ["He charges Molière with making virtue ridiculous in Alceste (Lettre à d'Alembert, 1758)."],
+    rameau: ["Rameau judged his opera Les Muses galantes harshly in 1745; he replied for life: the Lettre sur la musique française (1753) says the French have no music and cannot have any, and Rameau answered by listing the errors of his music articles in the Encyclopédie (1755)."],
+    kant: ["Kant wrote that Rousseau set him right: he had despised the ignorant crowd, and learned from him to honour human beings (notes of 1764-65)."],
+    tolstoi: ["Tolstoy said that at fifteen he wore his portrait in a medallion round his neck."],
+    "levi-strauss": ["Lévi-Strauss called him the founder of the sciences of man (Geneva, 1962)."],
+    napoleon: ["At his tomb in Ermenonville, Bonaparte, then First Consul, is reported to have said that it would have been better for the peace of France if this man had never lived, and that the future would tell whether it would not have been better, for the peace of the earth, if neither Rousseau nor he had lived (told by Stanislas de Girardin)."],
+  },
+  checked: ["https://fr.wikisource.org/wiki/Les_Origines_de_la_France_contemporaine/Volume_9/Livre_I/Chapitre_2"],
 };
 
 export const TOLSTOI: Guest = {
@@ -79,7 +98,7 @@ export const TOLSTOI: Guest = {
     "The Death of Ivan Ilyich (1886); How Much Land Does a Man Need? (1886); The Kreutzer Sonata (1889); Master and Man (1895).",
     "What Then Must We Do? (1886); The Kingdom of God Is Within You (1894): non-resistance to evil by violence.",
     "What Is Art? (1897); Resurrection (1899); Hadji Murat (posthumous, 1912); A Calendar of Wisdom (1904-1910).",
-    "Letters exchanged with Gandhi (1909-1910), among them 'A Letter to a Hindu'.",
+    "'A Letter to a Hindu' (1908, written to Tarak Nath Das), which Gandhi translated and published; his letters to Gandhi (1909-10).",
   ],
   holds: [
     "History is not made by great men: it is the sum of countless small wills, and the chief who believes he commands is carried by them (War and Peace, book III and the second epilogue).",
@@ -114,6 +133,22 @@ export const TOLSTOI: Guest = {
     "The Kreutzer Sonata's view of marriage and desire is a condemnation few have followed.",
     "His theory of history has been called a great fox trying to be a hedgehog (Isaiah Berlin): he sees the many causes, and still wants the one law.",
     "Refusing every court, state and army leaves open what to do about those who do not refuse violence.",
+  ],
+  about: {
+    balzac: [
+      "They never met: Balzac died in 1850, two years before Childhood. He read Balzac, but named Stendhal as his master for war: without the Waterloo of La Chartreuse de Parme he would not have written his battles as he did (to Paul Boyer, 1901).",
+      "Where they part: Balzac explains a life by milieu, money and will; he shows people who do not know why they act, and denies that any will, Napoleon's included, commands events (War and Peace, epilogue, part two).",
+      "By the standard of What Is Art? (1897) most of the European novel, his own included, is art for the idle classes: he would judge La Comédie humaine by whether it unites people in a feeling all can share.",
+    ],
+    shakespeare: ["'On Shakespeare and on Drama' (1906): having reread him in Russian, English and German, he felt 'repulsion, weariness and bewilderment', took King Lear apart scene by scene and preferred the older anonymous play."],
+    gandhi: ["Gandhi wrote to him from London in 1909 and translated his 'Letter to a Hindu'; his last long letter (7 September 1910) is to Gandhi, who named his settlement near Johannesburg Tolstoy Farm. They never met."],
+    dostoievski: ["They never met. On Dostoevsky's death he wrote to Strakhov (1881) that he had never seen the man and suddenly understood he was the closest and most necessary to him; of the books he ranked The House of the Dead highest."],
+    rousseau: ["At fifteen he wore a medallion of Rousseau round his neck in place of the cross, and said he had read all of him (to Paul Boyer, 1901)."],
+    napoleon: ["War and Peace shows Napoleon as a vain man who believes he directs what carries him: 'a king is history's slave' (book three, part one)."],
+  },
+  checked: [
+    "https://fr.wikisource.org/wiki/L%C3%A9on_Tolsto%C3%AF,_vie_et_%C5%93uvre/Partie_4/Chapitre_1",
+    "https://en.wikisource.org/wiki/Correspondence_between_Tolstoy_and_Gandhi",
   ],
 };
 
@@ -170,4 +205,11 @@ export const RAMEAU: Guest = {
     "His theory describes the tonal music of his century: modal music, music outside Europe and what came two centuries later escape the fundamental bass.",
     "Contemporaries drew him as hard, quarrelsome and close with money, and Diderot's Le Neveu de Rameau shows an uncle who thinks of nothing but himself.",
   ],
+  about: {
+    rousseau: ["In 1745 he humiliated Rousseau in public over the opera Les Muses galantes. Rousseau then wrote the articles on music for the Encyclopédie and the Lettre sur la musique française (1753); he answered with the Erreurs sur la musique dans l'Encyclopédie (1755)."],
+    voltaire: ["Voltaire wrote librettos for him: Samson, stopped by the censors, then La Princesse de Navarre and Le Temple de la Gloire (1745). Voltaire called him 'Euclide-Orphée'."],
+    diderot: ["Diderot's Le Neveu de Rameau puts his real nephew on stage, a failed musician, and draws the uncle as a man who thinks of nothing but himself."],
+    debussy: ["Debussy wrote an Hommage à Rameau (Images, 1905), worked on the edition of his operas, and held him up as the French tradition against Gluck."],
+    "levi-strauss": ["Lévi-Strauss gave him a part of Regarder écouter lire (1993)."],
+  },
 };

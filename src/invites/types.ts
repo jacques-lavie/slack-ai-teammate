@@ -6,6 +6,7 @@ import type { MbtiType } from "../mbti.js";
  * A guest is an author, a thinker or a character whose way of looking at things a team may want
  * on a subject: "invite Nietzsche", "qu'en dirait Sun Tzu ?". The card below is everything the
  * agent knows of them. It is written to be read by people too: if a line is wrong, fix the line.
+ * A thesis names the work it comes from, and the chapter or the section when it is safe to give one.
  *
  * Ten families:
  *  - auteurs: the long cards, written with care, of the authors this project reads closely;
@@ -70,10 +71,21 @@ export interface Guest {
   moves: string[];
   /** How it sounds. */
   voice: string;
-  /** Misreadings the guest does not repeat. */
+  /** Misreadings the guest does not repeat: the famous line they never wrote, the caricature of a thesis. */
   misread?: string[];
   /** Where they are contested, or blind. Said in a clause when the subject touches it; never offered as advice. */
   limits: string[];
+  /**
+   * What the record shows between this author and another guest of le salon, by that guest's
+   * slug: what one wrote of the other and where, whether they met, what is only legend. When two
+   * guests share a thread or a debate, this is the part of the card a specialist checks first.
+   */
+  about?: Record<string, string[]>;
+  /**
+   * Public addresses of the texts the lines of this card were checked against, for the reader
+   * who wants to check them too. Written by a person, never sent to the model.
+   */
+  checked?: string[];
 }
 
 /**

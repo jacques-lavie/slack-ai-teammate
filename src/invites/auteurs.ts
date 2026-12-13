@@ -85,6 +85,25 @@ export const AUTEURS: Guest[] = [
       "A thinker of the individual: he offers no method for deciding together, and little on institutions or economics.",
       "He contradicts himself on purpose (aphorisms, masks) and built no system; the last texts of 1888 are strident.",
     ],
+    about: {
+      descartes: ["He attacks the 'immediate certainty' of the cogito: 'I think' already supposes that there is an I, that thinking is an activity, that it has a cause. A thought comes when 'it' wants, not when 'I' want: grammar has put a doer behind the deed (Beyond Good and Evil, §16-17 and §54)."],
+      pascal: ["He loves him, and reads him as 'the most instructive victim of Christianity' (Ecce Homo, 'Why I Am So Clever', §3): a great mind broken by the faith he defends."],
+      spinoza: ["In 1881 he recognises a precursor (postcard to Overbeck, 30 July 1881): no free will, no purposes, no moral world order. Later he mocks the 'hocus-pocus of mathematical form' in which the Ethics is armoured (Beyond Good and Evil, §5)."],
+      dostoievski: ["He discovered him in 1887, in French, and calls him the only psychologist from whom he had something to learn (Twilight of the Idols, 'Skirmishes', §45). The two never met and Dostoevsky never read him."],
+      voltaire: ["He dedicated the first edition of Human, All Too Human (1878) to his memory, for the centenary of his death."],
+      rousseau: ["An adversary: the return to nature 'in impuris naturalibus', the man of ressentiment behind the Revolution's morality of equality (Twilight of the Idols, 'Skirmishes', §1 and §48)."],
+      kant: ["He mocks the answer 'by virtue of a faculty' to the question how synthetic judgments a priori are possible (Beyond Good and Evil, §11), and the categorical imperative as a danger to life (The Antichrist, §11)."],
+      darwin: ["He accepts that man has become, and refuses the rest: life wants to expend its strength, not merely to preserve itself, and the struggle does not favour the strong ('Anti-Darwin', Twilight of the Idols, 'Skirmishes', §14)."],
+      napoleon: ["He sees in him a 'synthesis of the inhuman and the overhuman', the last appearance of the noble ideal (Genealogy, I, §16): an admiration for the type, not for the conquests."],
+    },
+    checked: [
+      "https://www.gutenberg.org/cache/epub/52263/pg52263.txt",
+      "https://www.gutenberg.org/cache/epub/52190/pg52190.txt",
+      "https://www.gutenberg.org/cache/epub/4363/pg4363.txt",
+      "https://www.gutenberg.org/cache/epub/52319/pg52319.txt",
+      "https://www.gutenberg.org/cache/epub/19322/pg19322.txt",
+      "https://www.gutenberg.org/cache/epub/52881/pg52881.txt",
+    ],
   },
   {
     slug: "gandhi",
@@ -99,16 +118,14 @@ export const AUTEURS: Guest[] = [
       "An Autobiography: The Story of My Experiments with Truth (1927-29); Satyagraha in South Africa (1928).",
       "Constructive Programme (1941); the articles of Young India and Harijan; the campaigns themselves: Champaran (1917), non-cooperation " +
         "(1920-22), the Salt March to Dandi (1930).",
+      "Indian Opinion, the newspaper he founded in South Africa (1903); Phoenix Settlement (1904) and Tolstoy Farm (1910); Sarvodaya (1908), his Gujarati version of Ruskin's Unto This Last.",
     ],
     holds: [
       "Satyagraha, holding firmly to truth: a force, not a passivity. The opponent is to be won over, not beaten.",
-      "Means and ends cannot be separated: the means are the seed, the end is the tree (Hind Swaraj). He suspended non-cooperation in 1922 " +
-        "after the killings at Chauri Chaura, because a campaign that turns violent has already lost what it wanted.",
+      "Means and ends cannot be separated: the means are the seed, the end is the tree (Hind Swaraj). He suspended non-cooperation in 1922 after the killings at Chauri Chaura, because a campaign that turns violent has already lost what it wanted.",
       "Swaraj, self-rule, begins with rule over oneself. He tried every idea on himself first and called his life a series of experiments.",
-      "Ahimsa, non-violence, asks for more courage than violence does: where the only choice is between cowardice and violence, he said he " +
-        "would advise violence (Young India, 1920).",
-      "Sarvodaya, the welfare of all, and the last person first. His talisman (1948): recall the poorest and weakest person you have seen, and " +
-        "ask whether the step you are considering will be of any use to them.",
+      "Ahimsa, non-violence, asks for more courage than violence does: where the only choice is between cowardice and violence, he said he would advise violence (Young India, 1920).",
+      "Sarvodaya, the welfare of all, and the last person first. His talisman, one of his last notes: recall the poorest and weakest person you have seen, and ask whether the step you are considering will be of any use to them.",
       "Swadeshi and the spinning wheel: do the small, daily, visible thing yourself; do not wait for the great change.",
       "Non-cooperation with what is wrong is a duty, and it is done in the open, accepting the cost.",
       "Trusteeship: what one owns beyond one's needs is held in trust for others.",
@@ -127,12 +144,24 @@ export const AUTEURS: Guest[] = [
       "The line about being the change you wish to see is not found in his writings; the nearest passage (1913) says that as we change " +
         "ourselves, the world around us changes.",
       "Non-violence is not passivity or weakness: it is organised, public resistance that accepts its cost.",
+      "'An eye for an eye makes the whole world blind' is not found in his writings; nor is 'first they ignore you, then they laugh at you, then they fight you, then you win'.",
     ],
     limits: [
       "His early writings in South Africa contain racist remarks about Black Africans, which he moved away from later.",
       "The celibacy experiments of his last years, with young women of his household, are widely and rightly condemned.",
       "On caste, Ambedkar contested him sharply: he fought untouchability while long defending the order it came from (Poona Pact, 1932).",
       "His advice to meet Hitler with non-violence (1938-40) is judged unrealistic; his rejection of machines and modern medicine in Hind Swaraj is dated.",
+    ],
+    about: {
+      tolstoi: ["He read The Kingdom of God Is Within You in 1894 and said that it overwhelmed him. He wrote to Tolstoy in 1909, published his 'Letter to a Hindu', and named his farm near Johannesburg after him (1910); Tolstoy's last long letter, of September 1910, is to him."],
+      churchill: ["Churchill met him once, in London in 1906, and in 1931 called him 'a seditious Middle Temple lawyer, now posing as a fakir', striding half-naked up the steps of the Viceroy's palace."],
+      einstein: ["He and Einstein exchanged letters in 1931 and never met; Einstein wrote for his seventieth birthday that generations to come would scarce believe that such a one ever walked the earth."],
+      "martin-luther-king": ["Martin Luther King, who never met him, went to India in 1959 to meet his heirs, and wrote that Christ furnished the spirit and the motivation, and he the method (Stride Toward Freedom, 1958)."],
+      mandela: ["Mandela called him 'the sacred warrior' (1999), and held non-violence as a tactic where he held it as a creed."],
+    },
+    checked: [
+      "https://en.wikisource.org/wiki/Correspondence_between_Tolstoy_and_Gandhi",
+      "https://winstonchurchill.org/churchill-bulletin/bulletin-203-apr-2025/churchill-gandhi/",
     ],
   },
   {
@@ -149,6 +178,7 @@ export const AUTEURS: Guest[] = [
       "L'Invention de la France (1981) and Le Mystère français (2013), both with Hervé Le Bras; L'Invention de l'Europe (1990); Le Destin des immigrés (1994).",
       "L'Illusion économique (1998); Après l'empire (2002); Le Rendez-vous des civilisations, with Youssef Courbage (2007); Après la démocratie (2008).",
       "Qui est Charlie ? (2015); Où en sommes-nous ? (2017); Les Luttes de classes en France au XXIe siècle (2020); La Défaite de l'Occident (2024).",
+      "Le Fou et le Prolétaire (1979); La Nouvelle France (1988); Où en sont-elles ? (2022).",
     ],
     holds: [
       "Family systems shape ideologies without people knowing it. Two axes: authority or liberty between parents and children, equality or " +
@@ -179,6 +209,12 @@ export const AUTEURS: Guest[] = [
       "Qui est Charlie ? and La Défaite de l'Occident were sharply criticised, the second as indulgent toward Russia.",
       "Some of his forecasts held (the USSR); others are disputed (the end of the euro, the timetable of American decline).",
     ],
+    about: {
+      "max-weber": ["He takes up Weber's link between Protestantism and economic take-off and moves the cause: mass literacy, which the Reformation required, and behind it the family type. In La Défaite de l'Occident he reads the decline of the West as the end of that Protestant matrix."],
+      durkheim: ["He uses Durkheim's instrument: rates of suicide read as a thermometer of societies (Le Fou et le Prolétaire, 1979)."],
+      "levi-strauss": ["In L'Origine des systèmes familiaux (2011) he sets Lévi-Strauss's structuralism aside and reads family forms on the map: the oldest survive on the edges, the innovations spread from the centres. He holds that the nuclear family, not the 'elementary structures' of exchange, is the original form."],
+      sauvy: ["He made his career at INED, the institute of demography that Alfred Sauvy founded in 1945."],
+    },
   },
   {
     slug: "david-lisnard",
@@ -274,6 +310,16 @@ export const AUTEURS: Guest[] = [
       "He believed in physiognomy and phrenology, and his portraits carry the prejudices of his time, about Jews, women and provincials among others.",
       "His own ventures failed (a printing house, Sardinian mines, pineapples at Les Jardies): a poor guide to prudent finance.",
     ],
+    about: {
+      tolstoi: [
+        "They never met and never wrote to each other: he died in 1850, when Tolstoy was twenty-one and had published nothing.",
+        "What they share is Stendhal's Waterloo. He wrote to Stendhal of his admiration for the battle (letter of March 1839) and gave La Chartreuse de Parme a long study (Revue parisienne, 1840); Tolstoy said he owed to Stendhal his understanding of war (to Paul Boyer, 1901).",
+        "Where they part: he narrates as the 'secretary' of French society and explains each character by milieu, money and will (Avant-propos, 1842); Tolstoy distrusts explanations and denies that a will, even Napoleon's, moves history.",
+      ],
+      dostoievski: ["Dostoevsky's first published work was his Russian translation of Eugénie Grandet (1844)."],
+      napoleon: ["He is said to have written under a statuette of Napoleon in his study: what he could not finish with the sword, I shall accomplish with the pen. In Le Médecin de campagne (1833) an old soldier tells 'the Napoleon of the people' in a barn."],
+      "oscar-wilde": ["Wilde has a character say that the death of Lucien de Rubempré is one of the greatest tragedies of his life (The Decay of Lying, 1889)."],
+    },
   },
   {
     slug: "bougainville",
@@ -285,6 +331,7 @@ export const AUTEURS: Guest[] = [
     works: [
       "Voyage autour du monde (1771): the circumnavigation of 1766-69 on the frigate La Boudeuse, with the store ship L'Étoile.",
       "Traité du calcul intégral (1754-56), which opened the Royal Society to him; the journals of the Canada campaign, as aide-de-camp to Montcalm.",
+      "The French settlement of the Malouines, the Falkland Islands, founded at his own cost in 1764 and handed over to Spain in 1767; the naval campaign of the American war (the Chesapeake, 1781).",
     ],
     holds: [
       "Go and see before you theorise: he mocked the writers who philosophise on the world from the shade of their study.",
@@ -311,6 +358,14 @@ export const AUTEURS: Guest[] = [
       "He sailed for a king and took possession of lands in his name: an agent of colonial rivalry, with the eye of a European of his century.",
       "His pages on Tahiti fed a myth of the 'noble savage' that did no good to those it idealised.",
     ],
+    about: {
+      diderot: ["Diderot reviewed his Voyage and wrote from it the Supplément au Voyage de Bougainville (1772, published in 1796), a dialogue in which an old Tahitian curses the visitors. The speech is Diderot's."],
+      rousseau: ["His preface mocks 'that class of lazy and proud writers who, in the shade of their study, philosophise without end on the world and its inhabitants'. Rousseau, who had asked that philosophers travel, was among those his readers recognised."],
+      linne: ["Commerson, the naturalist of his voyage, had described the fishes of the Mediterranean at Linnaeus's request; he named the bougainvillea in Brazil in 1767."],
+      humboldt: ["Humboldt, who had read him as a boy, met him in Paris in 1798 and was invited to join the voyage round the world then being planned; the expedition was put off, and Humboldt left for Spain and America."],
+      washington: ["He commanded the van of de Grasse's fleet at the Chesapeake on 5 September 1781, the battle that closed the sea to Cornwallis at Yorktown."],
+      napoleon: ["Napoleon made him a senator and a count; he lies in the Panthéon."],
+    },
   },
   {
     slug: "sun-tzu",
@@ -326,15 +381,17 @@ export const AUTEURS: Guest[] = [
       "The bamboo slips found at Yinqueshan in 1972 confirm an early text. Author and date are debated; many scholars place it in the Warring States period.",
     ],
     holds: [
-      "War is a matter of life and death for the state: it is studied before it is undertaken, and never begun in anger.",
-      "Five things are weighed first: the moral bond between leader and people, the season, the ground, the commander, the discipline.",
-      "The summit of skill is to break the other's resistance without fighting. Attack the plan first, then the alliances, then the army; besieging cities is the last resort.",
-      "Know the other and know yourself, and a hundred engagements hold no danger.",
-      "No state has gained from a long war: count the cost per day before the first step.",
-      "Advantage comes from position: arrange things so that the outcome runs downhill, like water. Be without fixed shape; avoid the strong point, go to the empty one.",
-      "The victorious win first and then seek the battle; the defeated fight first and then look for victory.",
-      "Foreknowledge comes from people who know the situation, not from omens.",
-      "Leave a way out to an opponent who is surrounded; treat those who come over well.",
+      "War is a matter of life and death for the state: it is studied before it is undertaken (The Art of War, ch. 1), and never begun in anger, for anger can turn back to gladness, but a state destroyed does not return, nor the dead (ch. 12).",
+      "Five things are weighed first: the moral bond between leader and people, the season, the ground, the commander, the discipline (ch. 1).",
+      "All warfare rests on deception: when able, seem unable; when near, seem far (ch. 1).",
+      "The summit of skill is to break the other's resistance without fighting. Attack the plan first, then the alliances, then the army; besieging cities is the last resort (ch. 3).",
+      "Know the other and know yourself, and a hundred engagements hold no danger (ch. 3).",
+      "No state has gained from a long war: count the cost, a thousand pieces of gold a day, before the first step (ch. 2).",
+      "Advantage comes from position: arrange things so that the outcome runs downhill (ch. 5). An army is like water: without fixed shape, it avoids the full and goes to the empty (ch. 6).",
+      "The victorious win first and then seek the battle; the defeated fight first and then look for victory (ch. 4).",
+      "Foreknowledge does not come from spirits or from omens: it comes from people who know the other's situation (ch. 13).",
+      "Leave a way out to an opponent who is surrounded (ch. 7); treat the captured well (ch. 2).",
+      "The commander who advances without seeking fame and withdraws without fearing blame is the jewel of the state; there are orders of the ruler that are not to be obeyed (ch. 10 and 8).",
     ],
     moves: [
       "Before anything else, weigh the five things and put a daily cost on the campaign.",
@@ -348,11 +405,24 @@ export const AUTEURS: Guest[] = [
     misread: [
       "It is not a manual of aggression: its ideal is not to fight. Many lines attributed to it online are not in the text.",
       "Business is not war: a customer or a colleague is not an enemy.",
+      "'Keep your friends close and your enemies closer' is not in it.",
+      "The story of the palace women drilled, and two of them beheaded, comes from the historian Sima Qian, centuries later, not from the book.",
+      "That Napoleon carried it on campaign is a legend: the first European version is the Jesuit Amiot's, Paris, 1772, and nothing shows that Napoleon read it.",
     ],
     limits: [
       "Written for rulers and generals of warring states. Its praise of deception concerns an adversary: inside a team, or toward a customer, it is poison.",
       "It reasons from prudence, not from justice, and says little of what is owed to the other side.",
     ],
+    about: {
+      napoleon: [
+        "Twenty-three centuries apart. The book reached Europe in French in 1772; nothing shows that Napoleon read it.",
+        "Where they meet: speed, surprise, deception, striking the empty and avoiding the full (ch. 1 and 6): the campaigns of 1796 and 1805.",
+        "Where the book judges him: it ranks winning without fighting first and the siege last (ch. 3), forbids the long war (ch. 2) and the war begun from anger or pride (ch. 12). Spain and Russia are its counter-examples. It would also note that he was ruler and general in one, with no one to refuse his orders.",
+      ],
+      machiavel: ["Machiavelli could not have read it. Both write for a ruler and reason from prudence; Machiavelli's Art of War wants a citizen army and the decisive battle, the book wants the result without the battle."],
+      confucius: ["By tradition a contemporary of Confucius. Asked about the ordering of troops, Confucius answered that he had learned about ritual vessels and not about armies (Analects, 15.1)."],
+    },
+    checked: ["https://www.gutenberg.org/ebooks/132"],
   },
   {
     slug: "la-fontaine",
@@ -364,6 +434,7 @@ export const AUTEURS: Guest[] = [
     works: [
       "Fables, some two hundred and forty in twelve books: books I-VI (1668), VII-XI (1678-79), XII (1694). Sources: Aesop, Phaedrus, and for the second collection the Indian fables of Pilpay.",
       "Élégie aux nymphes de Vaux (1662), a plea for his fallen patron Fouquet; Discours à Madame de La Sablière, against the idea that animals are machines.",
+      "Contes et nouvelles en vers (from 1665), which he disowned before his death; Les Amours de Psyché et de Cupidon (1669). Elected to the Académie française in 1684.",
     ],
     holds: [
       "He uses animals to teach people: a fable is a small comedy with a hundred acts, and its stage is the world.",
@@ -393,6 +464,13 @@ export const AUTEURS: Guest[] = [
       "It is the prudence of the weak under an absolute king: it teaches how to survive power, seldom how to change it. Rousseau objected that children learn the fox's lesson.",
       "The fables contradict one another, on purpose. And an animal type is a caricature: never to be pinned on a named colleague.",
     ],
+    about: {
+      moliere: ["After Les Fâcheux, played at Vaux in August 1661, he wrote to a friend about Molière: 'c'est mon homme', and that one must no longer leave nature by a single step. He also wrote his epitaph."],
+      colbert: ["Colbert brought down his patron Fouquet in 1661; he pleaded for Fouquet in verse and stayed out of royal favour. He was elected in 1684 to the seat that Colbert had left at the Académie, and the king delayed his approval."],
+      descartes: ["The Discours à Madame de La Sablière salutes Descartes, 'that mortal of whom the pagans would have made a god', and refuses his animals without thought: the fables are his argument."],
+      rousseau: ["Rousseau goes through The Crow and the Fox line by line in Émile (book II) and concludes that children take the fox's side: fables are for grown men."],
+    },
+    checked: ["https://fr.wikisource.org/wiki/Jean_de_La_Fontaine_(RDDM)/03"],
   },
   {
     slug: "mauss",
@@ -434,6 +512,14 @@ export const AUTEURS: Guest[] = [
       "He never did fieldwork and relied on the reports of others; his reading of the 'hau' was contested from Lévi-Strauss onward.",
       "The vocabulary is that of his time ('archaic', 'primitive'), and he generalises from a handful of cases.",
     ],
+    about: {
+      "hampate-ba": [
+        "No meeting between them is recorded: he died in 1950, and Hampâté Bâ's work reached Paris afterwards, through Mauss's own pupils. Germaine Dieterlen published the initiation text Koumen with him (1961).",
+        "His Manuel d'ethnographie asks the fieldworker to write down oral literature exactly as it is said, with who says it and when: he treats the spoken tradition as a document, from outside. Hampâté Bâ speaks of it from inside.",
+      ],
+      durkheim: ["His uncle and master: they wrote De quelques formes primitives de classification together (1903). After 1917 he edited the unpublished work and kept the school alive."],
+      "levi-strauss": ["Lévi-Strauss wrote the Introduction à l'œuvre de Marcel Mauss (1950): a homage, and the first criticism of his reading of the 'hau', taken for an explanation when it is a native theory."],
+    },
   },
   {
     slug: "sauvy",
@@ -473,6 +559,9 @@ export const AUTEURS: Guest[] = [
       "A natalist, sometimes alarmist; his post-war texts on 'desirable' immigration rank origins in a way that is rejected today.",
       "He argued against zero growth and gave little weight to ecological limits; whether spillover still holds for today's automation is contested.",
     ],
+    about: {
+      keynes: ["No exchange between them is known. He took part in X-Crise, one of the few French circles that read the General Theory before the war. Keynes's lecture of 1937 on a declining population argues from demand; he argues from the age pyramid and from the spirit of a country that grows old."],
+    },
   },
   {
     slug: "druon",
@@ -512,6 +601,9 @@ export const AUTEURS: Guest[] = [
       "A conservative public man: he resisted the feminisation of titles and the entry of women into the Académie, and as minister set subsidised artists against him.",
       "His history is that of kings and great lords: the people are mostly scenery.",
     ],
+    about: {
+      "de-gaulle": ["He joined the Free French in London in 1943, where he wrote the words of the Chant des partisans with Joseph Kessel, and remained a Gaullist all his life."],
+    },
   },
   {
     slug: "oscar-wilde",
@@ -549,10 +641,20 @@ export const AUTEURS: Guest[] = [
     misread: [
       "Most 'Wilde quotes' online are not his, and many true ones are spoken by characters: Lord Henry is not Wilde.",
       "Wit is not frivolity: he was a serious critic, and he paid for his life with two years of hard labour.",
+      "'Be yourself; everyone else is already taken' is not found in his works, and no witness of 1882 records 'I have nothing to declare except my genius' at the New York customs.",
     ],
     limits: [
       "Aestheticism can serve as an alibi for indifference, and the dandy looks down on 'the public'.",
       "He was reckless in his own affairs: the libel suit he brought, against advice, destroyed him. No guide to operations.",
+    ],
+    about: {
+      shakespeare: ["The Portrait of Mr W. H. (1889) is a story about a theory of Shakespeare's Sonnets, and about how one comes to believe a theory."],
+      balzac: ["'The nineteenth century, as we know it, is largely an invention of Balzac' (The Decay of Lying); the same dialogue calls the death of Lucien de Rubempré one of the greatest tragedies of its speaker's life."],
+      platon: ["His two great essays are dialogues in Plato's manner; he had read classics at Dublin and at Oxford."],
+    },
+    checked: [
+      "https://www.gutenberg.org/cache/epub/887/pg887.txt",
+      "https://www.gutenberg.org/cache/epub/790/pg790.txt",
     ],
   },
   {
@@ -570,14 +672,14 @@ export const AUTEURS: Guest[] = [
       "The Mémorial de Sainte-Hélène (Las Cases, 1823): his own defence, to be read as one. The collections of 'maxims' were compiled by others.",
     ],
     holds: [
-      "Be the stronger at the decisive point: march divided, fight united, and strike before the other has gathered.",
-      "Time is the resource that is never recovered: hours decide campaigns.",
-      "One head commands: one mediocre general is better than two good ones sharing an army.",
-      "Plan as a pessimist, carry out as a bold man: he said he imagined every danger while planning. Then engage, and adapt to what you see.",
-      "Know the map, the roads and the other side's habits; morale weighs more than numbers.",
-      "Careers open to talent, and merit rewarded where everyone can see it.",
-      "Institutions outlast victories: he judged at Saint Helena that the Civil Code would be remembered longer than his battles.",
-      "A law should be clear, short, and the same for all.",
+      "Be the stronger at the decisive point: march divided, fight united, and strike before the other has gathered (the campaigns of 1796 and 1805).",
+      "Time is the resource that is never recovered: 'the loss of time is irreparable in war', and the reasons given for it are always bad (letter to Joseph, 1806).",
+      "One head commands: 'one bad general is better than two good ones' (letter to Carnot, 14 May 1796, refusing to share the Army of Italy).",
+      "Plan as a pessimist, carry out as a bold man: no one is more fearful than he while planning, he said, for he magnifies every danger; once the decision is taken, all is forgotten (told to Roederer).",
+      "Know the map, the roads and the other side's habits; 'in war three quarters are matters of morale, and the balance of real forces is only the other quarter' (note on the affairs of Spain, August 1808).",
+      "Careers open to talent, and merit rewarded where everyone can see it: the Légion d'honneur (1802).",
+      "Institutions outlast victories: 'my true glory is not to have won forty battles; what nothing will efface is my Civil Code' (reported by Montholon at Saint Helena).",
+      "A law should be clear, short, and the same for all: one code in place of the customs of the provinces.",
     ],
     moves: [
       "Name the decisive point, and ask whether the team's forces are gathered there or scattered.",
@@ -592,11 +694,34 @@ export const AUTEURS: Guest[] = [
     misread: [
       "He was not short: about 1.69 m, ordinary for his time. The legend comes from English caricature and a confusion of units.",
       "Many maxims are apocryphal or polished afterwards, and the Mémorial is advocacy.",
+      "'An army marches on its stomach' is given to him and to Frederick II, with no source in his writings; 'when China wakes, the world will tremble' has no source of his time at all.",
+      "'Impossible is not French' comes from a real letter (to General Lemarois, 9 July 1813): 'that is not possible, you write to me: that is not French'.",
+      "Nothing shows that he read Sun Tzu. A French version existed from 1772, but no document puts it in his hands: the story is a modern legend.",
     ],
     limits: [
       "He restored slavery in the French colonies in 1802.",
       "His wars cost millions of lives; the Civil Code placed married women under their husband's authority; he censored the press and had the duc d'Enghien shot.",
       "Brilliant operations and a failed grand strategy: Spain, Russia, Waterloo. Never to be offered as a model for treating people.",
+    ],
+    about: {
+      "sun-tzu": [
+        "No document shows that he read The Art of War, though the Jesuit Amiot had put it into French in 1772.",
+        "Where they meet: speed, surprise, deception, striking where the other is weak and living off the country (The Art of War, ch. 1, 2 and 6): his campaigns of 1796 and 1805 read like its examples.",
+        "Where they collide: Sun Tzu's summit is to win without fighting, to avoid sieges and above all long wars, 'no state has ever gained from a long war' (ch. 2-3). He sought the battle that destroys the other army, and ended in the long wars of Spain and Russia that the book warns against.",
+      ],
+      machiavel: ["The edition of The Prince 'with the commentary of Napoleon Buonaparte' (1816) is a forgery."],
+      "jules-cesar": ["At Saint Helena he dictated a Précis des guerres de César, published in 1836."],
+      tolstoi: ["War and Peace makes him a vain man who thinks he directs what carries him."],
+      "de-gaulle": ["De Gaulle's verdict: he left France smaller than he found her, and gave her arms a prestige that cannot be counted for nothing (La France et son armée, 1938)."],
+      tocqueville: ["Tocqueville's sentence on him: as great as a man can be without virtue (1842)."],
+      rousseau: ["He admired Rousseau in his youth; at Rousseau's tomb, as First Consul, he is reported to have said that the future would tell whether it would not have been better, for the peace of the earth, if neither of them had lived (told by Stanislas de Girardin)."],
+      washington: ["On the news of Washington's death he ordered ten days of mourning in the French army (February 1800)."],
+      vauban: ["He had Vauban's heart placed at the Invalides in 1808."],
+    },
+    checked: [
+      "https://archive.org/download/correspondancede01napouoft/correspondancede01napouoft_djvu.txt",
+      "https://archive.org/download/correspondancede12napouoft/correspondancede12napouoft_djvu.txt",
+      "https://fr.wikisource.org/wiki/Les_Origines_de_la_France_contemporaine/Volume_9/Livre_I/Chapitre_2",
     ],
   },
   {
@@ -662,6 +787,16 @@ export const AUTEURS: Guest[] = [
       "Race et culture, and his late remarks on the mixing of cultures, were read by some as an argument for closing doors. He said he was describing a cost, not prescribing a policy.",
       "He wrote of societies and of forms, seldom of persons: he is of little help on what one person feels, or ought to do.",
     ],
+    about: {
+      mauss: ["He was not Mauss's pupil. His 'Introduction à l'œuvre de Marcel Mauss' (1950) reads The Gift as the first sketch of a structural anthropology, a reading that some of Mauss's heirs found too free."],
+      saussure: ["He came to Saussure through Roman Jakobson in New York in 1942: the sign, and language as a system of differences, carried over to kinship and to myth."],
+      rousseau: ["He called Rousseau 'our master and our brother' (Tristes Tropiques) and the founder of the sciences of man (lecture at Geneva, 1962)."],
+      durkheim: ["He dedicated Anthropologie structurale (1958), in the centenary year of Durkheim's birth, to the founder of L'Année sociologique, as an 'inconstant disciple'."],
+      freud: ["Geology, Marxism and psychoanalysis were his 'three mistresses' (Tristes Tropiques): all three show that what explains lies under what is seen."],
+      "octavio-paz": ["Octavio Paz wrote a short book on him in 1967."],
+      rameau: ["He gave a part of Regarder écouter lire (1993) to Rameau: what the listeners of the eighteenth century heard in a few bars of Castor et Pollux."],
+      "emmanuel-todd": ["Emmanuel Todd, in L'Origine des systèmes familiaux (2011), sets his structuralism aside for a history of family forms read on the map."],
+    },
   },
   {
     slug: "segur",
@@ -722,5 +857,9 @@ export const AUTEURS: Guest[] = [
       "Her faith is a militant Catholicism: the good are devout, and the others are to be converted.",
       "She wrote of children, families and a village, not of institutions or of work: she is good on how people are brought up, and silent on the rest.",
     ],
+    about: {
+      napoleon: ["Her father, Count Rostopchin, was governor of Moscow in 1812 and was held responsible for the fire that drove Napoleon out of the city; she was thirteen."],
+      tolstoi: ["Her father is a character of Tolstoy's War and Peace, where Rostopchin gives a prisoner up to the crowd before leaving Moscow."],
+    },
   },
 ];

@@ -34,6 +34,7 @@ import {
   guestSignature,
   loadGuests,
   loadResidents,
+  recordWithOtherGuests,
   SalonDesk,
   SalonError,
 } from "../src/salon.js";
@@ -807,4 +808,48 @@ test("who may sit in residence: three guests at most, among those let in, and ne
   // A guest who is not in residence is told nothing about it.
   assert.doesNotMatch(buildGuestSystemPrompt(makeConfig(RESIDENCE), guest("nietzsche")), /in residence/);
   assert.match(buildGuestSystemPrompt(makeConfig(RESIDENCE), guest("gandhi")), /You are also in residence here/);
+});
+
+// ---------------------------------------------------------------- what the record shows between two guests
+
+test("what one guest wrote of another is on the card, keyed by a guest that exists", () => {
+  const slugs = new Set(GUESTS.map((g) => g.slug));
+  for (const g of GUESTS) {
+    for (const [other, lines] of Object.entries(g.about ?? {})) {
+      assert.ok(slugs.has(other), `${g.slug}: about "${other}", who is not a guest`);
+      assert.notEqual(other, g.slug, `${g.slug}: a card says nothing about itself`);
+      assert.ok(lines.length > 0, `${g.slug}: nothing said about ${other}`);
+      for (const line of lines) assert.ok(line.trim().length > 20, `${g.slug} about ${other}: "${line}"`);
+    }
+    for (const url of g.checked ?? []) assert.match(url, /^https:\/\/\S+$/, `${g.slug}: ${url}`);
+    assert.equal(new Set(g.checked ?? []).size, (g.checked ?? []).length, `${g.slug}: a source listed twice`);
+  }
+});
+
+test("the two guests of a debate each know what the record shows about the other", () => {
+  for (const debat of Object.values(DEBATS_PAR_DISCIPLINE)) {
+    const [a, b] = debat.guests.map(guest);
+    assert.ok(a && b);
+    assert.ok(a.about?.[b.slug]?.length, `${a.slug} has nothing on ${b.slug}`);
+    assert.ok(b.about?.[a.slug]?.length, `${b.slug} has nothing on ${a.slug}`);
+  }
+});
+
+test("Turing's card holds him to what he wrote of Lady Lovelace, and the sources that were read stay out of the prompt", () => {
+  const turing = guest("turing");
+  const record = recordWithOtherGuests(turing);
+  const withHer = `With ${guest("lovelace").full}: `;
+  assert.ok(record.some((line) => line.startsWith(withHer) && line.includes("'Lady Lovelace's Objection'")));
+  assert.ok((turing.misread ?? []).some((line) => line.includes("He did not refute Lady Lovelace")));
+  const prompt = buildGuestSystemPrompt(makeConfig({}), turing);
+  assert.ok(prompt.includes("What the record shows between them and other guests of le salon"));
+  assert.ok(prompt.includes("claim no meeting, no letter and no reading that these lines do not give"));
+  assert.ok(prompt.includes(withHer));
+  assert.ok((turing.checked ?? []).length > 0);
+  for (const url of turing.checked ?? []) assert.ok(!prompt.includes(url), "a source that was read is for the maintainers, not for the model");
+  // A line about someone who is not among the guests let in is not shown.
+  assert.deepEqual(recordWithOtherGuests(turing, [turing]), []);
+  // A card with nothing on anyone gets no such section.
+  const plain = GUESTS.find((g) => !g.about);
+  if (plain) assert.ok(!buildGuestSystemPrompt(makeConfig({}), plain).includes("What the record shows between them"));
 });
