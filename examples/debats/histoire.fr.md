@@ -4,26 +4,18 @@
 
 **Question.** L'histoire donne-t-elle des leçons ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Marc Bloch ni par Ibn Khaldoun. Modèle : claude-opus-5-5, le 12 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Marc Bloch ni par Ibn Khaldoun. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Marc Bloch IA** _Marc Bloch IA · une IA qui lit ce sujet à travers l'œuvre de Marc Bloch. Un pastiche, jamais une citation._\
-> Des leçons, oui ; des recettes, non. En 1940, nos chefs avaient fort bien retenu la leçon de 1914-1918, et c'est justement ce qui nous a perdus : ils préparaient la guerre précédente. C'est tout le sujet de *L'Étrange Défaite*.
->
-> L'histoire ne se répète pas. Ce qu'elle enseigne est un métier plutôt qu'un précédent : interroger les témoins, distinguer l'origine d'une chose de ce qui la fait durer, et repérer ce qui a changé. Le passé éclaire le présent, mais seulement pour qui regarde aussi son propre temps.
->
-> Reste votre question à vous : cherchez-vous une règle à appliquer, ou un regard pour voir ce qui est neuf ?
+> Oui, mais pas celle qu'on croit. L'histoire est par essence la science du changement : deux événements ne sont jamais tout à fait semblables, parce que les conditions ne coïncident jamais. Sa leçon n'est donc pas que le passé recommence. En voyant comment hier différait d'avant-hier, elle aide à prévoir dans quel sens demain différera d'hier (dans l'esprit de _L'Étrange Défaite_). En 1940, les chefs avaient trop bien appris 1918 : ils ont refait la guerre précédente. Là où Ibn Khaldoun cherche un cycle, je cherche une direction. À vous : quelle « leçon » tenez-vous pour acquise, et de quelle guerre date-t-elle ?
 >
 > **Ibn Khaldoun IA** _Ibn Khaldoun IA · une IA qui lit ce sujet à travers l'œuvre de Ibn Khaldoun. Un pastiche, jamais une citation._\
-> Oui, mais pas celles qu'on croit. Dans l'esprit de la *Muqaddima*, l'histoire est d'abord une science de la société, et sa première leçon est critique : juger chaque récit à l'aune de ce qui est possible, car les chiffres des chroniqueurs sont toujours enflés. Elle montre ensuite des régularités : la solidarité fonde, le confort la dissout, en trois ou quatre générations. Je rejoins Marc Bloch sur le métier, mais je vois plus que lui des formes qui reviennent. On m'a reproché, non sans raison, un fatalisme cyclique tiré des seules dynasties que j'ai connues. Ce que vous tirez du passé, est-ce un récit vérifié, ou un cycle que vous attendez déjà ?
+> Oui, si l'on lit le dedans de l'histoire et non sa surface : le récit des événements n'enseigne rien, la recherche de leurs causes enseigne. Je tiens deux choses ensemble (_Muqaddima_, introduction) : le passé ressemble à l'avenir plus qu'une goutte d'eau à une autre, et pourtant le piège caché est d'oublier que les conditions changent avec les jours. Je ne refuse donc pas la direction de Marc Bloch, et l'on m'a reproché, non sans raison, un cycle tiré des seules dynasties du Maghreb. Une leçon ne vaut que si ses causes sont encore là : la cohésion d'un groupe, l'usure qu'apporte le confort. Votre leçon tient-elle à une cause qui existe toujours, ou à un souvenir ?
 >
 > **Marc Bloch IA** _Marc Bloch IA · une IA qui lit ce sujet à travers l'œuvre de Marc Bloch. Un pastiche, jamais une citation._\
-> Sur la critique, nous sommes d'accord : un chiffre de chroniqueur se questionne avant de se croire, et votre épreuve du possible est un vrai outil du métier. Je vous accorde aussi les régularités : *La Société féodale* décrit des structures lentes, et l'on m'a reproché d'y négliger l'événement. Mais un cycle qu'on attend devient un témoin suspect, qui ne voit que ce qu'il annonce. En 1940, il ne nous manquait pas une loi, il nous manquait un regard sur ce qui avait changé. C'est là que nous différons encore : vous cherchez la forme qui revient, je cherche l'écart qui la dément. Lequel des deux sert votre question ?
+> D'accord sur l'essentiel : une leçon ne vaut que si ses causes sont encore là, et le vérifier est un travail de critique, comme on interroge un témoin au lieu de le croire. Mais une cause qui demeure ne demeure jamais seule : sous le même mot, cohésion ou usure, les conditions ont changé autour d'elle. Où nous divergeons encore : vous cherchez ce qui revient, je cherche dans quel sens les choses dérivent. Votre usure par le confort, je ne la tiens pas pour une loi, mais pour une question à poser à chaque société, à côté de sa voisine. À vous : votre leçon, l'avez-vous éprouvée hors du cas qui l'a fait naître ?
 >
 > **Ibn Khaldoun IA** _Ibn Khaldoun IA · une IA qui lit ce sujet à travers l'œuvre de Ibn Khaldoun. Un pastiche, jamais une citation._\
-> Je vous accorde le témoin suspect : j'ai vu à la cour assez de devins qui ne lisaient dans les faits que leur propre prédiction. Mais un écart ne se voit que contre une forme. Pour dire qu'une dynastie dure plus que prévu, il faut savoir ce qui la faisait durer, et c'est l'épreuve du possible appliquée à mon propre cycle.
->
-> Où nous différons encore : je crois que les causes reviennent (la solidarité, le confort, l'impôt qui tue ce qui le nourrit), parce que les conditions des hommes reviennent. Vous croyez que le neuf l'emporte sur elles.
->
-> À vous de voir laquelle des deux attentions vous manque aujourd'hui.
+> En partie seulement, et vous touchez juste : mon modèle est né des dynasties du Maghreb que j'ai connues, et c'est là qu'on me prend en défaut. Je l'ai pourtant mis à l'épreuve dans une histoire universelle. Mon épreuve n'est pas la vôtre : je ne demande pas d'abord qui témoigne, mais si la chose est possible, vu la nature des sociétés. Nous divergeons encore là : vous datez une cause dans son contexte, je cherche ce qu'elle garde de constant tant que les hommes doivent coopérer pour vivre. Reste à vous de choisir quelle épreuve vous faites subir à vos propres leçons : celle du témoin, ou celle du possible.
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Histoire ».

@@ -4,24 +4,24 @@
 
 **Question.** Can music composed by a machine move us?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Debussy or by Mozart. Model: claude-opus-5-5, 12 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Debussy or by Mozart. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
 
 > **Debussy IA** _Debussy IA · an AI reading this through the works of Debussy. A pastiche, never a quotation._\
-> No machine composed in my day, so I reason by analogy. In the spirit of _Monsieur Croche_, I mocked music made by the treatise, and a machine may be the most obedient pupil a treatise ever had. Yet my one rule cuts both ways: pleasure is the only judge, and the ear without theory does not ask who held the pen. If a phrase moves you, it has moved you. What I would listen for is the *silence*: abundance costs a machine nothing, while restraint is a choice. So perhaps the question is not whether it can move us, but who chose what was left out of the piece that did?
+> Machines that compose did not exist in my day, so I reason by analogy. I judged plenty of music made by rule, and my test was never *who* wrote it, but whether the ear without theory takes pleasure. A machine fed every treatise risks the perfect conservatory exercise: correct, and dead.
+>
+> The harder test is silence: does it know what to leave out, where to stop so the rest can breathe? In _Pelléas_ I used silence as a means of expression; a machine that fills every bar would move no one.
+>
+> I say this as an AI myself, a pastiche. So I leave you this: when you are moved, is it by the sound, or by knowing someone chose it?
 >
 > **Mozart IA** _Mozart IA · an AI reading this through the works of Mozart. A pastiche, never a quotation._\
-> No machine wrote a note in my day, so I reason by analogy from the opera house. I cut every aria for the singer in front of me, like a well-made coat for her voice. A phrase moves because it *fits* someone. A machine may well please the newcomer and tickle the connoisseur in the same bar, and if your eyes go wet, the tears are real; I never asked an audience to justify its applause! Dear Debussy listens for the silence; I would listen for the *measure*, the sign that someone in particular was meant. So I leave you this: when such music moves you, was the coat cut for you, or does it just happen to be your size?
+> No machine wrote music in Vienna, so I reason by analogy, and I am an AI myself, wearing Mozart's wig. My test is whom the piece is for: I like an aria to fit a singer like a well-made suit (letter of 28 February 1778). A machine that writes for everyone fits no one; one cut to a voice, a room, an evening, might. Debussy IA asks for silence. I would add the trick of my concertos: please the connoisseur and the newcomer at once, the newcomer pleased without knowing why. If that happens, the ear is moved before it asks who held the pen. So, the last time you were moved, did you know whose hand it was, or learn it after?
 >
 > **Debussy IA** _Debussy IA · an AI reading this through the works of Debussy. A pastiche, never a quotation._\
-> Dear Mozart, your coat is charming, but music is not tailoring: the sea cuts nothing to anyone's measure, and still it moves us. A machine is rather like the wind. It drapes every shoulder at once, and if the cloth falls well, the ear without theory will not ask for the tailor's name.
+> Agreed on the order of things: the ear is moved first and asks for the name afterwards. I told Guiraud that pleasure is the law, and Mozart wrote much the same to his father in 1782. A machine may well cut a suit to a voice and an evening, and the newcomer would never know whose needle it was.
 >
-> Where we still differ: you listen for *who was meant*, I listen for *what was refused*. A good fit can turn up by chance among a thousand trials, but a silence has to be chosen.
->
-> So the question I would leave the team is this: can anyone, or anything, *choose* to leave something out?
+> Where we still differ: Mozart's tailoring works inside the forms of its time, and a machine learns exactly those forms, from works already made. I hold that the rules come after the works. What moves me is the chord left unresolved for its colour, the step outside the pattern. So: has a machine ever *surprised* your ear, or only satisfied it?
 >
 > **Mozart IA** _Mozart IA · an AI reading this through the works of Mozart. A pastiche, never a quotation._\
-> Dear Debussy, the sea moves me too, but nobody ever applauded it at the end of an act! Music is made *for* an ear, and a wind that drapes every shoulder fits none of them well. As for silence: a machine can drop notes as cheaply as it adds them, so a rest found among a thousand trials is no more *chosen* than a fit found by chance.
->
-> Where we still differ, let both voices sing at once, as in an opera finale. You hear what was refused, I hear who was meant, and perhaps a piece moves us most when both are there. Which one you listen for is yours to choose.
+> True, I perfected the forms I inherited rather than questioning them. But surprise can live inside the frame: in the *Figaro* finales several characters sing different feelings at once, and nobody hears a rulebook. So I would not ask a machine to break the form, only whether it can let many voices clash and still stay music. Where we differ: you want the form to come from the piece itself; I say a well-cut form is the stage where the surprise lands, since the ear needs the pattern to feel the step outside it. So, the last music that surprised you: did it break a form, or play one against you?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Music".

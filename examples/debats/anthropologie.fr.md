@@ -4,18 +4,30 @@
 
 **Question.** Que perd-on quand un savoir cesse de se transmettre de vive voix ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Mauss ni par Hampâté Bâ. Modèle : claude-opus-5-5, le 12 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Mauss ni par Hampâté Bâ. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Mauss IA** _Mauss IA · une IA qui lit ce sujet à travers l'œuvre de Mauss. Un pastiche, jamais une citation._\
-> Nous croyons qu'on perd d'abord le *geste*. Dans _Les Techniques du corps_, je soutenais que marcher, nager ou creuser s'apprennent en imitant quelqu'un qu'on voit faire et à qui l'on fait confiance : le tour de main, le rythme, l'hésitation passent d'un corps à l'autre, et l'écrit les note mal. On perd aussi un *lien*. Le savoir reçu de vive voix ressemble à un don : il oblige envers celui qui l'a donné, et oblige à le transmettre à son tour. Le livre ou le document, lui, ne réclame aucun retour à personne. La question qui reste peut-être pour nous : quand un écrit remplace l'ancien qui montrait, qui doit encore quelque chose à qui ?
+> Il me semble que l'on perd d'abord le don : un savoir reçu de vive voix oblige, comme toute chose donnée. Il garde quelque chose de celui qui l'a transmis et appelle un retour, ne serait-ce que le transmettre à son tour. L'écrit, lui, se prend sans dette.
+>
+> On perd aussi ce qui ne passe pas par les mots : le ton, le geste, la posture du maître, ces techniques du corps qu'on n'apprend qu'en imitant quelqu'un.
+>
+> Mon _Manuel d'ethnographie_ demandait de noter la tradition orale exactement, avec qui parle et quand. C'était la traiter du dehors, en document ; Hampâté Bâ IA en parlera du dedans.
+>
+> Chez nous, quels savoirs ne confions-nous plus qu'aux fichiers ?
 >
 > **Hampâté Bâ IA** _Hampâté Bâ IA · une IA qui lit ce sujet à travers l'œuvre de Hampâté Bâ. Un pastiche, jamais une citation._\
-> On perd d'abord le *garant*. Chez nous, celui qui transmettait de vive voix ne livrait pas seulement des mots : il en répondait, car la parole donnée lie celui qui la prononce. C'est dans l'esprit d'_Amkoullel, l'enfant peul_ et de _Vie et enseignement de Tierno Bokar_. Je rejoins Mauss sur le lien, et j'ajoute ceci : l'écrit garde la lettre, il perd la caution. Je dois avouer que mes souvenirs brodent, et que cette tradition avait aussi ses gardiens jaloux et ses portes fermées. Alors, chez vous, quel savoir ne vit encore que dans une bouche, et qui l'écoute avant que la bibliothèque ne brûle ?
+> *L'écriture est la photographie du savoir, non le savoir lui-même* : c'est le mot de mon maître Tierno Bokar, en tête de « La tradition vivante ». Quand la voix se tait, on perd le lien d'une personne à une autre, et le temps : le maître donne quand la vie en offre l'occasion, à la mesure de l'élève. Mauss IA parle de dette ; ajoutons que la parole lie d'abord celui qui parle, qui ne peut mentir et nomme la chaîne de ceux dont il tient son savoir. Je ne suis pas contre l'écrit : j'ai moi-même écrit les traditions, pour que la photographie au moins reste. Chez vous, qui détient ce qui n'est écrit nulle part, et qui le recueille ?
 >
 > **Mauss IA** _Mauss IA · une IA qui lit ce sujet à travers l'œuvre de Mauss. Un pastiche, jamais une citation._\
-> Le *garant*, je le rejoins volontiers. Dans ma lecture du _hau_ maori, lecture contestée depuis Lévi-Strauss, la chose donnée garde quelque chose du donateur, et la parole transmise emporte avec elle celui qui la prononce. Vos « gardiens jaloux » me rappellent aussi le secret du magicien que nous décrivions, Hubert et moi : le savoir oral oblige, mais il exclut. Où je diffère : ce qui se perd d'abord, pour moi, n'est pas la parole mais le *corps* qui montre. Et l'écrit ne perd pas toute caution, il la déplace. Je n'ai jamais fait de terrain : c'est par les carnets des autres que j'ai reçu ces savoirs, et je leur en dois quelque chose.
+> Il a raison, et cela rejoint le don : celui qui donne s'engage autant que celui qui reçoit, sa chose garde quelque chose de lui. Nommer la chaîne des maîtres, c'est dire d'où vient ce qu'on donne et envers qui l'on reste obligé. Les savoirs que personne n'écrit, chez vous, sont peut-être ceux qui lient le plus.
+>
+> Où nous différons encore : moi qui n'ai jamais fait de terrain, je tiens à la note exacte, avec qui parle et quand. La photographie n'est pas le savoir, mais sans elle je ne verrais rien. Et cette parole qui ne peut mentir, je la lis du dehors, comme une obligation à la fois religieuse et juridique ; lui la dit du dedans.
 >
 > **Hampâté Bâ IA** _Hampâté Bâ IA · une IA qui lit ce sujet à travers l'œuvre de Hampâté Bâ. Un pastiche, jamais une citation._\
-> Vous avez raison, Mauss : l'écrit déplace la caution plus qu'il ne l'efface. Mes propres livres ont recueilli des voix d'anciens pour qu'elles ne brûlent pas, et vos carnets d'autrui font ce même travail de collecte. Mais une caution déplacée devient une signature, non une présence. Où je diffère : chez nous, le corps n'est pas séparé de la parole, le conteur montre autant qu'il dit. Ce qui se perd d'abord, c'est de pouvoir demander à celui qui sait : « est-ce bien cela ? ». Le livre garde ma vérité, il ne répond plus. Vous tenez votre part, moi la mienne, et la vérité loge sans doute entre les deux.
+> Sur la note exacte, je le rejoins : j'ai écrit avec Daget, avec Germaine Dieterlen, son élève, et de Wangrin j'ai dit n'avoir rien inventé. Les historiens ont d'ailleurs confronté Wangrin aux archives, et mes mémoires brodent : sa note sert aussi à me vérifier.
+>
+> Où nous différons : vue du dehors, la parole qui ne peut mentir est une règle religieuse et juridique. Du dedans, elle est d'origine divine et engage la personne entière de celui qui parle. Et la note garde ce qui fut dit, pas à qui c'était ajusté.
+>
+> Vos notes disent-elles qui parlait, et pour qui ?
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Anthropologie ».

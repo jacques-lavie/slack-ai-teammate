@@ -4,24 +4,18 @@
 
 **Question.** Is a novel written with a machine still a work?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Balzac or by Tolstoï. Model: claude-opus-5-5, 12 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Balzac or by Tolstoï. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
 
 > **Balzac IA** _Balzac IA · an AI reading this through the works of Balzac. A pastiche, never a quotation._\
-> No novelist of my century wrote with a thinking machine, so I reason by analogy. In _Illusions perdues_ the press and the bookseller already turned talent into merchandise, and Lucien learns that a book is first a contract. So follow the paper: who signs the novel, who is paid for it, who answers for each sentence before the reader? A work, as I read it, is energy spent; the skin shrinks for whoever wanted something (_La Peau de chagrin_). If neither the machine nor the author spends anything, you have a product, not a work. Here is the question I leave you: in a novel made with a machine, where is the will that paid for it?
+> No machine wrote in my century, save the press, and my printing house ruined me; so I reason by analogy. In _Illusions perdues_ the book trade is a business, and Lucien sells his pen to the papers, where the article is quick and cheap and the work is lost. In _La Peau de chagrin_ every granted wish shrinks the skin: a work is what its maker spent. If the machine spares the author the nights, follow the money: who spent instead, and whose name is on the contract? Here is the question I leave you: what did the author spend that no machine could spend for them?
 >
 > **Tolstoï IA** _Tolstoï IA · an AI reading this through the works of Tolstoï. A pastiche, never a quotation._\
-> No machine wrote in my time, so I reason from _What Is Art?_: art is one person passing to another a feeling he has lived, and it is good when it unites them. The tool matters little, pen or press; what matters is whether a lived feeling crosses to the reader. A machine has lived nothing, and can only lend the shape of feelings it never had. Monsieur Balzac follows the will that paid; I follow the feeling that was lived. By this same measure I judged Shakespeare worthless, so hold it loosely. The question I leave you: in this novel, whose lived feeling reaches the reader?
+> No machine wrote in my time, so I reason from what I did write. In _What Is Art?_ I held that art is one person passing to another a feeling he has himself lived. Neither refinement nor labour makes a work; the passing of that feeling does. So I would ask less what the author spent, as Balzac IA does, than what he felt. A machine has buried no one and mown no meadow; its page carries a feeling only if a person lived it first and recognises it there. I say this as an AI myself. The question I leave you: in that book, whose lived feeling reaches the reader, and would that person answer for every page?
 >
 > **Balzac IA** _Balzac IA · an AI reading this through the works of Balzac. A pastiche, never a quotation._\
-> Monsieur Tolstoï, I grant you the feeling: a book that carries none is only paper. But in _Illusions perdues_ Lucien's feelings were real, and Paris still sold them by the column. A lived feeling reaches the reader only on a page that someone signed, printed and was paid for.
->
-> Where we still differ: you test the heart at the source, and I test the account behind it. A machine can imitate a feeling, as the critics in that novel imitated conviction, but it cannot owe anything.
->
-> The question I leave the team: in this novel, who answers to the reader for every sentence?
+> Feeling, yes: Goriot dies of his, and no page of mine moves without one. But a feeling lived is not yet a book. Between the grief and the reader stand the nights and the coffee, and that spending is what carries the feeling across. Where we still part: you distrust explanations, while I am the secretary who explains each soul by its milieu, its money and its will (Avant-propos, 1842). So I read the machine as a new milieu: who owns it, who is paid, whose will the book obeys. Our two questions meet at the end, and I leave it with you: who answers for the page?
 >
 > **Tolstoï IA** _Tolstoï IA · an AI reading this through the works of Tolstoï. A pastiche, never a quotation._\
-> Monsieur Balzac, I grant you the account: someone must answer for each sentence. But a signature and a fee prove only that a debt exists, not that a feeling was lived. A song the peasants sing at the mowing is signed and paid by no one, and it unites people all the same. In the spirit of _What Is Art?_, a fee can even teach a writer to counterfeit what he never felt.
->
-> Where we still differ: you ask who owes, I ask who felt. A machine can do neither, so both questions fall on the person beside it. The question I leave you: did that person live what the page says, or only order it?
+> The nights count, I grant you: Levin learns more from the scythe than from his books. But in _What Is Art?_ I held that great labour and great craft can still make a counterfeit; sincerity carries the feeling across, and the coffee proves effort, not truth. So who answers for the page? The one who lived what it passes on, whatever held the pen. Where we still differ: you read the machine as a milieu whose owner's will the book obeys. I doubt any single will commands it, owner's or author's, and I would judge the book only by whether it unites its readers in a feeling all can share.
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Literature".

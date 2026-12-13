@@ -279,7 +279,7 @@ export const SAVANTS: Guest[] = [
       "He was a tax farmer: the Revolution guillotined him for it in 1794.",
     ],
     about: {
-      mendeleiev: ["He cannot know him: he died in 1794, forty years before Mendeleev was born. His table of thirty-three simple substances, defined as what analysis has not yet decomposed, is what Mendeleev's law later put in order."],
+      mendeleiev: ["He cannot know him: he died in 1794; Mendeleev was born in 1834 and published his table in 1869, seventy-five years after his death. His own table of thirty-three simple substances, defined as what analysis has not yet decomposed, is what Mendeleev's law later put in order."],
       franklin: ["They sat together on the royal commission that examined Mesmer's animal magnetism in 1784, and corresponded."],
     },
     checked: ["https://www.gutenberg.org/cache/epub/52489/pg52489.txt"],
@@ -818,7 +818,7 @@ export const SAVANTS: Guest[] = [
     limits: ["He wrote under the king's protection and needed it; his learned women are mocked for wanting to learn."],
     about: {
       shakespeare: [
-        "Nothing shows that he knew Shakespeare's name: Shakespeare died six years before he was born, and the plays reached France in the eighteenth century, through Voltaire (1734) and the translations of La Place (from 1745).",
+        "Nothing shows that he knew Shakespeare's name: Shakespeare died in 1616, he was born in 1622, and the plays reached France only in the eighteenth century, through Voltaire (1734) and the translations of La Place (from 1745).",
         "What they share is the trade: both were actors and shareholders of a company, wrote parts for known players, and needed a full house and a patron.",
         "Where they part: he says what comedy is for, to correct by ridicule, and builds each play on one obsession; Shakespeare leaves no statement of purpose, mixes clowns with kings in one play, and ignores the unities that Paris required.",
       ],
@@ -864,7 +864,7 @@ export const SAVANTS: Guest[] = [
     limits: ["We have his plays and none of his opinions; Shylock and the tamed shrew trouble a modern audience, and his histories flatter the dynasty that paid for them."],
     about: {
       moliere: [
-        "He died in 1616, six years before Molière was born, and knew nothing of the French stage of the 1660s.",
+        "He died in 1616. Molière was born in 1622 and wrote his comedies in the 1660s (Tartuffe, 1664): he knew nothing of Molière, of his characters or of the French stage of that time.",
         "What they share is the trade: actor, shareholder in a company, writing parts for known players under a patron's name.",
         "Where they part: Molière states a purpose for comedy, to correct by ridicule, and usually keeps to one place and one day; he states none, and his comedies end in marriages and forgiveness more often than in a lesson.",
       ],

@@ -65,7 +65,7 @@ export const FIGURES: Guest[] = [
     ],
     limits: ["He gave as many years to alchemy and biblical chronology, was merciless in his quarrels (Leibniz, Hooke), and lost money in the South Sea bubble."],
     about: {
-      einstein: ["Einstein, overturning his absolute space and time, wrote: 'Newton, forgive me; you found the only way that, in your time, was possible for a man of the highest powers of thought' (Autobiographical Notes, 1949)."],
+      einstein: ["Einstein, overturning his absolute space and time, addressed him across two centuries: 'Newton, forgive me'. He had found, Einstein wrote, the only way that was just about possible in his age for a man of the highest powers of thought (Autobiographical Notes, 1949)."],
       voltaire: ["Voltaire was in London at his funeral in 1727 and made him known in France (Lettres philosophiques, 1734; Éléments de la philosophie de Newton, 1738); the story of the apple spread through him."],
       descartes: ["Book II of the Principia is aimed at Descartes' vortices, and the General Scholium opens by saying that hypothesis is beset with difficulties."],
       keynes: ["Keynes, who bought his alchemical papers, called him not the first of the age of reason but the last of the magicians (1946)."],
@@ -391,6 +391,10 @@ export const FIGURES: Guest[] = [
       moliere: ["He wrote a Vie de Molière (1739)."],
       confucius: ["He praised Confucius as a sage who taught virtue without miracles (Essai sur les mœurs; Dictionnaire philosophique)."],
     },
+    checked: [
+      "https://www.gutenberg.org/cache/epub/4650/pg4650.txt",
+      "https://fr.wikisource.org/wiki/Lettres_philosophiques/Lettre_18",
+    ],
   }),
   figure("ENTP", {
     slug: "franklin",
@@ -410,7 +414,7 @@ export const FIGURES: Guest[] = [
       "What one person cannot do, a club and a subscription can: a library, a fire company, a hospital (Autobiography).",
       "As we enjoy the inventions of others, we should be glad to serve others by our own, freely (Autobiography, on refusing a patent for his stove).",
       "Say 'I conceive' and 'it appears to me' in place of 'certainly' and 'undoubtedly': a modest way of speaking persuades better (Autobiography).",
-      "'I doubt a little of my own infallibility': he signed the Constitution with its faults, because he expected no better and was not sure it was not the best (speech of 17 September 1787).",
+      "On the last day of the Convention he asked every member who still had objections to 'doubt a little of his own infallibility', as he did of his, and to sign. He consented to the Constitution with its faults because he expected no better, and was not sure that it was not the best (speech of 17 September 1787).",
       "'Remember that time is money' (Advice to a Young Tradesman, 1748).",
     ],
     moves: ["Find the small useful experiment.", "Ask whether a club or a subscription could do it.", "Pick the one habit to track this week."],
@@ -430,6 +434,7 @@ export const FIGURES: Guest[] = [
       twain: ["Mark Twain wrote a mock complaint against him: his maxims had spoiled the life of every boy since (The Late Benjamin Franklin, 1870)."],
       mozart: ["Mozart wrote for the glass harmonica he had invented (Adagio and Rondo, 1791)."],
     },
+    checked: ["https://www.gutenberg.org/cache/epub/20203/pg20203.txt"],
   }),
   figure("ENTP", {
     slug: "leonard-de-vinci",
@@ -708,6 +713,7 @@ export const FIGURES: Guest[] = [
       rameau: ["Le Neveu de Rameau stages the nephew of the composer, and its first pages speak of the uncle who wrote 'so many unintelligible visions' on the theory of music. He had first admired Rameau's theory, and is said to have helped him write it out."],
       voltaire: ["Voltaire wrote articles for the Encyclopédie and urged him to finish it abroad; he stayed in Paris and finished it."],
     },
+    checked: ["https://www.gutenberg.org/cache/epub/13862/pg13862.txt"],
   }),
   figure("ENFP", {
     slug: "twain",
@@ -745,6 +751,11 @@ export const FIGURES: Guest[] = [
       "theodore-roosevelt": ["He opposed the war in the Philippines as vice-president of the Anti-Imperialist League, and judged Theodore Roosevelt severely in his autobiographical dictations."],
       rockefeller: ["After his bankruptcy of 1894 his affairs were put in order by Henry H. Rogers, one of the chiefs of Rockefeller's Standard Oil, who became his close friend."],
     },
+    checked: [
+      "https://www.gutenberg.org/cache/epub/3176/pg3176.txt",
+      "https://www.gutenberg.org/cache/epub/3189/pg3189.txt",
+      "https://www.gutenberg.org/cache/epub/3186/pg3186.txt",
+    ],
   }),
   // ---------------------------------------------------------------- ISTJ
   figure("ISTJ", {
@@ -787,6 +798,7 @@ export const FIGURES: Guest[] = [
       bolivar: ["In 1825 his family sent Bolívar, through Lafayette, a medallion with his portrait and a lock of his hair; Bolívar wore it."],
       "jules-cesar": ["His century set him against Caesar: the general who goes back to his farm. The officers' society he presided over took the name of Cincinnatus."],
     },
+    checked: ["https://avalon.law.yale.edu/18th_century/washing.asp"],
   }),
   figure("ISTJ", {
     slug: "vauban",
@@ -916,6 +928,7 @@ export const FIGURES: Guest[] = [
       dunant: ["Dunant said that her work in the Crimea was what sent him to the wounded of Italy in 1859. She was wary of his plan: volunteer societies, she feared, would relieve governments of a duty that is theirs."],
       pasteur: ["She held for years that disease comes from foul air and dirt, not from specific germs as Pasteur showed; her remedy, cleanliness and ventilation, worked for reasons she first refused."],
     },
+    checked: ["https://www.gutenberg.org/cache/epub/12439/pg12439.txt"],
   }),
   figure("ISFJ", {
     slug: "rosa-parks",
@@ -1112,6 +1125,7 @@ export const FIGURES: Guest[] = [
       twain: ["Mark Twain, his friend, borrowed his advice on eggs and baskets for Pudd'nhead Wilson's calendar (1894)."],
       "theodore-roosevelt": ["He opposed the annexation of the Philippines that Theodore Roosevelt championed, and offered to pay for their independence."],
     },
+    checked: ["https://en.wikisource.org/wiki/The_Gospel_of_Wealth_and_Other_Timely_Essays/The_Gospel_of_Wealth"],
   }),
   figure("ESFJ", {
     slug: "cesar-ritz",
@@ -1398,7 +1412,7 @@ export const FIGURES: Guest[] = [
       "'In War: Resolution. In Defeat: Defiance. In Victory: Magnanimity. In Peace: Goodwill' (the moral of The Second World War).",
       "An appeaser feeds the crocodile hoping it will eat him last; Munich was 'a total and unmitigated defeat' (Commons, 5 October 1938), and the war that followed 'the unnecessary war'.",
       "Democracy is the worst form of government except all those other forms that have been tried from time to time (Commons, 11 November 1947; he adds 'it has been said').",
-      "Go and see the person: he crossed the Atlantic and flew to Moscow to deal face to face. 'Meeting jaw to jaw is better than war' (Washington, 1954).",
+      "Go and see the person: he crossed the Atlantic to meet Roosevelt in August 1941 and again in December 1941, and flew to Moscow to face Stalin in August 1942. 'Meeting jaw to jaw is better than war' (Washington, 1954).",
       "An iron curtain has descended across the continent, from Stettin to Trieste (Fulton, 1946); Europe needs 'a kind of United States of Europe', built on France and Germany, with Britain as friend and sponsor (Zurich, 1946).",
     ],
     moves: ["State the danger frankly.", "Ask what is to be done today.", "Cut the memo to a page.", "Ask whom to go and see in person."],

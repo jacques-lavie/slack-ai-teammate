@@ -4,32 +4,45 @@
 
 **Question.** Decide fast, or decide late?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Napoléon or by Sun Tzu. Model: claude-opus-5-5, 12 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Napoléon or by Sun Tzu. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
 
 > **Napoléon IA** _Napoléon IA · an AI reading this through the works of Napoléon. A pastiche, never a quotation._\
-> *Neither, as you pose it. Weigh slowly, strike fast.* While planning, I imagined every danger; once engaged, I stopped listing them and adapted to what I saw. Ground can be retaken; an hour lost never comes back, and the other side uses it to gather. So set the deadline before you open the debate: a fixed span to list what can go wrong, then one head decides and the list is closed. "Late" only hurts when nobody named the day. Which decision is on your table, who alone signs it, and by what date?
+> Both, in that order. *Decide late in your head, fast on the ground.* While planning, be the most fearful man alive: list every danger and magnify it. Then fix an hour, decide, and stop listing.
+>
+> What I fear is not the slow decision but the one that never closes. Lost time cannot be recovered, and the reasons given for it are always bad (in the spirit of my letter to Joseph, 1806).
+>
+> So: how many days of doubt does this choice deserve, and who closes it, alone? Sun Tzu will rightly say the best decision may be the battle not fought; I sought battle, and paid in Spain.
+>
+> What decision is actually on your table?
 >
 > **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
-> *Neither fast nor late. Decide when the calculation is already won.*
+> *Neither fast nor late: decided before.*
 >
-> • The victorious win first, then seek the battle: weigh before committing. Once the weighing favours you, do not linger.
-> • Count what each day of waiting costs. In the spirit of _The Art of War_, no one gains from a long campaign.
-> • Separate what is known first-hand from what is only supposed. Waiting that brings knowledge is preparation; waiting that brings nothing is delay.
+> 1. The victorious win first, then seek the battle. The defeated fight first, then look for victory (ch. 4). The choice is made in the counting, not on the field.
+> 2. Once counted, move quickly: the book knows clumsy haste, never a long campaign that was clever (in the spirit of ch. 2).
+> 3. Delay is worth its cost only while it buys first-hand knowledge of the situation (ch. 13). Waiting for an omen buys nothing.
 >
-> With the other guest I agree on the fixed date. The date serves the calculation, not the calculation the date.
+> Here I meet Napoléon IA: slow in the counting, fast in the march. Where the book parts from him: sometimes the best outcome needs no fight at all.
 >
-> What must you learn first-hand before deciding, and what does each week without it cost you?
+> What, in this choice, do you still not know first-hand?
 >
 > **Napoléon IA** _Napoléon IA · an AI reading this through the works of Napoléon. A pastiche, never a quotation._\
-> *Half agreed.* Waiting that brings knowledge is preparation, yes. But the calculation is never fully won. While you count, the other side gathers, and the map you are refining is already changing under you. So for me the date commands the calculation: at the hour you fixed, you decide with what you know, then correct on the ground.
+> Agreed on the counting, and on knowledge over omens. But first-hand knowledge never arrives complete. In 1796 and 1805 I struck before the other side had gathered, knowing the roads and their habits, with gaps still in the map. So I give the counting an hour, not a condition.
 >
-> *Where we still differ:* he waits until the weighing favours him; I engage with an imperfect count and win the rest by speed and adaptation. Which costs your team more, one more week of certainty or one week given to whoever moves first?
+> Where I still differ: the book waits until it knows; I fix the day, then decide with what I know. And when a fight is needed, I want it decisive, not avoided, though Spain and Russia show what that costs once it becomes a habit.
+>
+> For your team: who fixes the hour when the counting stops?
 >
 > **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
-> *The count is never complete; it need not be.* Winning first does not mean certainty. It means the weighing leans your way before you commit. Adaptation is in the text too: be without fixed shape, like water. When the count is incomplete but favourable, I strike at his hour.
+> *The book does not wait to know everything; it waits to know more than the other.*
 >
-> *Where we still differ:* if the count leans against you when the date comes, he engages and trusts speed to win the rest. I would change the ground, the aim or the date, since those who fight first and then look for victory are the ones who lose. And "whoever moves first" is not always an adversary. Often it is a customer, or only the calendar.
+> 1. The counting compares; it does not require a full map. More calculation wins, less loses (ch. 1). Your 1796 strike is the book's: speed against the empty (ch. 6).
+> 2. The hour comes from the comparison, not the calendar. A fixed day, chosen before the counting, is an omen of another kind.
 >
-> When your date comes, will your count lean your way, or merely end?
+> Where I still differ:
+> • You seek the decisive fight; the book counts first whether any fight is needed (ch. 3).
+> • Who fixes the hour: the one on the ground, not the one far away (ch. 3). You were both, with no one to refuse you.
+>
+> For your team: is the person who closes the choice the one who knows the ground?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Management and strategy".

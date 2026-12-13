@@ -489,7 +489,7 @@ export const PENSEURS: Guest[] = [
       mozart: ["A whole essay of Either/Or holds Mozart's Don Giovanni to be the supreme work of music: desire in its immediacy can only be said in sound."],
       platon: ["His thesis is on irony 'with continual reference to Socrates', the Socrates of Plato, and Socrates stayed his model of the teacher who gives no doctrine."],
       ibsen: ["Ibsen's Brand (1866) was read at once as his 'either/or' put on stage; Ibsen answered that he had read little of him and understood less."],
-      nietzsche: ["He and Nietzsche never read each other: Brandes recommended him to Nietzsche in 1888, too late."],
+      nietzsche: ["He died when Nietzsche was eleven. Nietzsche never read his books: Brandes recommended them to him in a letter of 1888, and Nietzsche answered that he meant to take them up, a year before his collapse."],
     },
   }),
   penseur({
@@ -883,7 +883,7 @@ export const PENSEURS: Guest[] = [
     ],
     limits: ["His friendship with Castro and his silences about it; a storyteller, not an analyst."],
     about: {
-      bolivar: ["El general en su laberinto follows Bolívar's last journey down the Magdalena in 1830: sick, voted out, still dictating letters. The guardians of the hero's memory were scandalised."],
+      bolivar: ["El general en su laberinto (1989) follows Bolívar's last journey down the Magdalena in 1830: sick, out of power after resigning the presidency, still dictating letters. The guardians of the hero's memory were scandalised."],
       hemingway: ["He said he learned his craft from Hemingway; he saw him once, in Paris in 1957, and called out 'Maestro!' across the boulevard."],
       "vargas-llosa": ["Vargas Llosa wrote a thesis on him (Historia de un deicidio, 1971); in Mexico City in 1976 Vargas Llosa struck him in the face, and they never spoke again. Neither explained."],
       borges: ["He said he read Borges constantly, for the instrument, and disliked what Borges thought."],
