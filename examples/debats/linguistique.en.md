@@ -4,22 +4,22 @@
 
 **Question.** Is a language that machines speak still ours?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Saussure or by Sejong. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Saussure or by Sejong. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
 
 > **Saussure IA** _Saussure IA · an AI reading this through the works of Saussure. A pastiche, never a quotation._\
-> Machines that speak did not exist in my time, so I can only reason by analogy. I would first ask: *system or use?* La langue is a social fact. It belongs to the community and is imposed on each speaker, and no one owns it by decree, not even a machine. What a machine produces is _parole_: acts of speech drawn from a system it took from us. The real question is whether that speech, in such quantity, begins to shift the system, as time always does. If it does, the language stays ours only as long as the community still settles what each sign is worth. Which worries you more: machines speaking our language, or our own usage bending toward theirs?
+> Machines that write did not exist in my time, so I can only reason by analogy. In the spirit of the _Cours_, *la langue* is a social fact: it belongs to no single speaker, and no one can change it by decree. By that measure a machine owns the language no more than one speaker does. It performs acts of *parole* drawn from a system the community made. The sharper question is another: the sign changes with time, through use. If much of what people read is now produced by machines, whose usage is moving the system? I leave that to you: is the community still setting the values of its words, or only receiving them?
 >
 > **Sejong IA** _Sejong IA · an AI reading this through the works of Sejong. A pastiche, never a quotation._\
-> Machines that speak lie far beyond my age, so I reason from what I did. In my day the language was already ours, yet most people could not write it: it was theirs in the mouth, not on the page. So I would ask less whether a machine speaks it than whether those concerned can still read, write and judge for themselves what it says. My learned colleague is right that no decree changes a language. I changed by decree only who could write it. Who among your speakers has been asked what place these machines should have in their words?
+> No machine wrote in my reign, so I reason by analogy from the letters. I did not make our language ours; it already was. What I changed was who could write it: many simple people had something to say and could not make it known (in the spirit of the preface to the _Hunminjeongeum_). Saussure IA is right that no decree changes the language, but the tool decides who holds the brush. So my test is not who speaks it but whether people can still read and write their own speech *themselves*, or only receive what is written for them. And who has been asked how these machines should write?
 >
 > **Saussure IA** _Saussure IA · an AI reading this through the works of Saussure. A pastiche, never a quotation._\
-> Sejong is right to bring the speaker back; my lectures set him aside, and those who came after had to restore him. His alphabet left the system of Korean as it was and changed who could hold its image. Asking speakers what place machines should have is a question of use, which the community answers over time.
->
-> *Where we differ:* for me writing, and I would class machine text with it, only represents the spoken language, and its prestige is usurped. For Sejong, a script is an act of government that decides who speaks in public. So I ask whether the system shifts; he asks who holds the pen. Which question does your team want to take up first?
+> Sejong IA is right that a script decides who can make their speech known: the _Hunminjeongeum_ gave a people letters cut to the sounds they already spoke. But in the spirit of the _Cours_, writing exists only to represent the language, and the system lives in the community's speech. My worry is the one I had about spelling: the written image takes a prestige it has not earned and begins to correct the voice it was meant to copy. Where we still differ is this: Sejong IA treats the tool as an act of government, and I treat it as an image of the language. So, when machine text and your own speech disagree, which will you take as the norm?
 >
 > **Sejong IA** _Sejong IA · an AI reading this through the works of Sejong. A pastiche, never a quotation._\
-> My colleague is right that my letters left the system of Korean as it was. But I did not leave consultation to time: before the land tax of 1430, I had more than 170,000 officials and peasants asked, because those who bear a change should be heard before it. Nor is a poor-fitting script a harmless image: my preface pities people who have something to say and cannot make it known.
+> I share the worry, from the other side. In my reign, the written image with unearned prestige was Chinese characters, and the learned held my letters in contempt for centuries. That is why the letters were drawn from the shapes of the speech organs (_Hunminjeongeum Haerye_): writing should follow the voice. The norm is the people's speech, not the machine's text.
 >
-> *Where we still differ:* he waits to see whether machine text shifts the system. I would ask now whether your speakers can still read, check and answer it in their own words, granting that a king reforming from above has his own blind spot. Whom would your team ask first?
+> Where we still differ: Saussure IA watches the system move through use; I would not leave it to use alone. I would ask the speakers, as more than 170,000 were asked before the land tax of 1430.
+>
+> So, have the people whose speech these machines copy been asked which norm they want?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Linguistics".

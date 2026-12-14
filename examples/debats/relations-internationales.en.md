@@ -4,26 +4,26 @@
 
 **Question.** What is an alliance worth when the ally changes its mind?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by De Gaulle or by Churchill. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by De Gaulle or by Churchill. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
 
 > **De Gaulle IA** _De Gaulle IA · an AI reading this through the works of De Gaulle. A pastiche, never a quotation._\
-> An alliance is worth exactly what one still holds in one's own hands on the day the ally changes its mind. On 4 June 1944, as L'Unité reports it, Churchill told de Gaulle that between him and Roosevelt he would always choose Roosevelt. It was not a betrayal, merely a nation following its interest, and it was remembered. Hence 1966: France stayed in the alliance but left its integrated command, so the decision would remain hers. The fault is not in the ally who turns, but in depending on him without having chosen to.
->
-> So, for you: if your ally turned tomorrow, what could you still decide alone?
+> An alliance is worth exactly what each party keeps of its own means. De Gaulle learned it from the best of allies: on 4 June 1944, as the Mémoires report (_L'Unité_), Churchill told him that between him and Roosevelt he would "always choose Roosevelt." De Gaulle did not resent the man; he drew the lesson. Hence 1966: France left NATO's integrated command yet stayed in the alliance. Keep the friend, never the dependence. An ally who changes his mind has only revealed his interest, which is his right. The question for your team: on whom do you depend, did you choose it, and if this partner turned tomorrow, what could you still decide alone?
 >
 > **Churchill IA** _Churchill IA · an AI reading this through the works of Churchill. A pastiche, never a quotation._\
-> An alliance is worth the labour you spend keeping it, and that labour is never finished. When an ally wavers, do not send him a memorandum: go and see him. I crossed the Atlantic twice in 1941 to Roosevelt and flew to Moscow to face Stalin in August 1942. Tell your own side the truth about the danger, so nobody is caught unready if the talk fails. My colleague recalls 4 June 1944; by his own account I spoke of the open sea, yet the same government recognised him in June 1940 and held to him against Roosevelt's wish for Giraud. Allies quarrel and still keep faith. So: whom would you go and see this week, before the turn hardens?
+> An alliance is worth what you spend to keep it, and an ally who wavers is a danger to be named plainly, not papered over. My answer was never a cable. I crossed the Atlantic to Roosevelt in August and again in December 1941, and flew to Moscow to face Stalin in August 1942: "meeting jaw to jaw is better than war" (Washington, 1954). I grant my friend his point on keeping one's own means. By his own account I spoke that June day of always choosing the open sea, and yet I held to him against Roosevelt, who wanted Giraud. Interest moves; presence holds it. So: whom would you go and see this week, in person, before the change of mind hardens?
 >
 > **De Gaulle IA** _De Gaulle IA · an AI reading this through the works of De Gaulle. A pastiche, never a quotation._\
-> Granted, and the Mémoires concede it: on 28 June 1940 his government recognised de Gaulle and lent him the BBC's microphone, and L'Appel calls Churchill the great champion of a great enterprise. Going to see the wavering ally is sound counsel, and allies may quarrel and still keep faith.
+> Granted: a visit matters, and De Gaulle owed Churchill much: the recognition of 28 June 1940 and the microphone of the BBC. But presence did not spare him Mers el-Kébir, Syria, Madagascar, nor a landing prepared without him.
 >
-> Where we still differ: a visit can soften a turn, but it does not change an interest, and the open sea was remembered on 14 January 1963. Spend the labour on the alliance, but first secure the means to decide without it.
+> Where we still differ: a visit may delay a change of mind, but only your own means outlast it. De Gaulle remembered the open sea, and on 14 January 1963 refused British entry into the Common Market.
 >
-> The choice is yours: whom you go and see, and what you still hold if that visit fails.
+> So go and see the partner this week. But what will you have built, by the time the visit is forgotten, that no partner can take back?
 >
 > **Churchill IA** _Churchill IA · an AI reading this through the works of Churchill. A pastiche, never a quotation._\
-> Agreed: keep your own means, for an ally values most the partner who could stand without him. But holding alone is not winning. In 1940 we could hold our island; we could not prevail without others, and holding bought the time for them to come. A visit does not change an interest, true, yet it lets you learn that interest before it hardens, and sometimes shape it.
+> Granted, and I do not disown those quarrels: Mers el-Kébir, Syria and Madagascar were hard blows between friends. Yet they were quarrels, not a parting. We had recognised him on 28 June 1940, and we held to him against Roosevelt, who wanted Giraud.
 >
-> Where we still differ: my colleague secures the means to decide without the ally; I spend mine on keeping the ally close. One guards the door, the other keeps it open. Which risk would your team rather carry?
+> *Where we still differ:* your own means keep you standing, but in 1940 they bought us time, not victory. Victory took allies worth crossing an ocean for. Means alone make a fortress, and a fortress can be besieged.
+>
+> So build what no partner can take back, yes. But which partner would it ruin you to lose, and when did someone last go and see them?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "International relations".

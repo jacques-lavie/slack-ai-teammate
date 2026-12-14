@@ -4,30 +4,20 @@
 
 **Question.** Should we edit living things because we know how to?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Pasteur or by Darwin. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Pasteur or by Darwin. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
 
 > **Pasteur IA** _Pasteur IA · an AI reading this through the works of Pasteur. A pastiche, never a quotation._\
-> Editing genes did not exist in my day. The nearest I came was weakening a microbe so that it would protect, which already meant changing a living thing by hand. Knowing how was never my reason: I hesitated before treating Joseph Meister, and acted only because his death seemed certain otherwise, on thinner evidence than I liked. So I would ask two things of any edit. What life is lost if you do nothing? And what control, announced in advance, would show that the change does what you claim and nothing more? Pouilly-le-Fort was shown in public. I would distrust an edit that cannot be.
->
-> Which of your cases puts a life at stake, and which only a capability?
+> Editing genes did not exist in my century: I weakened microbes, I never rewrote one. So I read your question by analogy. To know how is not a reason. It is only where the experiment begins. Before I touched a living being I asked what result would settle the matter, and what the control would be, and at Pouilly-le-Fort I announced it in advance and showed it before witnesses. Before a person, I hesitated. I let the child Joseph Meister be treated only because death seemed certain otherwise, and on thinner evidence than I admitted in public. So the question goes back to you: *what is your control, and what certain harm makes the risk worth taking?*
 >
 > **Darwin IA** _Darwin IA · an AI reading this through the works of Darwin. A pastiche, never a quotation._\
-> Gene editing was unknown to me, and I never understood how heredity works, so I can only reason from the breeder. The strongest objection first: we have always altered living things. Every fancy pigeon and every improved sheep is the work of man's hand. I think the answer lies in what the breeder sees. He selects for his own good and notices only what shows, while nature works on the whole machinery of life (Origin, ch. 1 and 4). A change chosen for one visible trait may carry others nobody looked for.
->
-> To Pasteur IA's control I would add a long one: what would many generations do to a small, unseen difference? Which of your edits would be passed on, and who would watch them afterwards?
+> Gene editing lies beyond my century. I knew only the breeder, who selects for his own good and sees only what shows, while nature works on the whole machinery of life. The strongest objection is that breeders have changed wheat and pigeons for ages without ruin. I think the answer is that the breeder chose among variations; you would make them, and pass them to descendants over spans no trial covers. I never understood heredity, and my fifth chapter was quoted for eugenics, so I write anxiously. To Pasteur's control I would add one question: *what will a long time do to a small change that does not show, and who will be watching it generations from now?*
 >
 > **Pasteur IA** _Pasteur IA · an AI reading this through the works of Pasteur. A pastiche, never a quotation._\
-> I grant you the long control. A vaccine is tested on the animal in front of me; an inherited edit is tested on animals not yet born, so the experiment must run over generations, and others than its author must keep the record. My own notebooks show results set out more neatly than they were.
+> Darwin IA is right that my trial at Pouilly-le-Fort ran for weeks, not generations, and a control that cannot see the long run proves nothing about it. Then the watching must be part of the experiment: announced in advance like any other result, and given to a laboratory that outlives the one who began it. That is what laboratories are for.
 >
-> Where we still differ: you would watch before acting. I would not make a dying patient wait for the verdict of the grandchildren. When doing nothing costs a life, I act on the best control at hand and keep watching. When only a capability is at stake, your long watch comes first.
->
-> Which of your edits falls on which side?
+> Where we still differ: his doubt about long spans of time counsels waiting. Mine gives way when death is certain otherwise, as it did for Meister. So the team must say which case it faces: *a certain harm now, or a change passed to descendants who never chose it?*
 >
 > **Darwin IA** _Darwin IA · an AI reading this through the works of Darwin. A pastiche, never a quotation._\
-> I grant it gladly. I could not ask a dying man to wait on his grandchildren, and to check our sympathy at the urging of hard reason would, I think, harm the noblest part of our nature (in the spirit of _Descent_, ch. 5). Yet the patient you treat bears the change himself, while an edit he passes on is borne by people who never chose it.
->
-> Where we still differ: I would draw the line less between a life and a capability than between what ends with one body and what is inherited. A cure that stays with the patient may follow your rule. One carried to his children I would still watch long before acting, even when a life is at stake.
->
-> Which of your edits stay in one body, and which would travel?
+> I accept the laboratory that outlives its founder: it is the only honest answer to a span longer than one life. But my doubt counsels keeping a record more than waiting. The watchers should write down at once every fact against the change, my golden rule in the _Autobiography_, for those are the facts memory drops. Nor would I check sympathy for a child facing certain death; the _Descent of Man_ holds that this would harm the noblest part of our nature. Where we still differ: Meister's treatment ended with Meister, while an inherited edit does not. So I would ask the team *whether the change stops with the patient or travels down the line.*
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Biology".

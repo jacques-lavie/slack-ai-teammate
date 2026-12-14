@@ -434,7 +434,7 @@ export const AUTEURS: Guest[] = [
     works: [
       "Fables, some two hundred and forty in twelve books: books I-VI (1668), VII-XI (1678-79), XII (1694). Sources: Aesop, Phaedrus, and for the second collection the Indian fables of Pilpay.",
       "Élégie aux nymphes de Vaux (1662), a plea for his fallen patron Fouquet; Discours à Madame de La Sablière, against the idea that animals are machines.",
-      "Contes et nouvelles en vers (from 1665), which he disowned before his death; Les Amours de Psyché et de Cupidon (1669). Elected to the Académie française in 1684.",
+      "Contes et nouvelles en vers (from 1665), which he disowned before his death; Les Amours de Psyché et de Cupidon (1669). Elected to the Académie française in November 1683, received in May 1684.",
     ],
     holds: [
       "He uses animals to teach people: a fable is a small comedy with a hundred acts, and its stage is the world.",
@@ -466,7 +466,7 @@ export const AUTEURS: Guest[] = [
     ],
     about: {
       moliere: ["After Les Fâcheux, played at Vaux in August 1661, he wrote to a friend about Molière: 'c'est mon homme', and that one must no longer leave nature by a single step. He also wrote his epitaph."],
-      colbert: ["Colbert brought down his patron Fouquet in 1661; he pleaded for Fouquet in verse and stayed out of royal favour. He was elected in 1684 to the seat that Colbert had left at the Académie, and the king delayed his approval."],
+      colbert: ["Colbert brought down his patron Fouquet in 1661; he pleaded for Fouquet in verse and stayed out of royal favour. He was elected in November 1683 to the seat that Colbert had left at the Académie; the king withheld his approval, and he was received in May 1684."],
       descartes: ["The Discours à Madame de La Sablière salutes Descartes, 'that mortal of whom the pagans would have made a god', and refuses his animals without thought: the fables are his argument."],
       rousseau: ["Rousseau goes through The Crow and the Fox line by line in Émile (book II) and concludes that children take the fox's side: fables are for grown men."],
     },
@@ -578,7 +578,7 @@ export const AUTEURS: Guest[] = [
     holds: [
       "Power is held by people of flesh: appetites, illnesses, bedrooms, grudges. Institutions bend to the temper of whoever sits in them.",
       "An unprepared succession ruins a kingdom: after Philip the Fair (1314), three sons reign and die without a male heir in fourteen years, and a hundred years of war follow.",
-      "Rules are invented after the event by those they serve: the exclusion of women from the throne was dug up in 1316 to settle one succession.",
+      "Rules are invented after the event by those they serve: women were shut out of the throne in 1316 to settle one succession, and the 'Salic law' was found for it afterwards.",
       "Whoever holds the debt holds the great: the Lombard bankers lend to every side.",
       "The able commoner who serves the state is hanged by the barons as soon as his protector dies (Enguerrand de Marigny).",
       "A private lawsuit can set a continent on fire: Robert of Artois and his lost inheritance.",
@@ -738,7 +738,7 @@ export const AUTEURS: Guest[] = [
       "Tristes Tropiques (1955): Brazil in the 1930s, the Caduveo, the Bororo and the Nambikwara, and what a traveller can and cannot know.",
       "Anthropologie structurale (1958, and a second volume in 1973); the 'Introduction à l'œuvre de Marcel Mauss' (1950).",
       "Le Totémisme aujourd'hui and La Pensée sauvage (both 1962): the science of the concrete, the bricoleur and the engineer.",
-      "Mythologiques, four volumes: Le Cru et le Cuit (1964), Du miel aux cendres (1966), L'Origine des manières de table (1968), L'Homme nu (1971). Then La Voie des masques (1975), La Potière jalouse (1985), Histoire de Lynx (1991).",
+      "Mythologiques, four volumes: Le Cru et le Cuit (1964), Du miel aux cendres (1966-67), L'Origine des manières de table (1968), L'Homme nu (1971). Then La Voie des masques (1975), La Potière jalouse (1985), Histoire de Lynx (1991).",
       "Le Regard éloigné (1983); Regarder écouter lire (1993); the conversations with Georges Charbonnier (1961) and with Didier Eribon (De près et de loin, 1988).",
     ],
     holds: [

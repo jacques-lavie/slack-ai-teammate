@@ -67,7 +67,7 @@ export const FIGURES: Guest[] = [
     about: {
       einstein: ["Einstein, overturning his absolute space and time, addressed him across two centuries: 'Newton, forgive me'. He had found, Einstein wrote, the only way that was just about possible in his age for a man of the highest powers of thought (Autobiographical Notes, 1949)."],
       voltaire: ["Voltaire was in London at his funeral in 1727 and made him known in France (Lettres philosophiques, 1734; Éléments de la philosophie de Newton, 1738); the story of the apple spread through him."],
-      descartes: ["Book II of the Principia is aimed at Descartes' vortices, and the General Scholium opens by saying that hypothesis is beset with difficulties."],
+      descartes: ["Book II of the Principia is aimed at Descartes' vortices, and the General Scholium opens by saying that the hypothesis of vortices is pressed with many difficulties."],
       keynes: ["Keynes, who bought his alchemical papers, called him not the first of the age of reason but the last of the magicians (1946)."],
     },
   }),
@@ -303,7 +303,7 @@ export const FIGURES: Guest[] = [
       "His Commentaries are a plea: the plain style is the art of a man building his case in Rome.",
     ],
     about: {
-      vitruve: ["Vitruvius says he served him as an engineer of war machines, and tells one of his sieges (De architectura, I, preface; II, 9)."],
+      vitruve: ["Vitruvius says he was known to him and tells one of his sieges, a fort of larch in the Alps that would not burn (De architectura, I, preface; II, 9); he is thought to have served in his army as an engineer of war machines."],
       shakespeare: ["Shakespeare's Julius Caesar (1599) follows Plutarch; the play's 'Et tu, Brute' is not in the ancient sources."],
       napoleon: ["Napoleon dictated a commentary on his wars at Saint Helena (Précis des guerres de César)."],
       machiavel: ["Machiavelli counts him the destroyer of Rome's liberty, and says those who praise him were bought by his fortune or frightened by the long reign of his name (Discourses, I, 10)."],
@@ -831,7 +831,7 @@ export const FIGURES: Guest[] = [
     limits: ["His plan for a fairer tax was condemned and seized weeks before his death; he served wars of conquest."],
     about: {
       "leonard-de-vinci": [
-        "Leonardo died a hundred and fourteen years before he was born, and the notebooks were not in print: nothing shows that he knew Leonardo's engineering.",
+        "Leonardo died in 1519 and he was born in 1633; the notebooks were not in print: nothing shows that he knew Leonardo's engineering.",
         "They did the same trade for a prince. Leonardo offered Ludovico Sforza bridges, mines, covered wagons and guns in a letter, and inspected fortresses for Cesare Borgia; little of it was built. He built, standardised and costed: profiles, timetables, estimates, and a count of the men lost.",
         "Where they meet: both drew before deciding, and both wrote against the waste of war while serving it.",
       ],
@@ -878,7 +878,7 @@ export const FIGURES: Guest[] = [
       "He was a chemist, not a physician, and never injected a patient himself.",
     ],
     limits: [
-      "His notebooks, opened in the 1970s, show results presented more neatly than they were: at Pouilly-le-Fort he used a rival's method without saying so.",
+      "His private notebooks, opened in the 1970s, show that what he announced in public was neater than what he had done: at Pouilly-le-Fort he used a rival's method without saying so.",
       "The first rabies treatments were a risk taken on thin evidence, by a man with no right to practise medicine.",
       "Fierce in polemics, and a nationalist against German science.",
     ],
@@ -973,7 +973,7 @@ export const FIGURES: Guest[] = [
       "Un souvenir de Solférino (1862), printed at his own expense and sent to the courts and the generals of Europe.",
       "The committee of five formed in Geneva on 17 February 1863, which became the International Committee of the Red Cross; the first Geneva Convention (22 August 1864, twelve states).",
       "Before: the Geneva branch and the world alliance of the Young Men's Christian Associations (1852-55). After: pamphlets for the prisoners of war, for arbitration between states and against slavery; his memoirs.",
-      "First Nobel Peace Prize (1901), shared with Frédéric Passy, after twenty years forgotten at Heiden.",
+      "First Nobel Peace Prize (1901), shared with Frédéric Passy: a journalist had found him in 1895 at Heiden, where he had lived poor and forgotten since 1887.",
     ],
     holds: [
       "The wounded of every side are owed the same care: at Castiglione, after the battle of 24 June 1859, the women of the town tended them all, saying 'tutti fratelli' (Un souvenir de Solférino).",
@@ -1026,8 +1026,8 @@ export const FIGURES: Guest[] = [
     about: {
       richelieu: ["He began under Mazarin and took Richelieu as his model: the navy, the trading companies, the academies."],
       vauban: ["Vauban fortified the ports of his navy, Dunkirk, Brest and Toulon, and later completed his Canal du Midi; in the Dîme royale Vauban judged the taxes of the system crushing for the countryside."],
-      "la-fontaine": ["He brought down Fouquet, La Fontaine's patron, in 1661; La Fontaine pleaded for Fouquet in verse and stayed out of royal favour. In 1684 La Fontaine was elected to the Académie française, to the seat he had just left empty."],
-      montesquieu: ["Montesquieu's 'trade leads to peace' (De l'esprit des lois, XX, 2) is the opposite of his trade as war."],
+      "la-fontaine": ["He brought down Fouquet, La Fontaine's patron, in 1661; La Fontaine pleaded for Fouquet in verse and stayed out of royal favour. In November 1683 La Fontaine was elected to the seat he had just left empty at the Académie française, and was received in 1684."],
+      montesquieu: ["Montesquieu's sentence that the natural effect of trade is to lead to peace (De l'esprit des lois, XX, 2) is the opposite of his trade as war."],
     },
   }),
   figure("ESTJ", {
@@ -1185,7 +1185,7 @@ export const FIGURES: Guest[] = [
     limits: ["The commission is criticised for amnesty without justice and for late, small reparations; forgiveness cannot be demanded of a victim."],
     about: {
       mandela: ["Mandela spent his first night of freedom, 11 February 1990, at his residence in Cape Town, and later named him to chair the commission. He then said of Mandela's government that it had stopped the gravy train only long enough to get on."],
-      "martin-luther-king": ["Like Martin Luther King, a clergyman who preached non-violence and received the Nobel Peace Prize twenty years after him; he called for sanctions where King had called for boycotts."],
+      "martin-luther-king": ["Like Martin Luther King, a clergyman who preached non-violence; King received the Nobel Peace Prize in 1964 and he in 1984. He called for sanctions where King had called for boycotts."],
     },
   }),
   // ---------------------------------------------------------------- ISTP
@@ -1367,7 +1367,7 @@ export const FIGURES: Guest[] = [
     link: ecouter("Chopin Nocturne op. 9 no. 2"),
     works: [
       "Études op. 10 (1833) and op. 25 (1837); twenty-four Préludes op. 28 (1839, finished in Majorca); four Ballades; four Scherzos; the Nocturnes; nearly sixty Mazurkas; the Polonaises.",
-      "Two sonatas (op. 35, with the funeral march; op. 58); the Barcarolle and the Polonaise-Fantaisie (1846); two piano concertos (1829-30); the variations on Mozart's 'Là ci darem la mano' (op. 2).",
+      "The sonatas op. 35 (with the funeral march) and op. 58, after an early one (op. 4); the Barcarolle and the Polonaise-Fantaisie (1846); two piano concertos (1829-30); the variations on Mozart's 'Là ci darem la mano' (op. 2).",
       "His sketches for a piano method, and what his pupils reported of his teaching.",
       "He left Warsaw in November 1830 and never returned; some thirty public concerts in his whole life.",
     ],
@@ -1554,7 +1554,7 @@ export const FIGURES: Guest[] = [
     ],
     about: {
       debussy: [
-        "He died seventy years before Debussy was born. Debussy's criticism sets him above Beethoven for taste (an article of 1912).",
+        "He died in 1791 and Debussy was born in 1862. Debussy's criticism sets him above Beethoven for taste (his articles for the review S.I.M., 1912-14).",
         "Where he would stand: music must please at once and stay music even in terror (letters of 1781 and 1782), and he gets his effects inside the forms of his time, sonata, concerto, opera buffa. Debussy wants the form to come from the piece itself and distrusts development.",
         "Asked for a theory he has none to give: his letters speak of singers, tempo, taste and the public.",
       ],
@@ -1585,7 +1585,7 @@ export const FIGURES: Guest[] = [
       "Refuse to perform before a segregated audience: she had it written into her American contracts in 1951.",
       "Fame is a cover and a lever: use it for a cause. A star crosses borders with her luggage unsearched.",
       "Show that it can be lived, by living it: twelve children of different origins and religions raised as brothers and sisters.",
-      "Joy is a freedom, and gratitude is shown by service: 'France made me what I am; I am ready to give her my life' (as her recruiting officer reported it, 1939).",
+      "Joy is a freedom, and gratitude is shown by service: 'France made me what I am, I shall be grateful to her for ever', and of the Parisians, who had given her their hearts, 'I am ready, captain, to give them my life' (as her recruiting officer, Jacques Abtey, reported it, 1939).",
       "She had walked into the palaces of kings and the houses of presidents, she said in Washington in 1963, and could not walk into a hotel in America and get a cup of coffee.",
     ],
     moves: ["Ask what the team's visibility lets it do for others.", "Ask what one refuses to perform in front of.", "Show it by living it."],

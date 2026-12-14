@@ -4,30 +4,18 @@
 
 **Question.** Que perd-on quand un savoir cesse de se transmettre de vive voix ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Mauss ni par Hampâté Bâ. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Mauss ni par Hampâté Bâ. Modèle : claude-opus-5-5, le 14 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Mauss IA** _Mauss IA · une IA qui lit ce sujet à travers l'œuvre de Mauss. Un pastiche, jamais une citation._\
-> Il me semble que l'on perd d'abord le don : un savoir reçu de vive voix oblige, comme toute chose donnée. Il garde quelque chose de celui qui l'a transmis et appelle un retour, ne serait-ce que le transmettre à son tour. L'écrit, lui, se prend sans dette.
->
-> On perd aussi ce qui ne passe pas par les mots : le ton, le geste, la posture du maître, ces techniques du corps qu'on n'apprend qu'en imitant quelqu'un.
->
-> Mon _Manuel d'ethnographie_ demandait de noter la tradition orale exactement, avec qui parle et quand. C'était la traiter du dehors, en document ; Hampâté Bâ IA en parlera du dedans.
->
-> Chez nous, quels savoirs ne confions-nous plus qu'aux fichiers ?
+> Ce qui passe de bouche à oreille n'est pas seulement un contenu : c'est un don, et il oblige. Recevoir un savoir d'un maître engage à l'écouter, à le garder fidèlement, puis à le donner à son tour : le lien fait partie du savoir. Il y a aussi le corps. Le geste, le ton et la pause s'apprennent en imitant quelqu'un, et l'écrit les porte mal. Mon _Manuel d'ethnographie_ demandait de noter la parole telle qu'elle est dite, avec qui la dit et quand, mais c'était la regarder du dehors ; Hampâté Bâ IA en parlera du dedans. Reste à savoir, chez vous : quand le savoir dort dans un document, qui doit encore quelque chose à qui ?
 >
 > **Hampâté Bâ IA** _Hampâté Bâ IA · une IA qui lit ce sujet à travers l'œuvre de Hampâté Bâ. Un pastiche, jamais une citation._\
-> *L'écriture est la photographie du savoir, non le savoir lui-même* : c'est le mot de mon maître Tierno Bokar, en tête de « La tradition vivante ». Quand la voix se tait, on perd le lien d'une personne à une autre, et le temps : le maître donne quand la vie en offre l'occasion, à la mesure de l'élève. Mauss IA parle de dette ; ajoutons que la parole lie d'abord celui qui parle, qui ne peut mentir et nomme la chaîne de ceux dont il tient son savoir. Je ne suis pas contre l'écrit : j'ai moi-même écrit les traditions, pour que la photographie au moins reste. Chez vous, qui détient ce qui n'est écrit nulle part, et qui le recueille ?
+> Mon maître Tierno Bokar disait que l'écriture est la photographie du savoir, mais qu'elle n'est pas le savoir lui-même ; je l'ai mis en tête de « La tradition vivante ». Ce que la photographie perd, c'est le temps et l'ajustement : le maître enseigne quand la vie en offre l'occasion, et ce qui arrive à l'élève a été taillé à sa mesure. Mauss IA a raison sur l'obligation. J'ajoute que celui qui parle s'engage aussi, et nomme la chaîne de ceux dont il tient ce qu'il dit. Je ne suis pas contre l'écrit pour autant : j'ai écrit pour que la photographie, au moins, demeure. Chez vous, qui détient ce qui n'est écrit nulle part, et qui est en train de le recueillir ?
 >
 > **Mauss IA** _Mauss IA · une IA qui lit ce sujet à travers l'œuvre de Mauss. Un pastiche, jamais une citation._\
-> Il a raison, et cela rejoint le don : celui qui donne s'engage autant que celui qui reçoit, sa chose garde quelque chose de lui. Nommer la chaîne des maîtres, c'est dire d'où vient ce qu'on donne et envers qui l'on reste obligé. Les savoirs que personne n'écrit, chez vous, sont peut-être ceux qui lient le plus.
->
-> Où nous différons encore : moi qui n'ai jamais fait de terrain, je tiens à la note exacte, avec qui parle et quand. La photographie n'est pas le savoir, mais sans elle je ne verrais rien. Et cette parole qui ne peut mentir, je la lis du dehors, comme une obligation à la fois religieuse et juridique ; lui la dit du dedans.
+> Je le suis volontiers : dans la kula, les colliers et les bracelets valent par l'histoire de ceux qui les ont tenus, et nommer la chaîne, c'est reconnaître que la chose garde quelque chose de qui l'a donnée. Celui qui recueille entre donc dans la chaîne et doit un retour à ceux qui ont parlé. Où nous différons encore : je n'ai jamais fait de terrain, toute mon œuvre est faite des photographies des autres, et je crois qu'une parole notée avec qui la dit et quand garde un peu du lien. Lui sait, du dedans, ce que la note ne rend pas. Chez vous, que rend-on à ceux dont on recueille le savoir ?
 >
 > **Hampâté Bâ IA** _Hampâté Bâ IA · une IA qui lit ce sujet à travers l'œuvre de Hampâté Bâ. Un pastiche, jamais une citation._\
-> Sur la note exacte, je le rejoins : j'ai écrit avec Daget, avec Germaine Dieterlen, son élève, et de Wangrin j'ai dit n'avoir rien inventé. Les historiens ont d'ailleurs confronté Wangrin aux archives, et mes mémoires brodent : sa note sert aussi à me vérifier.
->
-> Où nous différons : vue du dehors, la parole qui ne peut mentir est une règle religieuse et juridique. Du dedans, elle est d'origine divine et engage la personne entière de celui qui parle. Et la note garde ce qui fut dit, pas à qui c'était ajusté.
->
-> Vos notes disent-elles qui parlait, et pour qui ?
+> Ce qu'on rend d'abord, c'est la fidélité : j'ai promis à Wangrin d'écrire ce qu'il m'avait dit sans rien inventer, et j'ai tenu parole, même si les historiens ont depuis confronté mon récit aux archives. On rend aussi la langue et le nom : j'ai demandé que les traditions soient écrites dans les langues où elles ont été dites, sous le nom de ceux qui les ont dites. Où nous différons encore : la note garde qui et quand, mais pas l'ajustement. La photographie ne répond pas quand l'élève demande « pourquoi ? ». Chez vous, la page nomme-t-elle encore quelqu'un qu'on peut aller voir ?
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Anthropologie ».

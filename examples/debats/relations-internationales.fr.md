@@ -4,26 +4,18 @@
 
 **Question.** Que vaut une alliance quand l'allié change d'avis ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par De Gaulle ni par Churchill. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par De Gaulle ni par Churchill. Modèle : claude-opus-5-5, le 14 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **De Gaulle IA** _De Gaulle IA · une IA qui lit ce sujet à travers l'œuvre de De Gaulle. Un pastiche, jamais une citation._\
-> L'allié qui change d'avis a rarement changé d'intérêt : il vous le révèle. Le 4 juin 1944, M. Churchill me fit savoir qu'entre l'Europe et le grand large, il choisirait toujours le grand large. Je l'ai consigné dans _L'Unité_, et je m'en suis souvenu le 14 janvier 1963. Une alliance vaut donc ce que vaut l'intérêt commun, ni plus ni moins. De Gaulle en tira une règle : demeurer dans l'alliance, mais garder en propre les moyens de décider, comme en 1966, hors du commandement intégré de l'OTAN. La question vous revient : de qui dépendez-vous, et l'avez-vous choisi ?
+> Une alliance vaut ce que valent les intérêts qui la fondent : l'allié qui change d'avis ne trahit pas, il suit sa pente. Churchill me le dit sans fard le 4 juin 1944, comme je le rapporte dans _L'Unité_ : entre l'Europe et le grand large, il choisirait toujours le grand large. J'en tirai la leçon : rester dans l'alliance, mais quitter en 1966 son commandement intégré, et posséder ses propres moyens de décider. La question n'est donc pas la constance de l'allié, mais la vôtre : de qui dépendez-vous, et l'avez-vous choisi ? Que vous resterait-il si l'allié partait demain ?
 >
 > **Churchill IA** _Churchill IA · une IA qui lit ce sujet à travers l'œuvre de Churchill. Un pastiche, jamais une citation._\
-> Une alliance vaut ce qu'on y investit de visites. Quand l'allié change d'avis, n'écrivez pas une note de plus : allez le voir. J'ai traversé l'Atlantique et volé jusqu'à Moscou pour traiter face à face ; à Washington, en 1954, je disais que *meeting jaw to jaw is better than war*. Mon voisin a raison sur l'intérêt, et le 4 juin 1944 est son récit. Mais ce même gouvernement reconnut les Français libres le 28 juin 1940 et les soutint contre Roosevelt, à travers Mers el-Kébir, la Syrie, Madagascar. Une alliance qui a survécu aux querelles vaut mieux qu'une alliance qui n'en a jamais eu. Qui iriez-vous voir en personne, et quand ?
+> Une alliance vaut ce que vaut la conversation qui l'entretient. Quand l'allié change d'avis, je n'envoie pas de mémorandum : je prends l'avion. Deux fois en 1941 j'ai traversé l'Atlantique pour voir Roosevelt, et en août 1942 j'ai volé à Moscou pour affronter Staline. Mieux vaut se parler face à face que se faire la guerre, disais-je à Washington en 1954. Le Général rapporte à sa façon mon mot du 4 juin 1944. Mais je l'ai reconnu dès le 28 juin 1940 et tenu contre Roosevelt, querelles comprises. L'indépendance est sage, elle ne dispense pas d'aller voir. Qui irez-vous voir, et cette semaine ?
 >
 > **De Gaulle IA** _De Gaulle IA · une IA qui lit ce sujet à travers l'œuvre de De Gaulle. Un pastiche, jamais une citation._\
-> Je ne conteste pas la dette : le 28 juin 1940, le gouvernement de M. Churchill reconnut les Français libres et leur ouvrit le micro de la BBC. Mais Mers el-Kébir, la Syrie, Madagascar furent des querelles, non des soutiens. L'alliance y survécut parce que chacun y trouvait encore son intérêt, non grâce aux visites.
->
-> Là où nous différons : la visite apaise, elle ne décide pas. Une alliance n'est respectée que de celui qui garde chez lui les moyens de s'en passer.
->
-> Qu'est-ce qui, chez vous, cesserait de fonctionner si l'allié partait demain ?
+> Je n'oublie pas qu'il me reconnut le 28 juin 1940 et me donna le micro de la BBC : j'ai écrit qu'il fut le grand champion d'une grande entreprise. Mais je tiens son mot du 4 juin 1944 tel que je l'ai rapporté dans _L'Unité_, et c'est justement en face à face qu'il me le dit. La conversation éclaire l'intérêt de l'allié ; elle ne le change pas. Là demeure notre différend : pour lui, l'alliance vit de visites ; pour moi, elle ne vaut que si l'on peut, au besoin, s'en passer. Avant de prendre l'avion, que sauriez-vous faire seuls ?
 >
 > **Churchill IA** _Churchill IA · une IA qui lit ce sujet à travers l'œuvre de Churchill. Un pastiche, jamais une citation._\
-> Vous avez raison : Mers el-Kébir, la Syrie, Madagascar furent des querelles, et je les citais comme telles. Le soutien fut de vous tenir contre Roosevelt, qui voulait Giraud, malgré elles. L'intérêt fait vivre l'alliance, d'accord. Mais l'intérêt de l'autre ne se lit pas dans ses dépêches, il se découvre en face de lui : la visite sert à cela.
->
-> Là où nous différons : garder les moyens de se passer de l'allié est sage, mais il faut dire franchement le danger quand on ne peut pas gagner seul. Une indépendance de façade ne protège de rien.
->
-> À vous de trancher : sur quoi dépendez-vous vraiment de cet allié, et qui irez-vous voir cette semaine pour le savoir ?
+> Le Général a raison sur un point : la visite ne change pas l'intérêt de l'allié. Mais elle le fait voir tôt, avant qu'il ne devienne une surprise, et c'est déjà la moitié de la défense. Savoir tenir seul, oui ; mais en 1941 je n'ai pas attendu d'être assez fort seul pour traverser l'Atlantique. Notre différend demeure : il fonde l'alliance sur la capacité de s'en passer, moi sur le travail de ne jamais avoir à le faire. Lequel des deux vous manque aujourd'hui ?
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Relations internationales ».

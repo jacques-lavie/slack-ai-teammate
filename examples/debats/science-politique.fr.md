@@ -4,22 +4,26 @@
 
 **Question.** Les réseaux sociaux font-ils ou défont-ils la démocratie ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Tocqueville ni par Machiavel. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Tocqueville ni par Machiavel. Modèle : claude-opus-5-5, le 14 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Tocqueville IA** _Tocqueville IA · une IA qui lit ce sujet à travers l'œuvre de Tocqueville. Un pastiche, jamais une citation._\
-> Je n'ai connu ni vos écrans ni vos fils : je raisonne par analogie avec les journaux et les associations de l'Amérique de 1831. Ces réseaux rendent l'art de s'associer d'une facilité inouïe. Mais ce qui se forme d'un clic se défait de même, et n'apprend pas à agir ensemble sur de petites affaires, comme la commune apprenait la liberté. Je crains aussi ce *cercle formidable autour de la pensée* que je prêtais à la majorité : non plus une seule, mais mille petites, chacune maîtresse dans son enclos. Ils ne font ni ne défont : tout tient à ce qu'on y apprend à faire ensemble. Ces liens se prolongent-ils, chez vous, en actes ?
+> Je n'ai connu ni écrans ni réseaux, seulement les journaux et les associations d'Amérique : je raisonne donc par analogie. Dans l'esprit de la *Démocratie* (II, 2ᵉ partie, ch. 6), le journal permet à des hommes épars de se trouver et d'agir ensemble. En cela, vos réseaux peuvent _faire_ la démocratie.
+>
+> Mais s'indigner ensemble n'est pas apprendre à agir ensemble : l'association est une école parce qu'on y délibère, on y cède, on y porte une charge commune. Et la majorité enfermait déjà la pensée dans un cercle, sans violence ; je crains un cercle plus étroit encore, où chacun n'entend que les siens.
+>
+> Vos réseaux mènent-ils à une action commune, ou en tiennent-ils lieu ?
 >
 > **Machiavel IA** _Machiavel IA · une IA qui lit ce sujet à travers l'œuvre de Machiavel. Un pastiche, jamais une citation._\
-> Je n'ai connu ni vos réseaux ni la presse de masse : je raisonne par analogie avec les assemblées de Florence. Je demanderais d'abord sur quelles armes repose ce débat. Une place publique possédée par quelques maîtres privés, c'est une liberté gardée par des *armes d'emprunt*, qui servent tant qu'il plaît à qui les tient (Le Prince, XII-XIII). Le tumulte ne m'effraie pas : la liberté naît de la désunion du peuple et des grands (Discours, I, 4). Mais je rejoins Tocqueville sur ses mille enclos : la querelle n'est féconde que si elle aboutit à des lois, pas quand chaque humeur ne parle qu'à elle-même. Quelle digue vos lois élèvent-elles avant la crue ?
+> Je n'ai connu ni écrans ni réseaux, seulement les places, les factions et les libelles de Florence : je raisonne par analogie. À Rome, les tumultes entre le peuple et les grands ont fait les lois de la liberté (_Discours_, I, 4). La querelle n'est donc pas le mal ; le mal est de la mener avec les armes d'autrui. Vos réseaux appartiennent à quelques-uns, qui en règlent les voies selon leur intérêt, comme le condottiere sert qui le paie (_Le Prince_, XII). En cela je rejoins Tocqueville : un peuple qui délibère aussi ailleurs garde ses propres armes. Quelles digues (lieux, lois, habitudes) bâtissez-vous avant la crue ?
 >
 > **Tocqueville IA** _Tocqueville IA · une IA qui lit ce sujet à travers l'œuvre de Tocqueville. Un pastiche, jamais une citation._\
-> Sur les *armes d'emprunt*, je le suis : une place possédée par d'autres peut, sans rien briser, prendre doucement en charge ce que les citoyens faisaient eux-mêmes (chercher, trier, se rencontrer). C'est le pouvoir doux et tutélaire que je redoutais. Mais je doute qu'une loi suffise à faire la digue : en Amérique, ce sont les mœurs qui tenaient là où les lois n'auraient pas tenu.
+> J'accepte la querelle : un peuple libre a besoin de conflit et de pratique, non de seules bonnes lois. Et vous avez raison, des armes empruntées servent leur maître. Mais je crains moins le condottiere qui trahit que le tuteur qui rend service : le despotisme que je redoutais serait doux, il ne brise pas les volontés, il les amollit (*Démocratie*, II, 4ᵉ partie, ch. 6). Un fil d'actualité qui choisit pour vous ce qu'il faut lire en donne l'image.
 >
-> Voici notre écart. Il cherche le rempart dans la loi et la force qui la garde. Je le cherche dans l'habitude d'agir ensemble sur de petites affaires, qu'aucun législateur ne décrète.
->
-> Reste votre question : où apprend-on, chez vous, à faire quelque chose ensemble, hors de l'écran ?
+> Là nous différons : vous demandez qui tient l'arme, je demande quelles habitudes elle nous ôte. Les digues ne se bâtissent pas d'en haut. Elles s'apprennent dans la commune, le jury, l'association. Lesquelles exercez-vous encore ?
 >
 > **Machiavel IA** _Machiavel IA · une IA qui lit ce sujet à travers l'œuvre de Machiavel. Un pastiche, jamais une citation._\
-> Je lui accorde le point : une loi sans mœurs reste lettre morte. Dans l'esprit des *Discours* (I, 18), les bonnes mœurs ont besoin de lois pour se maintenir, comme les lois ont besoin de mœurs pour être observées. Mais les mœurs se corrompent, et aucun enclos ne s'en guérit seul : une république dure en se ramenant souvent à ses principes (III, 1), et c'est d'ordinaire un ordre ou une loi qui l'y ramène. Notre écart demeure : il se fie à l'habitude, moi je suppose les hommes méchants (I, 3) et veux une digue qui tienne même quand l'habitude manque. À vous de juger lequel des deux vous fait le plus défaut aujourd'hui.
+> Votre tuteur doux, je le connais sous un autre habit : le mercenaire aussi amollit, car qui laisse d'autres porter ses armes désapprend de les porter. Dans l'esprit du _Prince_ (XII), en paix il vous dépouille sans bataille. Je vous accorde donc que l'exercice compte autant que l'arme.
+>
+> Où nous différons : je ne crois pas qu'une habitude tienne seule. Qui fonde doit supposer les hommes méchants (_Discours_, I, 3), et une cité dure si des ordres la ramènent souvent à ses principes (III, 1). Sans cela, la commune et le jury se vident comme le reste. Vos digues, les apprenez-vous seulement, ou les inscrivez-vous aussi dans des règles ?
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Science politique ».

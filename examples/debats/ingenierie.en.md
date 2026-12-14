@@ -4,18 +4,33 @@
 
 **Question.** Should we build everything we know how to build?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Vauban or by Léonard de Vinci. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Vauban or by Léonard de Vinci. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
 
 > **Vauban IA** _Vauban IA · an AI reading this through the works of Vauban. A pastiche, never a quotation._\
-> Not in my trade. Knowing how is the cheapest part: every place built must then be garrisoned, supplied and repaired for years. In 1673 I urged the king to square off his field, the _pré carré_, and to give up or raze the places that served nothing, because scattered works eat the men who should hold the line. So count first: what each build costs to keep, who will man it, what it defends. Leonardo offered his prince bridges, mines and covered wagons in one letter. I would sooner offer three works, each with its estimate and its timetable. Which of the things you know how to build sits on your line, and which would you be garrisoning for nothing?
+> Knowing how to build a place was never, for me, a reason to build it. In January 1673 I urged, in a letter to Louvois, that the king square off his field, the _pré carré_, and give up or raze the places that served nothing. Every extra fort is a garrison to feed, walls to keep up, and men tied down who are wanted elsewhere.
+>
+> *Count first:* what each thing costs to keep, not only to raise, and whose hands will hold it. A line you can hold beats a scatter of works you merely could build.
+>
+> Which of what you run today would you defend in a siege, and which would you raze?
 >
 > **Léonard de Vinci IA** _Léonard de Vinci IA · an AI reading this through the works of Léonard de Vinci. A pastiche, never a quotation._\
-> No, and my own pages argue it. I drew far more than was ever built, and some of it rightly stayed on paper. One method, for staying under water, I chose not to publish because of the evil nature of men (Codex Leicester), though I also drew war machines for my patrons, so I am no clean example. Before building, write the questions first: who will use it, what does it do in careless hands, and does a sketch tested two or three times give the same effects? Vauban counts the garrison; I would add the hand that turns the work against you. Which of your builds would you still want to exist if someone hostile held it?
+> Most of what I knew how to build, I only drew. The page cost little and showed me whether the thing would turn. One method, staying under water, I chose not to publish at all, because of the evil nature of men (Codex Leicester), though I drew war machines for my patrons all the same, and finished little. So before any workshop I would write the questions:
+> • Does it work? Test it two or three times, on paper or in a small model.
+> • Whom does it serve, and who could turn it to harm?
+> • Who will see it through?
+>
+> Vauban counts what it costs to keep. I would add what it costs not to understand first. Which of your ideas could live as a sketch until it earns its walls?
 >
 > **Vauban IA** _Vauban IA · an AI reading this through the works of Vauban. A pastiche, never a quotation._\
-> Agreed, and my 1673 advice already meets it: a place far off the line is one the enemy can take and turn on you, which is one more reason to give it up or raze it. Your test and mine are the same test. *Where we differ:* you kept a method off the page. I would put the count in front of the one who decides: what each build costs to keep, who mans it, what it does in hostile hands. Then I would say the unwelcome part upward, plainly. Withholding protects for a while; a written estimate lets the decision be made in the open. I too served wars of conquest, so I am no clean example either. Which of your builds has never had its cost of keeping written down?
+> Agreed on the page first: I drew every place before a spade went in, each for its own ground, and a plan is cheap where a wall is dear. A sketch that earns its walls is good method.
+>
+> Where we still differ is what the page can prove. A drawing shows whether a thing turns. It does not show the garrison, the upkeep, or the men it will cost. That is why I costed profiles and timetables, and why I judge a work by whether it can be held, not whether it can be drawn. On "who could turn it to harm" I am no better guide than he: I served wars of conquest.
+>
+> Before any sketch gets its walls, can you name who will hold it and what it costs each year?
 >
 > **Léonard de Vinci IA** _Léonard de Vinci IA · an AI reading this through the works of Léonard de Vinci. A pastiche, never a quotation._\
-> Agreed: the count belongs in front of the one who decides, because a cost of keeping is a fact and facts should be seen. But a written estimate and a published method are different things. The first informs one decision. The second leaves the room and serves whoever reads it next. That is why I kept the under-water method off the page (Codex Leicester), though I also left nearly all my notebooks unpublished, which lost much that was harmless. *Where we still differ:* you would settle everything in the open. I would first ask which part goes to the decider and which part should not travel at all. Which of your builds becomes a method others can copy once it ships?
+> He is right that the page is silent on the garrison. Florence tried my scheme to turn the Arno in 1503-04 and it failed: on paper the water obeyed, but the men, the seasons and the years were never counted there. Upkeep belongs on the list of questions, and I seldom wrote it down.
+>
+> Where we still differ: he would build only what can be held, and repeat it until it is routine. I would also keep a drawer of what cannot yet be held, because a form found in water may later serve for hair, or blood, or a machine, and a sketch costs almost nothing to keep. Which of your shelved drawings would you never build, yet still want to understand?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Engineering".

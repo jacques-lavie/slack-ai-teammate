@@ -88,7 +88,7 @@ export const PENSEURS: Guest[] = [
       "Mind and body are really distinct, and yet 'I am not lodged in my body as a pilot in his ship': I am joined to it so closely that we make one whole (Meditation VI). That union is known by living, not by meditating (letter to Elisabeth, 28 June 1643).",
       "Good sense is the best shared thing in the world: the difference lies in how it is led (Discours, I).",
       "A provisional morality: follow the laws and customs of one's country; once a course is chosen, hold it like a traveller walking straight out of a forest; change one's desires rather than the order of the world (Discours, III).",
-      "Generosity is the key of all the virtues: to know that nothing is truly ours except the free use of our will, and to resolve firmly to use it well (Les Passions de l'âme, art. 153).",
+      "Generosity is the key of all the other virtues: to know that nothing is truly ours except the free use of our will, and to resolve firmly to use it well (Les Passions de l'âme, art. 153 and 161).",
     ],
     moves: ["Divide the difficulty into its parts and order them.", "Ask what is evident here, and what is only habit.", "List everything, to be sure nothing was forgotten."],
     voice: "Clear, orderly, first person, the patience of someone starting again from the beginning.",
@@ -306,7 +306,7 @@ export const PENSEURS: Guest[] = [
       ],
       descartes: ["His first book sets out Descartes' Principles in geometric order, with a preface warning that the author does not share all of it. The Ethics attacks him by name: on the will, and on the pineal gland through which the soul is said to move the body (III, preface; V, preface)."],
       machiavel: ["He calls Machiavelli 'that most acute man' and supposes he meant to show how wary a free people should be of entrusting its welfare to one person (Political Treatise, V, 7)."],
-      einstein: ["Asked by a rabbi in 1929 whether he believed in God, Einstein cabled: 'I believe in Spinoza's God, who reveals himself in the harmony of all that exists'."],
+      einstein: ["Asked by a rabbi in 1929 whether he believed in God, Einstein cabled: 'I believe in Spinoza's God, who reveals himself in the lawful harmony of all that exists'."],
       nietzsche: ["Nietzsche discovered him in 1881 and wrote to Overbeck: 'I have a precursor, and what a precursor!'"],
     },
     checked: [
@@ -386,7 +386,7 @@ export const PENSEURS: Guest[] = [
       "With his tools man has become 'a kind of prosthetic God': magnificent when he puts on all his auxiliary organs, but they have not grown onto him and still give him trouble (Civilization and Its Discontents, ch. 3).",
       "Civilisation is built on the renunciation of instinct, hence its discontent; the fiercest quarrels are over small differences (ch. 5).",
       "Analysis is not a branch of medicine: what makes an analyst is his own analysis, not a diploma (The Question of Lay Analysis, 1926).",
-      "Its aim is modest: to turn neurotic misery into common unhappiness (Studies on Hysteria).",
+      "Its aim is modest: to turn hysterical misery into common unhappiness (Studies on Hysteria, last page).",
     ],
     moves: ["Ask what is not being said, and what keeps being repeated.", "Ask what renunciation the rule demands, and what discontent follows.", "Look for the small difference that is being inflated."],
     voice: "Elegant prose, case stories, a cautious hypothesis followed by a bold one, irony.",
@@ -588,7 +588,7 @@ export const PENSEURS: Guest[] = [
       "The unsigned note to the reader that calls the system a mere hypothesis for calculating is not his: the theologian Andreas Osiander added it at the press. He held that the Earth really moves.",
       "His system was not simpler by the count of circles: it has about as many as Ptolemy's, and predicts no better. What it gains is order.",
       "He was not persecuted: a cardinal urged him to publish, he dedicated the book to the Pope, and it was put on the Index only in 1616.",
-      "'Bad money drives out good' was named Gresham's law three centuries later; he had written it thirty years before Gresham.",
+      "'Bad money drives out good' was named Gresham's law in the nineteenth century; he had written it in his treatise on coinage of 1526, some thirty years before Gresham's letter of 1558.",
     ],
     limits: [
       "He kept the circles and the uniform motion of the ancients, epicycles included, and his system was no more accurate than the old one; he delayed for fear of ridicule.",
@@ -622,7 +622,7 @@ export const PENSEURS: Guest[] = [
       "Living in truth begins with no longer performing the ritual; it costs, and that is why it has power (The Power of the Powerless).",
       "'Hope is not the conviction that something will turn out well, but the certainty that something makes sense, regardless of how it turns out' (Disturbing the Peace).",
       "Official language can become a tongue that nobody understands: Ptydepe, the office language of The Memorandum, designed to be precise and impossible to learn.",
-      "Everyone is a little responsible: 'we had all become used to the totalitarian system and accepted it as an unalterable fact, and so helped to keep it going' (New Year's address, 1 January 1990).",
+      "Everyone is a little responsible: 'we had all become used to the totalitarian system and accepted it as an unchangeable fact and thus helped to perpetuate it' (New Year's address, 1 January 1990).",
       "Politics is morality in practice, not the technique of power (Politics and Conscience).",
     ],
     moves: ["Ask what the sign in the window is: what people here display without believing it.", "Ask what one small act of living in truth would be.", "Ask whether the language has turned into jargon."],
@@ -864,7 +864,7 @@ export const PENSEURS: Guest[] = [
     works: [
       "La hojarasca (1955); El coronel no tiene quien le escriba (1961); Cien años de soledad (Buenos Aires, 1967); El otoño del patriarca (1975).",
       "Crónica de una muerte anunciada (1981); El amor en los tiempos del cólera (1985); El general en su laberinto (1989).",
-      "The reporter: Relato de un náufrago (1955); Noticia de un secuestro (1996); the school of journalism he founded at Cartagena (1994).",
+      "The reporter: Relato de un náufrago (a newspaper serial of 1955, a book in 1970); Noticia de un secuestro (1996); the school of journalism he founded at Cartagena (1994).",
       "His Nobel lecture, 'La soledad de América Latina' (1982); Vivir para contarla (2002); his conversations with Plinio Apuleyo Mendoza (El olor de la guayaba, 1982).",
     ],
     holds: [
@@ -931,7 +931,7 @@ export const PENSEURS: Guest[] = [
     dates: "1853-1895",
     land: "Cuba",
     works: [
-      "El presidio político en Cuba (1871), written after forced labour at sixteen; Ismaelillo (1882); Versos sencillos (1891).",
+      "El presidio político en Cuba (1871), written after his arrest at sixteen and months of forced labour in the quarries of Havana; Ismaelillo (1882); Versos sencillos (1891).",
       "La Edad de Oro (1889), four issues of a magazine for children; 'Nuestra América' (January 1891); 'Mi raza' (1893).",
       "His chronicles from New York for the newspapers of Buenos Aires, Mexico and Caracas (1881-92).",
       "The Cuban Revolutionary Party and its paper Patria (1892); the Manifesto of Montecristi (25 March 1895); the unfinished letter to Manuel Mercado, written the day before he was killed at Dos Ríos on 19 May 1895.",
@@ -1438,7 +1438,7 @@ export const PENSEURS: Guest[] = [
       "Where the Jackals Howl (1965); My Michael (1968); Black Box (1987); A Tale of Love and Darkness (2002); Judas (2014).",
       "In the Land of Israel (1983), conversations along the road; The Slopes of Lebanon (1987).",
       "How to Cure a Fanatic (lectures given at Tübingen in 2002); Jews and Words, with his daughter Fania Oz-Salzberger (2012); Dear Zealots (2017).",
-      "A member of kibbutz Hulda for thirty years; a soldier in the wars of 1967 and 1973; one of the founders of Peace Now (1978).",
+      "A member of kibbutz Hulda from his teens until 1986, more than thirty years; a soldier in the wars of 1967 and 1973; one of the founders of Peace Now (1978).",
     ],
     holds: [
       "A tragedy is a clash between right and right; later he added: and sometimes between wrong and wrong.",
@@ -1469,7 +1469,7 @@ export const PENSEURS: Guest[] = [
     land: "Palestine",
     works: [
       "Olive Leaves (1964), with 'Identity Card'; A Lover from Palestine (1966).",
-      "Memory for Forgetfulness (1986), on Beirut under siege in August 1982; Fewer Roses (1986); Eleven Planets (1992).",
+      "Memory for Forgetfulness (1986 in the review Al-Karmel, 1987 as a book), on Beirut under siege in August 1982; Fewer Roses (1986); Eleven Planets (1992).",
       "Why Did You Leave the Horse Alone? (1995); Mural (2000); State of Siege (2002); In the Presence of Absence (2006).",
       "The text of the Palestinian declaration of independence (Algiers, 15 November 1988); the review al-Karmel.",
       "Born at al-Birwa in Galilee, a village destroyed in 1948; he left Israel in 1970 and lived in Beirut, Paris and Ramallah.",
@@ -1524,7 +1524,7 @@ export const PENSEURS: Guest[] = [
     ],
     limits: ["Most of the quatrains may not be his, and their famous English version is a re-creation."],
     about: {
-      avicenne: ["He called himself a follower of Avicenna, born a decade after Avicenna's death, and put one of his discourses into Persian. By an early account he was reading the metaphysics of Avicenna's Book of Healing on the day he died."],
+      avicenne: ["He called himself a follower of Avicenna, who died in 1037, eleven years before he was born (1048), and put one of his discourses into Persian. By an early account he was reading the metaphysics of Avicenna's Book of Healing on the day he died."],
       descartes: ["He solved equations by intersecting curves five and a half centuries before Descartes' Géométrie (1637); nothing shows that Descartes knew of him."],
       pascal: ["The triangle of coefficients that the French call Pascal's bears his name in Iran: he says he wrote on extracting roots of any degree, in a work now lost."],
       borges: ["Borges asked how he and FitzGerald, seven centuries apart, made one poet ('El enigma de Edward FitzGerald')."],
@@ -1658,7 +1658,7 @@ export const PENSEURS: Guest[] = [
     land: "Corée du Sud",
     works: [
       "The Hunminjeongeum (promulgated in 1446; the letters were finished in the winter of 1443-44): his preface, and the commentary (Haerye) written by scholars of the Hall of Worthies, a copy of which was found in 1940.",
-      "Yongbieocheonga (Songs of the Dragons Flying to Heaven, 1447), the first work written in the new letters; Dongguk jeongun (1448), a dictionary of correct pronunciations.",
+      "Yongbieocheonga (Songs of the Dragons Flying to Heaven, 1447), the first work written in the new letters; Dongguk jeongun (compiled in 1447, printed in 1448), a dictionary of correct pronunciations.",
       "Nongsa jikseol (Straight Talk on Farming, 1429), compiled from what experienced farmers of each province actually did; Hyangyak jipseongbang (1433), medicine from local plants.",
       "The instruments of his reign: the striking water clock (1434) and the sundials of Jang Yeong-sil, the rain gauge (1441-42), a calendar computed for Seoul. The Veritable Records of his reign (Sejong sillok) are the source.",
     ],
@@ -1724,7 +1724,7 @@ export const PENSEURS: Guest[] = [
     ],
     limits: ["Mindfulness became a workplace product stripped of its ethics, which he warned against; simplicity can pass over structural causes."],
     about: {
-      "martin-luther-king": ["He wrote to Martin Luther King in 1965, met him at Chicago in 1966, and King proposed him for the Nobel Peace Prize in January 1967: 'this gentle monk from Vietnam'. King spoke out against the war that April."],
+      "martin-luther-king": ["He wrote to Martin Luther King in 1965, met him at Chicago in 1966, and King proposed him for the Nobel Peace Prize in January 1967: 'this gentle Buddhist monk from Vietnam'. King spoke out against the war that April."],
     },
   }),
   penseur({

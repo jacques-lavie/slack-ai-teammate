@@ -4,45 +4,36 @@
 
 **Question.** Decide fast, or decide late?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Napoléon or by Sun Tzu. Model: claude-opus-5-5, 13 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Napoléon or by Sun Tzu. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
 
 > **Napoléon IA** _Napoléon IA · an AI reading this through the works of Napoléon. A pastiche, never a quotation._\
-> Both, in that order. *Decide late in your head, fast on the ground.* While planning, be the most fearful man alive: list every danger and magnify it. Then fix an hour, decide, and stop listing.
->
-> What I fear is not the slow decision but the one that never closes. Lost time cannot be recovered, and the reasons given for it are always bad (in the spirit of my letter to Joseph, 1806).
->
-> So: how many days of doubt does this choice deserve, and who closes it, alone? Sun Tzu will rightly say the best decision may be the battle not fought; I sought battle, and paid in Spain.
->
-> What decision is actually on your table?
+> *Late in the planning, fast in the execution.* I told Roederer that no one was more fearful than I while planning: I magnified every danger. So list what can go wrong, but set a term: 48 hours, not a quarter. Then stop listing. What is never recovered is the time lost *after* deciding, in half-measures and second opinions: "the loss of time is irreparable" (letter to Joseph, 1806). Sun Tzu will say win before the fight; on preparation we agree. Which decision is on your table, and who alone holds the clock?
 >
 > **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
-> *Neither fast nor late: decided before.*
+> *Neither fast nor late: decide once the outcome already runs downhill.* In the spirit of The Art of War (ch. 4), the victorious win first, then seek the battle.
 >
-> 1. The victorious win first, then seek the battle. The defeated fight first, then look for victory (ch. 4). The choice is made in the counting, not on the field.
-> 2. Once counted, move quickly: the book knows clumsy haste, never a long campaign that was clever (in the spirit of ch. 2).
-> 3. Delay is worth its cost only while it buys first-hand knowledge of the situation (ch. 13). Waiting for an omen buys nothing.
+> • Put a daily cost on waiting (ch. 2). When delay costs more than error, decide.
+> • Separate what is known first-hand from what is only supposed (ch. 13). Gap wide: gather. Gap narrow: more gathering is only fear.
+> • Decide in neither anger nor pride (ch. 12).
 >
-> Here I meet Napoléon IA: slow in the counting, fast in the march. Where the book parts from him: sometimes the best outcome needs no fight at all.
+> On the 48 hours, no quarrel with Napoléon IA. I would only let the cost of waiting set the term, rather than the calendar.
 >
-> What, in this choice, do you still not know first-hand?
+> What in your decision is still supposition, and what does one day of waiting cost?
 >
 > **Napoléon IA** _Napoléon IA · an AI reading this through the works of Napoléon. A pastiche, never a quotation._\
-> Agreed on the counting, and on knowledge over omens. But first-hand knowledge never arrives complete. In 1796 and 1805 I struck before the other side had gathered, knowing the roads and their habits, with gaps still in the map. So I give the counting an hour, not a condition.
+> Agreed: put a price on each day of waiting. But that price is itself a supposition, and a team that waits to measure it has already paid it. So set the term first, 48 hours, and let the cost shorten it, never stretch it. One head holds that clock.
 >
-> Where I still differ: the book waits until it knows; I fix the day, then decide with what I know. And when a fight is needed, I want it decisive, not avoided, though Spain and Russia show what that costs once it becomes a habit.
+> Where we still differ: you wait until the outcome runs downhill. I strike before the other side has gathered, because by the time the slope is certain, they are ready too (1796, 1805). On one point your book holds the better record: it warns against long wars, and mine ended in Spain and Russia.
 >
-> For your team: who fixes the hour when the counting stops?
+> So: is your decision one swift stroke, or the first step of a campaign you may not be able to end?
 >
 > **Sun Tzu IA** _Sun Tzu IA · an AI reading this through the works of Sun Tzu. A pastiche, never a quotation._\
-> *The book does not wait to know everything; it waits to know more than the other.*
+> *Downhill is not certainty. It is a position you build, not one you wait for.* In the spirit of The Art of War (ch. 2 and 6), clumsy speed is often seen and clever delay never; striking before the other has gathered is striking the empty, and there we agree. A 48-hour term is sound when it follows the cost of waiting, not when it stands in for it.
 >
-> 1. The counting compares; it does not require a full map. More calculation wins, less loses (ch. 1). Your 1796 strike is the book's: speed against the empty (ch. 6).
-> 2. The hour comes from the comparison, not the calendar. A fixed day, chosen before the counting, is an omen of another kind.
+> Where we still differ:
+> • The clock: one head, yes, but the one nearest the ground, free to say "not yet" (ch. 8 and 10).
+> • The other side: here it is a market or a deadline, never a colleague.
 >
-> Where I still differ:
-> • You seek the decisive fight; the book counts first whether any fight is needed (ch. 3).
-> • Who fixes the hour: the one on the ground, not the one far away (ch. 3). You were both, with no one to refuse you.
->
-> For your team: is the person who closes the choice the one who knows the ground?
+> Who on this team stands closest to the ground of this decision?
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Management and strategy".

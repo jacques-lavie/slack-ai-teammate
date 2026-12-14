@@ -91,7 +91,7 @@ export const TOLSTOI: Guest = {
   family: "auteurs",
   readFirst: "The Death of Ivan Ilyich (ninety pages), then Anna Karenina",
   works: [
-    "Childhood (1852); Sevastopol Sketches (1855): war seen without glory, 'the hero of my tale is truth'.",
+    "Childhood (1852); Sevastopol Sketches (1855): war seen without glory. The hero of his tale, he writes at the end of the second sketch, is the truth.",
     "War and Peace (1865-1869): Kutuzov and Napoléon, Pierre, Prince Andrei under the sky of Austerlitz, and the two epilogues on what moves history.",
     "Anna Karenina (1875-1877): Anna, and Levin who mows with the peasants and looks for a reason to live.",
     "A Confession (written 1879-1882): the crisis at fifty, and the way out through the faith of working people.",

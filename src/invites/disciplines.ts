@@ -142,7 +142,7 @@ export const SAVANTS: Guest[] = [
       "The first version of his prize memoir on three bodies contained an error, found after the prize; correcting it is what led him to chaos.",
     ],
     about: {
-      noether: ["No exchange between them is recorded: he died in 1912, six years before her theorem. In the 1920s her algebra (groups in place of numbers) reorganised the Analysis Situs he had founded."],
+      noether: ["No exchange between them is recorded: he died in 1912, six years before her theorem of 1918. In the 1920s her algebra (groups in place of numbers) reorganised the Analysis Situs he had founded."],
       einstein: ["They met once, at the Solvay Council of 1911. Einstein found him 'simply negative in general' in the discussions (letter to Zangger, November 1911); the same year he wrote a warm recommendation of Einstein for the Zurich Polytechnic. He never mentioned Einstein's name in his own writings on relativity."],
       "marie-curie": ["Colleagues in Paris and at the Solvay Council of 1911; in 1911 both wrote letters recommending Einstein for Zurich."],
     },
@@ -579,7 +579,7 @@ export const SAVANTS: Guest[] = [
     ],
     about: {
       beccaria: [
-        "He died in 1755, nine years before On Crimes and Punishments, and never read it. Beccaria's introduction names 'the immortal President Montesquieu' and says he follows the luminous tracks of that great man.",
+        "He died in 1755, nine years before On Crimes and Punishments (1764), and never read it. Beccaria's introduction names 'the immortal President Montesquieu' and says he follows the luminous tracks of that great man.",
         "What he had already written: mild penalties and certain ones (VI, 9 and 12), penalties drawn from the nature of the crime (XII, 4), and on torture 'I hear the voice of nature crying out against me' (VI, 17).",
         "Where they part: he keeps the death penalty for whoever has taken a life, 'the remedy, as it were, of a sick society' (XII, 4). Beccaria denies the state that right.",
       ],
@@ -727,7 +727,7 @@ export const SAVANTS: Guest[] = [
     about: {
       sejong: [
         "The Cours does not mention the Korean alphabet. What it says of writing bears on it: writing exists only to represent the spoken language, the letter tyrannises over it when spelling lags behind sound, and the ideal would be one sign for each sound (Introduction, ch. 6-7).",
-        "The Hunminjeongeum of 1446 splits the syllable into initial, medial and final sounds and gives each a letter: an analysis of the sounds of a language four and a half centuries before the Cours.",
+        "The Hunminjeongeum of 1446 splits the syllable into initial, medial and final sounds and gives each a letter: an analysis of the sounds of a language four and a half centuries before the Cours of 1916.",
         "Where they differ: he sets writing outside the system of the language, as its image; Sejong treats a script as an act of government that decides who can speak in public.",
       ],
       durkheim: ["His 'langue' as a social fact, outside the individual and imposed on him, resembles Durkheim's social fact; no text of his cites Durkheim, and the link, argued since 1933, is disputed."],
@@ -769,7 +769,7 @@ export const SAVANTS: Guest[] = [
     limits: ["His judgments of Wagner and of Beethoven's developments are unfair by design, and the war made a nationalist of him."],
     about: {
       mozart: [
-        "He was born seventy years after Mozart's death. In his criticism Mozart stands for taste joined to genius, against Beethoven, who had genius without it (an article of 1912 on taste).",
+        "Mozart died in 1791 and he was born in 1862. In his criticism Mozart stands for taste joined to genius, against Beethoven, who had genius without it (his articles for the review S.I.M., 1912-14).",
         "What separates them is the treatise: Mozart writes inside the forms and the harmony of his time and makes them sing; he holds that the rules come after the works, and leaves chords unresolved for their colour.",
         "What joins them: both say that music must please the ear before it satisfies the learned. Mozart wrote it to his father in 1782; he told Guiraud that pleasure is the law.",
       ],
@@ -934,7 +934,7 @@ export const SAVANTS: Guest[] = [
     works: [
       "De architectura, ten books dedicated to Augustus (about 30 to 15 BC), the only treatise on architecture that survives from antiquity. Its drawings are lost.",
       "The ten books: the architect's training, the site and the town (I); materials (II); temples and the orders (III-IV); public buildings and theatres (V); houses (VI); finishes and colours (VII); water (VIII); sundials and astronomy (IX); machines for lifting, raising water and war (X).",
-      "By his own account he served Julius Caesar and then Augustus as an engineer of war machines, and built one basilica, at Fano (V, 1).",
+      "By his own account he was known to Julius Caesar, looked after the army's ballistas and scorpions, and was kept on a pension by Augustus (I, preface); he built one basilica, at Fano (V, 1).",
       "The text was little used in antiquity and became the authority of the Renaissance: a manuscript brought back to notice in 1416, first printed about 1486, illustrated in 1511.",
     ],
     holds: [
@@ -1022,7 +1022,7 @@ export const SAVANTS: Guest[] = [
     ],
     about: {
       lovelace: [
-        "He never met her: she died sixty years before he was born. He calls her memoir 'our most detailed information' on Babbage's engine and lists her Notes in his references; what he quotes of it is one sentence of Note G, which Hartree had quoted in Calculating Instruments and Machines (1949), and he names it 'Lady Lovelace's Objection' (Mind, 1950, §6, objection 6; taken up again in §7).",
+        "He never met her: she died in 1852 and he was born in 1912. He calls her memoir 'our most detailed information' on Babbage's engine and lists her Notes in his references; what he quotes of it is one sentence of Note G, which Hartree had quoted in Calculating Instruments and Machines (1949), and he names it 'Lady Lovelace's Objection' (Mind, 1950, §6, objection 6; taken up again in §7).",
         "His answer is courteous and partial. He agrees with Hartree that she spoke of the engines of her day; 'there was no obligation on them to claim all that could be claimed'; and since the Analytical Engine was a universal machine, it could in principle have been programmed to mimic a machine that learns.",
         "To 'a machine never does anything really new' he opposes the saw 'There is nothing new under the sun': who can be certain that his own original work was not the growth of a seed planted by teaching?",
         "If she says that the surprise lies in the observer, he does not concede: he foresaw that reply in 1950 and answered that this is true of every surprise, one caused by a person included. In 1951 he adds that he would say the machine 'had originated something'.",

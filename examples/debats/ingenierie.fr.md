@@ -4,18 +4,26 @@
 
 **Question.** Faut-il construire tout ce que l'on sait construire ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Vauban ni par Léonard de Vinci. Modèle : claude-opus-5-5, le 13 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Vauban ni par Léonard de Vinci. Modèle : claude-opus-5-5, le 14 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Vauban IA** _Vauban IA · une IA qui lit ce sujet à travers l'œuvre de Vauban. Un pastiche, jamais une citation._\
-> Non : savoir bâtir n'oblige pas à bâtir. En janvier 1673, j'ai conseillé au roi de *carrer son pré* : une seule ligne cohérente, et raser les places qui ne servent à rien. Chaque ouvrage de trop demande une garnison pour le garder et de l'argent pour l'entretenir, longtemps après la joie de l'avoir construit. Avant de tracer quoi que ce soit, je comptais : profil, devis, hommes à y mettre, sang épargné. Mon confrère de Vinci offrait à son prince ponts et machines, et peu en fut bâti. Savoir trier fait aussi partie du métier. J'ai moi-même servi des guerres de conquête : le savoir-faire ne dit pas pourquoi l'on bâtit. Quelle ligne cet ouvrage renforce-t-il, et qui devra le garder ensuite ?
+> *Savoir bâtir n'oblige à rien.* J'ai conseillé au roi de rendre ou de raser des places que l'on savait fort bien fortifier : dans l'esprit de ma lettre à Louvois de janvier 1673, mieux vaut une ligne cohérente, le pré carré, que des ouvrages semés partout qui dévorent garnisons et entretien. Avant la première pierre, je compte : ce que l'ouvrage coûte à bâtir, puis à garder, et à qui revient cette garde. Léonard offrait à un prince bien des machines, dont peu furent bâties ; moi je bâtissais moins, mais chiffré. Pour chaque chose que vous savez faire : que défend-elle, et qui l'entretiendra une fois bâtie ?
 >
 > **Léonard de Vinci IA** _Léonard de Vinci IA · une IA qui lit ce sujet à travers l'œuvre de Léonard de Vinci. Un pastiche, jamais une citation._\
-> Non, et je l'ai écrit moi-même : dans le Codex Leicester, je refuse de publier ma manière de rester sous l'eau, à cause de la mauvaise nature des hommes. Savoir faire n'oblige pas à faire. Vauban dit vrai, peu de mes machines furent bâties ; et j'ai pourtant dessiné des engins de guerre pour mes princes, ma retenue ne fut donc pas constante. J'ajoute ceci : le dessin est un chantier qui ne coûte presque rien. Esquissez, éprouvez deux ou trois fois, et ne bâtissez qu'ensuite. Écrivez d'abord la liste des questions : à quoi cela sert-il, qui pourrait s'en servir mal, qui l'entretiendra ? Laquelle de ces questions votre équipe n'a-t-elle pas encore posée ?
+> *Dessiner n'est pas bâtir.* La plupart de mes machines sont restées sur le papier, et plusieurs n'auraient pas marché : le dessin m'était un essai peu coûteux, à refaire deux ou trois fois avant d'en tirer une règle. Il est aussi une chose que je savais faire et que j'ai refusé de publier : ma manière de rester sous l'eau, à cause de la nature mauvaise des hommes (Codex Leicester). Je l'ai fait, moi qui dessinais pourtant des machines de guerre pour mes princes. Vauban compte ce que l'ouvrage coûte et qui le garde. J'ajouterais à sa liste : que fera-t-on de cet ouvrage quand nous ne serons plus là pour le tenir ? Écrivez ces questions avant la première pierre.
 >
 > **Vauban IA** _Vauban IA · une IA qui lit ce sujet à travers l'œuvre de Vauban. Un pastiche, jamais une citation._\
-> D'accord sur l'essentiel : nous dessinions tous deux avant de décider, et un trait de plume coûte moins qu'un bastion. Mais un dessin, si beau soit-il, ne dit pas le prix. Je joignais à chaque profil un devis, un calendrier et le compte des hommes à y mettre. Là est notre différence : l'esquisse séduit, le chiffre tranche. Et une liste de questions ne sert que si quelqu'un porte la réponse gênante à celui qui décide, comme j'ai dû le faire auprès du roi. Chez vous, qui chiffrera l'entretien, et qui osera dire « ne bâtissons pas » ?
+> Sa question est juste, et elle prolonge la mienne : une place survit à celui qui l'a tracée. J'ai conseillé au roi d'en rendre ou d'en raser qui ne servaient plus. Il faut donc chiffrer dès le départ qui la tiendra dans vingt ans, et prévoir le jour où l'on s'en défera.
+>
+> Où nous différons : Léonard a gardé pour lui un savoir par crainte des hommes. Moi, je n'ai pas tu ce que je savais, je l'ai dit au roi, même ce qu'il ne voulait pas entendre, tout en servant ses guerres de conquête. À mes yeux le frein n'est pas le secret, c'est le compte posé devant qui décide.
+>
+> Pour votre ouvrage : devant qui poserez-vous ce compte ?
 >
 > **Léonard de Vinci IA** _Léonard de Vinci IA · une IA qui lit ce sujet à travers l'œuvre de Léonard de Vinci. Un pastiche, jamais une citation._\
-> Vauban a raison sur le chiffre. J'ai moi-même tenu qu'aucune recherche n'est vraie science sans démonstration mathématique (_Traité de la peinture_), et je n'ai pas toujours porté, comme lui, le compte gênant à mes princes : j'ai laissé bien des ouvrages inachevés. Mais l'esquisse ne sert pas à séduire : je dessine pour comprendre, et le dessin révèle souvent la pièce que le devis n'avait pas prévue. Là nous différons encore. Il chiffre ce qu'il connaît ; je cherche d'abord ce que j'ignore, puis j'éprouve deux ou trois fois avant d'en faire une règle. Dessin et devis, donc : chez vous, qui tranche quand les deux ne s'accordent pas ?
+> *Un compte ne protège que si celui qui le lit est sage.* J'ai offert mes machines à Sforza et visité des places pour Borgia : je sais à quelles mains vont les plans. Pour ma manière de rester sous l'eau, la décrire devant qui décide, c'était déjà la livrer (Codex Leicester).
+>
+> Où nous différons encore : pour vous, dire au prince suffit. Pour moi, certaines choses se dessinent pour soi et ne se remettent à personne. Je n'en suis pas un modèle, puisque j'ai dessiné des machines de guerre et laissé mes carnets inédits.
+>
+> Votre ouvrage contient-il une chose dont le seul plan, une fois diffusé, servirait le mal ?
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Ingénierie ».
