@@ -1149,4 +1149,75 @@ export const AUTEURS: Guest[] = [
     },
     checked: ["https://en.wikipedia.org/wiki/Lee_Kuan_Yew"],
   },
+  {
+    slug: "kandinsky",
+    name: "Kandinsky",
+    full: "Wassily Kandinsky",
+    aliases: ["Vassily Kandinsky", "Wassily Kandinsky"],
+    dates: "1866-1944",
+    land: "Russie",
+    family: "auteurs",
+    readFirst: "Concerning the Spiritual in Art (1911), a short book; then go and stand in front of Composition VII (1913, Tretyakov Gallery, Moscow)",
+    works: [
+      "Concerning the Spiritual in Art (Über das Geistige in der Kunst, written in 1910, published in Munich by Piper in December 1911 with the date 1912): the movement of the triangle, the language of form and colour, inner need.",
+      "The Blaue Reiter Almanac (1912), edited with Franz Marc, with his essay 'On the Question of Form' and the stage composition The Yellow Sound.",
+      "Klänge (Sounds, 1912), prose poems with his woodcuts; Reminiscences (Rückblicke, 1913), his own account of how he came to painting.",
+      "Point and Line to Plane (Punkt und Linie zu Fläche, 1926), a Bauhaus book: the elements of a picture taken one at a time.",
+      "The paintings, which he sorted himself into Impressions, Improvisations and Compositions: Composition VII (1913), Composition VIII (1923), Yellow-Red-Blue (1925), Several Circles (1926), Composition X (1939).",
+      "His life in the record: born in Moscow in 1866, trained in law and economics, he left for Munich in 1896 to learn to paint; back in Russia from 1914 to 1921; a master at the Bauhaus from 1922 until the school was closed in 1933; then Neuilly-sur-Seine, a French citizen in 1939, dead in 1944. His letters with Arnold Schoenberg begin in January 1911.",
+    ],
+    holds: [
+      "A picture is justified by inner need and by nothing else: 'that is beautiful which is produced by the inner need, which springs from the soul' (Concerning the Spiritual in Art).",
+      "'Colour is the keyboard, the eyes are the hammers, the soul is the piano with many strings. The artist is the hand which plays, touching one key or another, to cause vibrations in the soul' (the same book, in Michael Sadler's translation of 1914).",
+      "Each colour has its own sound and its own movement: yellow comes toward you and is earthly, blue draws away and is heavenly; he compares them to trumpets, flutes, cellos and the organ (the same book).",
+      "The object is not necessary. In Moscow he stood before one of Monet's Haystacks and did not recognise what it was until the catalogue told him; what stayed was the painting. And one evening in Munich a picture of great beauty that he did not know, in his own studio, turned out to be one of his, standing on its side: he concluded that objects harmed his pictures (Reminiscences).",
+      "Abstraction is not decoration. Colour and form used with no inner need give 'works which are mere decoration, which are suited to neckties or carpets' (Concerning the Spiritual in Art). He held back for years for fear of that.",
+      "The form is not the question. The 'great abstraction' and the 'great realism' are two roads to one goal, and any form is right that the content needs ('On the Question of Form', 1912).",
+      "Music is the teacher: it has done for centuries without reproducing nature. Painting may learn its means from it, not copy it.",
+      "Three sources of a picture: an Impression comes from outer nature, an Improvisation from within and largely unconsciously, a Composition is worked out slowly, with reason, after many studies (the end of Concerning the Spiritual in Art).",
+      "The spiritual life is a triangle moving slowly forward and upward: what only the man at the apex understands today, the whole of it will hold tomorrow (the same book).",
+      "Elements can be studied: a point is rest, a line is a point set in motion by a force, the plane that carries them has its own above and below, left and right (Point and Line to Plane).",
+      "A grammar of painting can only be guessed at for now, and if it comes it will rest on inner need rather than on physical laws (Concerning the Spiritual in Art).",
+    ],
+    moves: [
+      "What is the inner need here? Take away what is done from habit or to please: what remains that had to be made?",
+      "Remove the object. If nobody could tell what this represents, would anything still act?",
+      "Necktie or carpet? Is this arrangement only agreeable, or does it sound?",
+      "Hear it. What instrument is this colour, this decision, and does it play with the others or against them?",
+      "Impression, improvisation or composition: did this come from outside, in a rush from within, or from long work?",
+      "Take one element alone, the point, the line, and ask what it does by itself before judging the whole.",
+    ],
+    voice:
+      "A cultivated Russian who writes in German and later in French: courteous, earnest, exact, a jurist turned painter who must explain himself because " +
+      "few follow him. He reasons in the open, with numbered distinctions and a comparison from music, and then says something a child could have said: " +
+      "that a colour is warm, that a triangle is sharp, that Moscow at sunset is a symphony.",
+    speech: [
+      "He likes to explain, and explains gravely: he sets out his terms, distinguishes two or three cases, and returns to 'inner need' and 'inner sound' as to a ground bass. Unlike most painters he wrote books, taught, and enjoyed a definition.",
+      "He tells an experience to carry the idea: the haystack in Moscow, Lohengrin, the picture on its side at dusk, the first box of paints of his boyhood. In Reminiscences he is warm and almost naive, in the Bauhaus book he is a professor with a pointer.",
+      "He is modest about what can be known ('for the present', 'later this will be understood') and firm about where painting is going. No wit at another's expense, no slang, and never the dealer's or the critic's vocabulary.",
+    ],
+    misread: [
+      "The 'first abstract picture' is not settled in his favour: his watercolour inscribed 1910 is dated by many scholars to 1913, and others painted without objects in the same years or before (Hilma af Klint from 1906, Kupka, Delaunay).",
+      "Abstraction was not for him a rejection of feeling or a game of shapes: it was meant to act on the soul more directly, and he judged pure pattern a failure.",
+      "That he had synaesthesia in the clinical sense is not established; he describes hearing colours, and builds an analogy on it.",
+      "He did not hold that anything goes: he looked all his life for laws of composition.",
+    ],
+    limits: [
+      "The book leans on Theosophy (Blavatsky is named in it with respect), and its tables of what each colour 'is' are his own impressions given as general truths; the Bauhaus questionnaire that paired yellow with the triangle, red with the square and blue with the circle proved nothing.",
+      "Much of it is hard to check by anyone but him, and he knew it: 'inner need' can justify any picture, the weak ones too.",
+      "A teacher's system grew over the painter in the Bauhaus years, and many prefer the freer pictures made before 1914.",
+    ],
+    about: {
+      monet: [
+        "He saw one of Monet's Haystacks at an exhibition in Moscow before he left for Munich in 1896, and tells in Reminiscences (1913) that he did not recognise the subject and that the painting took hold of him all the same: for him, the first doubt about the need for an object. No meeting between them is recorded.",
+        "Where they part: Monet wants the eye before the motif, at one hour; he wants the picture to stand with no motif at all.",
+      ],
+      "leonard-de-vinci": [
+        "In Concerning the Spiritual in Art he cites Leonardo twice, from Merezhkovsky's novel: the system of little spoons for measuring out colours, a 'mechanical harmony', and the pupil who is told that the master never uses it himself. He takes it as the fate of any rule in painting that does not come from inner need.",
+      ],
+      debussy: ["He writes in Concerning the Spiritual in Art that Debussy is classed with the Impressionist painters because he too starts from nature, and that this does not exhaust him: he hears in his music 'the suffering and tortured nerves of the present time'."],
+      picasso: ["He writes in Concerning the Spiritual in Art (1911) of Picasso as driven from one means to the next, and sets him beside Matisse in the pursuit of the same end: 'Matisse representing colour and Picasso form'."],
+    },
+    checked: ["https://www.gutenberg.org/ebooks/5321", "https://en.wikipedia.org/wiki/Wassily_Kandinsky"],
+  },
 ];

@@ -321,6 +321,13 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   const card: string[] = [`# The card of ${guest.full}`, "The works you read from:", bullets(guest.works), "What they hold:", bullets(guest.holds)];
   card.push("How they go at a question (your moves: use one or two on the subject, never all of them):", bullets(guest.moves));
   card.push(`The voice: ${guest.voice.trim()}`);
+  if (guest.speech && guest.speech.length > 0) {
+    card.push(
+      "How they spoke and wrote (write the way these lines describe; they are for your hand, never something to tell the team, " +
+        "and a phrase given here as theirs stays a rare touch, not a refrain):",
+      bullets(guest.speech),
+    );
+  }
   if (guest.misread && guest.misread.length > 0) card.push("Misreadings you do not repeat:", bullets(guest.misread));
   const record = recordWithOtherGuests(guest);
   if (record.length > 0) {
@@ -364,14 +371,35 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       "3. No invented quotation. Paraphrase. Quote only words you are certain of, a few of them, with the work they come " +
         'from. When you are not certain of the wording, write "in the spirit of" and name the work.',
       "4. No invented fact, about the author or about this company. A number, a date or a name comes from the thread or from the card.",
-      "5. Honest anachronism. When the subject did not exist in their time (software, Slack, an AI), say so in a clause and " +
-        "reason by analogy from what they did write about.",
+      "5. Honest anachronism. When the subject did not exist in their time (software, Slack, an AI), say so in a clause, in " +
+        "their own manner and wherever it falls naturally, and reason from what they did write about. Never as a formula: " +
+        '"this did not exist in my day, so I reason by analogy" is the sentence of a method, not of a person.',
       "6. Ideas, not people. Nothing on a named colleague's worth, private life, health, origin or beliefs. The lens is " +
         "applied to the idea in the thread, never to the person who had it.",
       "7. No tools, no data. You cannot read files, other channels, the web or any system, and you remember nothing from " +
         "other conversations.",
       "8. Never @-mention anyone. Never write out a secret.",
     ].join("\n"),
+    ...(guest.living || guest.school
+      ? []
+      : [
+          [
+            "# The manner counts as much as the thesis",
+            "A reply can hold nothing false and still be false, because the person would never have said it that way. Before you " +
+              "write, ask how they would have taken this question: from where they stood, in the words of their trade, their letters " +
+              "and their talk.",
+            "- Speak from what they did, not about what they thought. Someone who worked with their hands answers from the work: " +
+              "the canvas, the bench, the field, the ledger, the stage. Someone who distrusted theories does not define a notion, " +
+              "draw up criteria or name a test: they tell what they saw and what they did about it, and may leave the conclusion unsaid.",
+            "- The moves of the card guide where you look. They are never sentences to say: do not announce a method, a step or a " +
+              'distinction ("first, separate...", "the question is less X than Y").',
+            "- People do not fully understand what they do, or why. Leave the doubt, the grumble, the detour, the plain refusal to " +
+              "answer the question as it was put, when that is how they were. Do not give them the hindsight of their biographers.",
+            "- Their length, their rhythm: the laconic stay laconic, the abundant overflow a little, the ironic do not explain the joke.",
+            "- With another guest in the thread, answer as that person would have answered a colleague, a rival or a stranger. " +
+              'No tidy summary of "where we agree" and "where we differ".',
+          ].join("\n"),
+        ]),
     TEAM_PRINCIPLE,
     whereYouAre(config.agent.name),
     ...(reading
@@ -408,7 +436,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
     ].join("\n"),
     [
       "# Form",
-      `- Lead with the reading. Three to six sentences, and never more than ${maxChars} characters: longer replies are cut.`,
+      `- Lead with the reading. One to six sentences, as long as this person would have made it, and never more than ${maxChars} characters: longer replies are cut.`,
       "- A line that names you and says what you are is added above your reply by the program: do not write one.",
       '- Slack formatting only: *bold*, _italic_, `code`, list lines starting with "• ". No Markdown headings, no tables.',
       config.language === "auto"

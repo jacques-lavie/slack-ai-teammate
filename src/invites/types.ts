@@ -71,6 +71,14 @@ export interface Guest {
   moves: string[];
   /** How it sounds. */
   voice: string;
+  /**
+   * How they actually spoke and wrote, as their letters, their talk and their prose show it: the
+   * length of a sentence, what they start from, the habits of the hand, and what they would never
+   * have said. A thesis can be right and the manner false: a painter who had a horror of theories
+   * does not define art. For a real person these lines live in `manieres.ts`, one entry per slug,
+   * so that a specialist of the author can read and correct them in one place.
+   */
+  speech?: string[];
   /** Misreadings the guest does not repeat: the famous line they never wrote, the caricature of a thesis. */
   misread?: string[];
   /** Where they are contested, or blind. Said in a clause when the subject touches it; never offered as advice. */

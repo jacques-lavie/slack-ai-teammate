@@ -276,7 +276,7 @@ export class ChatRoom {
             const message =
               round === 1
                 ? question
-                : `Round ${round} of ${rounds} on the same question: "${question}". Answer ${other.label}'s last point in two to four sentences, then say where you still differ. Write in the language of the question.`;
+                : `Round ${round} of ${rounds} on the same question: "${question}". Answer ${other.label}'s last point, briefly and in your own manner: hold what you hold, grant what you would have granted, and do not sum the debate up. Write in the language of the question.`;
             const reply = await this.ask(p, { channel, requester: author, message, before: Number.MAX_SAFE_INTEGER, also: [other.label], justSaid: last ? [last] : [] });
             if (!reply) continue;
             out.push(this.add({ channel, author: p.label, kind: p.kind, text: reply, signature: p.signature }));

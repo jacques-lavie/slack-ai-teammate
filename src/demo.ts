@@ -170,7 +170,7 @@ export function buildDemoTurn(body: unknown, now: Date, participants?: Participa
   const message =
     round === 1
       ? question
-      : `Round ${round} of ${rounds} on the same question: "${question}". Answer ${other.label}'s last point in two to four sentences, then say where you still differ. Write in the language of the question.`;
+      : `Round ${round} of ${rounds} on the same question: "${question}". Answer ${other.label}'s last point, briefly and in your own manner: hold what you hold, grant what you would have granted, and do not sum the debate up. Write in the language of the question.`;
   const text = buildGuestTurn(config, {
     now,
     how: "invited",

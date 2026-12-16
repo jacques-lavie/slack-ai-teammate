@@ -1,6 +1,7 @@
 import { MBTI_TYPES, type MbtiType } from "../mbti.js";
 import { fold } from "../text.js";
 import { AUTEURS } from "./auteurs.js";
+import { MANIERES } from "./manieres.js";
 import { RAMEAU, ROUSSEAU, TOLSTOI } from "./classiques.js";
 import { DIEUX } from "./dieux.js";
 import { DEBATS_PAR_DISCIPLINE, SAVANTS, type DebatDeDiscipline } from "./disciplines.js";
@@ -14,7 +15,7 @@ import { TYPES16 } from "./types16.js";
 import type { Guest, GuestFamily } from "./types.js";
 
 export { ecouter, GUEST_FAMILIES, type Guest, type GuestFamily } from "./types.js";
-export { DEBATS_PAR_DISCIPLINE, MBTI_TRIOS, PENSEUR_PAR_PAYS, type DebatDeDiscipline };
+export { DEBATS_PAR_DISCIPLINE, MANIERES, MBTI_TRIOS, PENSEUR_PAR_PAYS, type DebatDeDiscipline };
 
 /** The guest who answers when a message invites the salon without naming anyone. */
 export const DEFAULT_GUEST = "nietzsche";
@@ -34,7 +35,7 @@ export const GUESTS: readonly Guest[] = [
   ...TYPES16,
   ...NATIONS,
   ...REGARDS,
-];
+].map((guest) => (guest.speech || !MANIERES[guest.slug] ? guest : { ...guest, speech: MANIERES[guest.slug] }));
 
 const key = (text: string): string =>
   fold(text)

@@ -16,6 +16,7 @@ import {
   GUEST_FAMILIES,
   GUESTS,
   guestsOf,
+  MANIERES,
   MBTI_TRIOS,
   MBTI_TYPES,
   PENSEUR_PAR_PAYS,
@@ -88,6 +89,7 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "sade",
     "nash",
     "lee-kuan-yew",
+    "kandinsky",
     "rousseau",
     "tolstoi",
     "rameau",
@@ -888,4 +890,32 @@ test("Turing's card holds him to what he wrote of Lady Lovelace, and the sources
   // A card with nothing on anyone gets no such section.
   const plain = GUESTS.find((g) => !g.about);
   if (plain) assert.ok(!buildGuestSystemPrompt(makeConfig({}), plain).includes("What the record shows between them"));
+});
+
+test("every real person who is played has a manner of speaking, and it reaches the prompt", () => {
+  const config = makeConfig();
+  const played = GUESTS.filter((g) => !g.living && !g.fiction && !g.school && !g.myth && !g.composite);
+  assert.ok(played.length >= 120);
+  for (const g of played) {
+    assert.ok(g.speech && g.speech.length >= 2 && g.speech.every((line) => line.trim().length > 20), `${g.slug}.speech`);
+  }
+  for (const slug of Object.keys(MANIERES)) {
+    const g = guest(slug);
+    assert.ok(!g.living, `${slug}: a living person is never played, so has no manner`);
+  }
+  const monet = buildGuestSystemPrompt(config, guest("monet"));
+  assert.match(monet, /How they spoke and wrote/);
+  assert.match(monet, /He does not define art/);
+  assert.match(monet, /The manner counts as much as the thesis/);
+  assert.match(monet, /never sentences to say/);
+  // A living author is described in the third person: no manner to imitate.
+  assert.doesNotMatch(buildGuestSystemPrompt(config, guest("emmanuel-todd")), /The manner counts as much as the thesis/);
+});
+
+test("Kandinsky: the painter who wrote, and what he wrote of Leonardo and of Monet", () => {
+  assert.deepEqual(invited("Invite Kandinsky"), ["kandinsky"]);
+  const prompt = buildGuestSystemPrompt(makeConfig(), guest("kandinsky"));
+  assert.match(prompt, /neckties or carpets/);
+  assert.match(prompt, /little spoons/);
+  assert.match(prompt, /Haystacks/);
 });
