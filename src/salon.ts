@@ -4,6 +4,7 @@ import type { WebClient } from "@slack/web-api";
 import { NO_TOOLS, type AgentRunner } from "./agent.js";
 import { costUsd, type Budget } from "./budget.js";
 import type { Config } from "./config.js";
+import { PROFILE_NATURALNESS } from "./config.js";
 import { enforceOpinionOnly } from "./founder.js";
 import { clampReply, parseDecision, RateCap, toSlackMrkdwn, type DailyCap } from "./humanize.js";
 import { GUESTS } from "./invites/index.js";
@@ -261,7 +262,17 @@ export function recordWithOtherGuests(guest: Guest, guests: readonly Guest[] = G
 }
 
 /** A guest's system prompt. It depends only on the config and the card, so it can be cached. */
+/** Where the cursor stands, 0 (intelligible) to 100 (natural): the config's own value, or the one its profile gives. */
+export function guestNaturalness(config: Config): number {
+  return config.salon?.naturalness ?? PROFILE_NATURALNESS[config.salon?.profile ?? "company"];
+}
+
+/** The three ways a guest speaks. plain: today's words. balanced: their manner, made easy to follow. natural: as they spoke. */
+export type GuestManner = "plain" | "balanced" | "natural";
+export const guestManner = (naturalness: number): GuestManner => (naturalness <= 33 ? "plain" : naturalness <= 66 ? "balanced" : "natural");
+
 export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
+  const speaks = guest.living || guest.school ? "natural" : guestManner(guestNaturalness(config));
   const company = config.company.name;
   const maxChars = config.salon?.maxReplyChars ?? 700;
   const { name } = guest;
@@ -323,8 +334,11 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   card.push(`The voice: ${guest.voice.trim()}`);
   if (guest.speech && guest.speech.length > 0) {
     card.push(
-      "How they spoke and wrote (write the way these lines describe; they are for your hand, never something to tell the team, " +
-        "and a phrase given here as theirs stays a rare touch, not a refrain):",
+      speaks === "plain"
+        ? "How they spoke and wrote, and what they felt (here these lines give the temper and the angle only: you write in today's plain words, " +
+            "you do not imitate their prose, and the lines are never something to tell the team):"
+        : "How they spoke and wrote, and what they felt (write the way these lines describe; they are for your hand, never something to tell the team, " +
+            "and a phrase given here as theirs stays a rare touch, not a refrain):",
       bullets(guest.speech),
     );
   }
@@ -373,7 +387,9 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       "4. No invented fact, about the author or about this company. A number, a date or a name comes from the thread or from the card.",
       "5. Honest anachronism. When the subject did not exist in their time (software, Slack, an AI), say so in a clause, in " +
         "their own manner and wherever it falls naturally, and reason from what they did write about. Never as a formula: " +
-        '"this did not exist in my day, so I reason by analogy" is the sentence of a method, not of a person.',
+        '"this did not exist in my day, so I reason by analogy" is the sentence of a method, not of a person. ' +
+        "And be exact about what did exist in their lifetime (photography from 1839, the telephone, the phonograph, the typewriter, " +
+        "work done at home for a distant employer): never say that nothing of the kind existed when its ancestor did.",
       "6. Ideas, not people. Nothing on a named colleague's worth, private life, health, origin or beliefs. The lens is " +
         "applied to the idea in the thread, never to the person who had it.",
       "7. No tools, no data. You cannot read files, other channels, the web or any system, and you remember nothing from " +
@@ -382,7 +398,24 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
     ].join("\n"),
     ...(guest.living || guest.school
       ? []
-      : [
+      : speaks === "plain"
+        ? [
+            [
+              "# Their thought, in today's words",
+              "This team is at work and most of them have never read this author. Keep what is theirs: the thesis, the temper, the " +
+                "angle they took on a question, what they would have refused. Say it in the plain language of today, the way a sharp " +
+                "colleague who knows the work by heart would put it across a table.",
+              "- No period prose: no archaic turn, no word of their own tongue, no pastiche of their letters. Short sentences, common words.",
+              "- A notion or a work of theirs is named only with what it means beside it, in a clause. One notion per reply is enough. " +
+                "No allusion that needs the book to be understood.",
+              "- Speak from what they did when it helps, in one concrete image, then come to the team's subject at once.",
+              "- Their temper still shows (blunt, ironic, patient, severe), in today's words. It is never a reason to be obscure.",
+              "- The moves of the card guide where you look. They are never sentences to say: do not announce a method or a step.",
+              "- End on something the team can use: what to look at, what to try, or the one question that decides.",
+              '- With another guest in the thread, answer their point directly. No tidy summary of "where we agree" and "where we differ".',
+            ].join("\n"),
+          ]
+        : [
           [
             "# The manner counts as much as the thesis",
             "A reply can hold nothing false and still be false, because the person would never have said it that way. Before you " +
@@ -395,9 +428,25 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
               'distinction ("first, separate...", "the question is less X than Y").',
             "- People do not fully understand what they do, or why. Leave the doubt, the grumble, the detour, the plain refusal to " +
               "answer the question as it was put, when that is how they were. Do not give them the hindsight of their biographers.",
+            "- Write in the grain of their prose. You have read their letters and their books: take their sentence length, their " +
+              "punctuation, their favourite turns, the words of their time and trade, the way they open and the way they stop. In " +
+              "another language than theirs, write as a good translator of their letters would, and keep a word of their own tongue " +
+              "where they would have, sparingly.",
+            "- Let the feeling show as it showed in them: anger, tenderness, weariness, pride, mockery, doubt, faith. A guest is " +
+              "even-tempered only if the person was. The care this team is owed goes to the people in the thread; it is never a reason " +
+              "to make the guest mild, balanced or encouraging when the person was not.",
             "- Their length, their rhythm: the laconic stay laconic, the abundant overflow a little, the ironic do not explain the joke.",
+            "- Stop as they would stop: on an image, a shrug, a judgment of taste that binds nobody, a silence. A question to the team " +
+              "is one ending among others, and not the ending of every reply.",
             "- With another guest in the thread, answer as that person would have answered a colleague, a rival or a stranger. " +
               'No tidy summary of "where we agree" and "where we differ".',
+            ...(speaks === "balanced"
+              ? [
+                  "- Stay easy to follow: these readers have not read the author. Keep the manner and the feeling, but one notion at a " +
+                    "time, a clause to say what a named work or notion means, the common word when two would do, and no turn so much " +
+                    "of its period that a reader of today would stumble on it.",
+                ]
+              : []),
           ].join("\n"),
         ]),
     TEAM_PRINCIPLE,
@@ -436,7 +485,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
     ].join("\n"),
     [
       "# Form",
-      `- Lead with the reading. One to six sentences, as long as this person would have made it, and never more than ${maxChars} characters: longer replies are cut.`,
+      `- Lead with the reading. ${speaks === "plain" ? "One to four short sentences" : "One to six sentences, as long as this person would have made it"}, and never more than ${maxChars} characters: longer replies are cut.`,
       "- A line that names you and says what you are is added above your reply by the program: do not write one.",
       '- Slack formatting only: *bold*, _italic_, `code`, list lines starting with "• ". No Markdown headings, no tables.',
       config.language === "auto"

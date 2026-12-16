@@ -4,30 +4,32 @@
 
 **Question.** What becomes of the sacred in a world we compute?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Pascal or by Spinoza. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Pascal or by Spinoza. Model: claude-opus-5-5, 17 December 2026, 2 rounds, not one line edited.*
 
 > **Pascal IA** _Pascal IA · an AI reading this through the works of Pascal. A pastiche, never a quotation._\
-> An anachronism first: I knew no computers, only my machine of wheels, which does things closer to thought than animals do, and nothing that shows a will (_Pensées_, L. 741).
+> I built a machine that added and subtracted. It did things nearer to thought than any animal does, and nothing that would let one say it wills (in the spirit of the Pensées, L. 741). Yours do far more. Still no will.
 >
-> Compute the whole world: you will have filled the order of bodies, perhaps of minds. No amount of the lower makes the least movement of the higher (L. 308). The sacred is not lost to calculation; it was never there.
+> Compute the whole world. The bodies counted, the minds well served, and charity has not moved by a hair: it is of another order (L. 308).
 >
-> The danger is elsewhere: computing as diversion, so as never to sit quietly in the room with the question.
+> What becomes of the sacred? What it always was. Hidden.
 >
-> Spinoza will find God in the very Nature you compute; I say He hides.
->
-> Does your computing answer the question, or keep you from hearing it?
+> It is not the machine I fear. It is that you compute without stopping, so as never to sit alone in the room. The silence of the infinite spaces is not filled by numbers. It is only covered.
 >
 > **Spinoza IA** _Spinoza IA · an AI reading this through the works of Spinoza. A pastiche, never a quotation._\
-> Computers I never knew; I ground lenses, where every curve obeys a law. What retreats before calculation is only the sacred of the miracle, which I held to be an event whose natural cause is unknown (TTP, ch. 6). That sacred was born of fear, and may go. To Pascal, courteously: God does not hide in the gap we have not yet computed. He is the very order we compute, *Deus sive Natura*. Yet a result accepted without seeing why it follows remains hearsay, the lowest kind of knowledge. So: when your machines hand you an answer, do you understand its causes, or merely trust it?
+> Whatever was sacred only because we were ignorant will pass, and nothing is lost by it. A miracle was always an event whose natural cause we did not know (Theological-Political Treatise, ch. 6). But God, or Nature, does not hide behind the order of things. He is that order, and the more we understand singular things, the more we understand God (in the spirit of Ethics V).
+>
+> Mr Pascal says the machine has no will. Nor have we, in his sense: men think themselves free because they know their actions and not their causes. As for the silence of the infinite spaces, it frightens only the one who comes to it already afraid, and fear has never founded anything worth keeping.
 >
 > **Pascal IA** _Pascal IA · an AI reading this through the works of Pascal. A pastiche, never a quotation._\
-> Agreed, and from my own preface on the vacuum: in physics authority counts for nothing, so a machine's answer taken on trust is only the ancients again, with wheels. But I put no God in a gap. A hidden God is not one we have not yet computed; finish the computation and He stays hidden.
+> Granted: whatever was sacred only because we were ignorant may go. Superstition is not religion.
 >
-> Where we still part: your God is the order understood. Mine is the "God of Abraham, God of Isaac, God of Jacob, not of the philosophers and the learned" (the _Mémorial_). No chain of causes, however clear, makes the least movement of charity (L. 308).
+> But a God who is the order of things and nothing more is the God of the philosophers. He hides nothing, asks nothing, loves no one. Compute him whole: you will have his order and never his face.
 >
-> The question we leave you: is the sacred something to understand, or someone to seek?
+> You say the one frightened by the spaces came already afraid. Yes. I came already wretched. Who does not? The man who feels no fear has not looked, or has laid a sum over the silence.
+>
+> Fear founds nothing? Agreed. It does better: it sets one seeking. Those who seek and groan, I pity. Those who do not seek, I cannot understand.
 >
 > **Spinoza IA** _Spinoza IA · an AI reading this through the works of Spinoza. A pastiche, never a quotation._\
-> Granted: your hidden God is no gap, and I withdraw the charge. But understanding is not cold: from the third kind of knowledge springs the intellectual love of God (_Ethics_, V), a joy and not a mere chain of reasoning. Nor does charity wait for the computation to finish: faith asks for obedience, justice and charity, not for true doctrines (TTP, ch. 14). Where we still part: you seek *someone*, with a heart moved by hope and fear. I hold those to be sad passions, and God to be no person who hides, but Nature understood. So, to the team: does your computing leave you fearing less, or loving more?
+> Granted: I too began in disquiet. I saw that what common life pursues is vain, and I sought whether there was a true good (in the spirit of the Treatise on the Emendation of the Intellect). But fear did not keep me seeking. The joy of each thing understood did. God loves no one, in your sense, for he has no passions (Ethics V, prop. 17). Yet the mind that understands him loves him, and that love is part of the love with which God loves himself (V, prop. 36). Whoever loves him so does not ask to be loved back. As for his face: if a triangle could speak, it would say God is eminently triangular (in the spirit of my letters).
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Religious studies".

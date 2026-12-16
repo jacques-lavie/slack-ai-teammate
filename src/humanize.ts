@@ -25,16 +25,17 @@ export function parseDecision(raw: string): Decision {
  * Keep a reply within the length the team agreed on, cutting at the end of a sentence
  * rather than mid-word. The limit is also stated in the prompt; this is the backstop.
  */
+const TITLE_BEFORE_DOT = /(?:^|[\s(«"“'’-])(?:MM?|Mr|Mrs|Ms|Mme|Mlle|Dr|Pr|Prof|St|Ste|Sr|Mgr|Me|cf|vs|\p{Lu})$/u;
+
 export function clampReply(text: string, max: number): string {
   if (text.length <= max) return text;
   const head = text.slice(0, max);
-  const sentenceEnd = Math.max(
-    head.lastIndexOf(". "),
-    head.lastIndexOf("! "),
-    head.lastIndexOf("? "),
-    head.lastIndexOf(".\n"),
-    head.lastIndexOf("\n"),
-  );
+  // The last end of a sentence. "M. Pasteur", "Dr. Jung" or an initial is not one: cutting there leaves an orphan "M.".
+  let sentenceEnd = head.lastIndexOf("\n");
+  for (const match of head.matchAll(/[.!?](?=\s)/g)) {
+    if (match[0] === "." && TITLE_BEFORE_DOT.test(head.slice(0, match.index))) continue;
+    sentenceEnd = Math.max(sentenceEnd, match.index);
+  }
   if (sentenceEnd >= max * 0.5) return head.slice(0, sentenceEnd + 1).trimEnd();
   const wordEnd = head.lastIndexOf(" ");
   return `${head.slice(0, wordEnd > 0 ? wordEnd : max).trimEnd()}…`;

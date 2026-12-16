@@ -54,3 +54,10 @@ test("RateCap counts hits inside its window only", () => {
   now = 1500;
   assert.equal(cap.count("a"), 0);
 });
+
+test("clampReply never cuts on a title: \"M. Pasteur\" is not the end of a sentence", () => {
+  const text = "Je le tiens pour acquis. M. Pasteur dira le reste et il le dira mieux que moi, à sa manière.";
+  assert.equal(clampReply(text, 40), "Je le tiens pour acquis.");
+  assert.equal(clampReply("It will show in time. Ask Dr. Jung about the rest of it, he knows.", 34), "It will show in time.");
+});
+

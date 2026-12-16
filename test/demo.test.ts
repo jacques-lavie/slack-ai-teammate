@@ -226,3 +226,31 @@ test("the day of the cap is the day in Paris", () => {
   assert.equal(parisDay(new Date("2026-07-01T21:59:00Z")), "2026-07-01");
   assert.equal(parisDay(new Date("2026-07-01T22:01:00Z")), "2026-07-02");
 });
+
+test("the plain word: a hard reply comes with a few plain sentences, kept apart from it", async () => {
+  const hard = "La preuve est le mauvais marteau : l'idéal ascétique survit dans la volonté de vérité.\n[[plain]] Nietzsche veut dire que *réclamer* une preuve, c'est encore croire à la vérité comme à une valeur absolue. [[silent]] <@U0123ABCDEF>";
+  const runAgent = model(hard);
+  const reply = await runDemo({ runAgent, ledger: memoryLedger(), now: () => NOW }, ask, "visitor-a");
+  assert.equal(reply.text, "La preuve est le mauvais marteau : l'idéal ascétique survit dans la volonté de vérité.");
+  assert.equal(reply.plain, "Nietzsche veut dire que réclamer une preuve, c'est encore croire à la vérité comme à une valeur absolue.");
+  // The guest is told how, in this room only; a ready-made agent is not.
+  assert.match(runAgent.calls[0]!.system, /The plain word \(this room only\)/);
+  const agent = model();
+  await runDemo({ runAgent: agent, ledger: memoryLedger(), now: () => NOW }, { ...ask, who: "agent-comptable" }, "visitor-a");
+  assert.doesNotMatch(agent.calls[0]!.system, /The plain word/);
+  // A plain reply carries none, and a silent guest gives nothing at all.
+  assert.equal((await runDemo({ runAgent: model(), ledger: memoryLedger(), now: () => NOW }, ask, "visitor-a")).plain, undefined);
+  const silent = await runDemo({ runAgent: model("[[silent]]\n[[plain]] Rien à dire ici, vraiment rien du tout."), ledger: memoryLedger(), now: () => NOW }, ask, "visitor-a");
+  assert.equal(silent.text, undefined);
+  assert.equal(silent.plain, undefined);
+});
+
+test("the cursor of the room: the visitor chooses between today's words and the person's own manner", () => {
+  const at = (naturalness?: number) => buildDemoTurn({ ...ask, ...(naturalness === undefined ? {} : { naturalness }) }, NOW).turn.system;
+  assert.match(at(0), /Their thought, in today's words/);
+  assert.match(at(), /Stay easy to follow/);
+  assert.match(at(100), /The manner counts as much as the thesis/);
+  assert.doesNotMatch(at(100), /Stay easy to follow/);
+  assert.throws(() => at(101));
+});
+

@@ -3,6 +3,7 @@ import { NO_TOOLS, type AgentRunner } from "./agent.js";
 import { ARCHETYPES } from "./archetypes.js";
 import { costUsd } from "./budget.js";
 import { buildParticipants, keepReply, type Participant } from "./chat/room.js";
+import { clampReply } from "./humanize.js";
 import { parseConfig, type Config } from "./config.js";
 import { redactSecrets } from "./redact.js";
 import { buildGuestTurn } from "./salon.js";
@@ -69,20 +70,56 @@ const FRENCH_LINES = {
  * The model of the room: no fallback model (its price would differ from the one the ledger
  * counts with) and a short ceiling on what one reply may cost.
  */
-export function demoConfig(language: DemoLanguage): Config {
+/** Where the cursor of the simulator stands when the visitor has not moved it: between the two. */
+export const DEMO_NATURALNESS = 50;
+
+export function demoConfig(language: DemoLanguage, naturalness: number = DEMO_NATURALNESS): Config {
   return parseConfig({
     agent: { role: "A teammate.", whenToAsk: "Ask me.", character: "calm", voice: "Plain." },
     company: { name: language === "fr" ? "l'équipe" : "the team" },
     language: language === "fr" ? "French" : "English",
-    salon: { enabled: true },
+    salon: { enabled: true, naturalness },
     model: { maxTokens: DEMO_MAX_TOKENS, fallbacks: "off" },
     ...(language === "fr" ? { messages: FRENCH_LINES } : {}),
   });
 }
 
+/**
+ * The plain word. A guest answers in the author's manner, and some authors are hard: a reply can
+ * lean on a notion or a book the visitor has never opened. The guest may then add, after its
+ * reply, a few plain sentences that the page shows behind a small "i" when the mouse passes over
+ * it. They are in the third person, never in the author's voice, and they explain what was said:
+ * they add no claim of their own.
+ */
+export const PLAIN_MARK = "[[plain]]";
+export const DEMO_MAX_PLAIN = 520;
+const PLAIN_WORD = [
+  "# The plain word (this room only)",
+  "Some visitors have never read the author. When your reply leans on a notion, a work, an allusion or a turn of phrase that " +
+    `such a reader would not follow, add after it one last line that starts with ${PLAIN_MARK}: two to four plain sentences, in the ` +
+    "language of the reply, written in the third person and not in the author's voice (\"Nietzsche means that...\"). Say in everyday " +
+    "words what the reply claims and what each hard term means here. Explain; do not add an argument, a quotation or a fact that " +
+    `the reply does not contain. No formatting, at most ${DEMO_MAX_PLAIN} characters. When the reply is already plain, add nothing: ` +
+    "most replies of a plain-spoken author need no such line.",
+].join("\n");
+
+/** The reply, and the plain word when the guest gave one. */
+export function splitPlain(raw: string): { reply: string; plain?: string } {
+  const at = raw.indexOf(PLAIN_MARK);
+  if (at < 0) return { reply: raw };
+  const plain = raw
+    .slice(at + PLAIN_MARK.length)
+    .replace(/\[\[[^\]]*\]\]/g, " ")
+    .replace(/<[@!#][^>]+>/g, "")
+    .replace(/[*_`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return { reply: raw.slice(0, at).trim(), ...(plain.length >= 20 ? { plain: clampReply(redactSecrets(plain), DEMO_MAX_PLAIN) } : {}) };
+}
+
 /** Everyone the room can call, with the line the code writes above each reply, in the language of the page. */
-export function demoParticipants(language: DemoLanguage): Participant[] {
-  const all = buildParticipants(demoConfig(language));
+export function demoParticipants(language: DemoLanguage, naturalness: number = DEMO_NATURALNESS): Participant[] {
+  const all = buildParticipants(demoConfig(language, naturalness));
   if (language !== "fr") return all;
   return all.map((p) => {
     if (p.kind !== "agent") return p;
@@ -98,6 +135,8 @@ const requestSchema = z.strictObject({
   /** The other one, when two of them argue. */
   other: z.string().min(1).max(80).optional(),
   question: z.string().trim().min(3).max(DEMO_MAX_QUESTION),
+  /** The cursor: 0, a guest speaks in today's plain words; 100, as the person spoke. */
+  naturalness: z.number().int().min(0).max(100).default(DEMO_NATURALNESS),
   /** What has been said so far in this debate, oldest first. It comes back from the page: it is read as text, never trusted. */
   said: z
     .array(z.strictObject({ who: z.string().min(1).max(80), text: z.string().trim().min(1).max(DEMO_MAX_SAID) }))
@@ -128,12 +167,14 @@ export interface DemoTurn {
  * alternate, the first to speak first, and the second round asks each for the other's last point,
  * as the room does (ChatRoom.debate).
  */
+const withPlainWord = (speaker: Participant): string => (speaker.kind === "guest" ? `${speaker.system}\n\n${PLAIN_WORD}` : speaker.system);
+
 export function buildDemoTurn(body: unknown, now: Date, participants?: Participant[]): { request: DemoRequest; config: Config; turn: DemoTurn } {
   const parsed = requestSchema.safeParse(body);
   if (!parsed.success) throw new DemoRefused("invalid");
   const request = parsed.data;
-  const config = demoConfig(request.language);
-  const all = participants ?? demoParticipants(request.language);
+  const config = demoConfig(request.language, request.naturalness);
+  const all = participants ?? demoParticipants(request.language, request.naturalness);
   const byId = (id: string): Participant | undefined => all.find((p) => p.id === id);
   const speaker = byId(request.who);
   if (!speaker) throw new DemoRefused("invalid");
@@ -153,7 +194,7 @@ export function buildDemoTurn(body: unknown, now: Date, participants?: Participa
       justSaid: [],
       timesAnswered: 0,
     });
-    return { request, config, turn: { speaker, system: speaker.system, text, last: true } };
+    return { request, config, turn: { speaker, system: withPlainWord(speaker), text, last: true } };
   }
 
   const other = byId(request.other);
@@ -182,7 +223,7 @@ export function buildDemoTurn(body: unknown, now: Date, participants?: Participa
     justSaid: previous ? [previous] : [],
     timesAnswered: request.said.filter((s) => s.who === speaker.id).length,
   });
-  return { request, config, turn: { speaker, system: speaker.system, text, last: request.said.length === DEMO_REPLIES_PER_DEBATE - 1 } };
+  return { request, config, turn: { speaker, system: withPlainWord(speaker), text, last: request.said.length === DEMO_REPLIES_PER_DEBATE - 1 } };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -318,6 +359,8 @@ export interface DemoReply {
   signature: string;
   /** Absent when the speaker chose to stay silent. */
   text?: string;
+  /** A few plain sentences on what a hard reply means, for the reader who never opened the author. */
+  plain?: string;
   /** After the last reply of a debate: what is left to the people. */
   closing?: string;
   /** Share of the day's budget still unspent, from 0 to 1. */
@@ -353,13 +396,15 @@ export async function runDemo(deps: DemoDeps, body: unknown, visitor: string): P
   }
   await settle(deps.ledger, held.reservation, costUsd(result.usage, config.model.pricing));
 
-  const kept = result.stopReason === "refusal" ? config.messages.refused : keepReply(config, result.text);
+  const { reply, plain } = splitPlain(result.text);
+  const kept = result.stopReason === "refusal" ? config.messages.refused : keepReply(config, reply);
   return {
     who: turn.speaker.id,
     label: turn.speaker.label,
     kind: turn.speaker.kind,
     signature: turn.speaker.signature,
     ...(kept ? { text: kept } : {}),
+    ...(kept && plain && result.stopReason !== "refusal" ? { plain } : {}),
     ...(turn.last && request.other !== undefined ? { closing: `${config.messages.motDeLaFin} ${request.question}` } : {}),
     remaining: await demoRemaining(deps.ledger, now, limits),
   };

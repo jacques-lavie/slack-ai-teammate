@@ -27,7 +27,7 @@ import { TEAM_PRINCIPLE } from "../src/principle.js";
 import { redactSecrets } from "../src/redact.js";
 import type { IncomingMessage } from "../src/router.js";
 import {
-  buildGuestSystemPrompt,
+  buildGuestSystemPrompt, guestManner, guestNaturalness,
   buildGuestTurn,
   callNames,
   findInvitations,
@@ -893,7 +893,7 @@ test("Turing's card holds him to what he wrote of Lady Lovelace, and the sources
 });
 
 test("every real person who is played has a manner of speaking, and it reaches the prompt", () => {
-  const config = makeConfig();
+  const config = makeConfig({ salon: { enabled: true, profile: "academic" } });
   const played = GUESTS.filter((g) => !g.living && !g.fiction && !g.school && !g.myth && !g.composite);
   assert.ok(played.length >= 120);
   for (const g of played) {
@@ -904,7 +904,8 @@ test("every real person who is played has a manner of speaking, and it reaches t
     assert.ok(!g.living, `${slug}: a living person is never played, so has no manner`);
   }
   const monet = buildGuestSystemPrompt(config, guest("monet"));
-  assert.match(monet, /How they spoke and wrote/);
+  assert.match(monet, /How they spoke and wrote, and what they felt/);
+  assert.match(monet, /Let the feeling show as it showed in them/);
   assert.match(monet, /He does not define art/);
   assert.match(monet, /The manner counts as much as the thesis/);
   assert.match(monet, /never sentences to say/);
@@ -918,4 +919,30 @@ test("Kandinsky: the painter who wrote, and what he wrote of Leonardo and of Mon
   assert.match(prompt, /neckties or carpets/);
   assert.match(prompt, /little spoons/);
   assert.match(prompt, /Haystacks/);
+});
+
+test("the cursor: a company hears a guest in today's words, academics hear the person, and the config can say otherwise", () => {
+  const company = makeConfig({ salon: { enabled: true } });
+  const academic = makeConfig({ salon: { enabled: true, profile: "academic" } });
+  assert.equal(guestNaturalness(company), 25);
+  assert.equal(guestNaturalness(academic), 100);
+  assert.equal(guestNaturalness(makeConfig({ salon: { enabled: true, profile: "academic", naturalness: 10 } })), 10);
+  assert.deepEqual([0, 33, 34, 66, 67, 100].map(guestManner), ["plain", "plain", "balanced", "balanced", "natural", "natural"]);
+
+  const plain = buildGuestSystemPrompt(company, guest("monet"));
+  assert.match(plain, /Their thought, in today's words/);
+  assert.match(plain, /you do not imitate their prose/);
+  assert.match(plain, /One to four short sentences/);
+  assert.doesNotMatch(plain, /The manner counts as much as the thesis/);
+  // The card is the same: only the way of saying it changes.
+  assert.match(plain, /He does not define art/);
+
+  const natural = buildGuestSystemPrompt(academic, guest("monet"));
+  assert.match(natural, /The manner counts as much as the thesis/);
+  assert.doesNotMatch(natural, /Stay easy to follow/);
+
+  const balanced = buildGuestSystemPrompt(makeConfig({ salon: { enabled: true, naturalness: 50 } }), guest("monet"));
+  assert.match(balanced, /The manner counts as much as the thesis/);
+  assert.match(balanced, /Stay easy to follow/);
+  assert.throws(() => makeConfig({ salon: { enabled: true, naturalness: 140 } }));
 });

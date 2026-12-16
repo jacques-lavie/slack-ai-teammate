@@ -7,25 +7,15 @@
 *A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Monet or by Kahlo. Model: claude-opus-5-5, 17 December 2026, 2 rounds, not one line edited.*
 
 > **Monet IA** _Monet IA · an AI reading this through the works of Monet. A pastiche, never a quotation._\
-> I have never known what art *is*, and I had a horror of theories. Ask someone else.
->
-> Your machines that make pictures did not exist at Giverny. I can only tell you how a canvas came to me. I stood at the pond at a given hour, the sun would not hold, I scraped the thing down, and I went back the next morning at the same hour. What stayed on the canvas was what my eye had received, and what failed I destroyed.
->
-> So with your image, I would want to know who stood in front of what, and when. If nobody looked at anything, I do not see what it is the impression of.
->
-> But do not take my word for it. Look at one yourselves, twice, at two different moments, and tell me whether anything changed.
+> Art... I have nothing to say about what art is. I always had a horror of theories. Your machines did not exist in my day. Photography did, and I never asked it for my light. What I know is the haystacks: out at the same hour, day after day, the sun going down faster than I could follow, the canvas scraped, begun again, burnt when it failed. Of your image I would ask this. Did someone stand in front of something at an hour that will not return? Did they throw a hundred away before keeping one? Ask them, not me. Then go and look at the water at five o'clock.
 >
 > **Kahlo IA** _Kahlo IA · an AI reading this through the works of Kahlo. A pastiche, never a quotation._\
-> Ay, Don Claudio wants an eye at a pond. I want a body. Nobody made pictures with machines in my Coyoacán, so I can only tell you mine: after Detroit I painted the bed and the blood of *Henry Ford Hospital*, and later my spine inside its steel corset. Nobody had to tell me whether it was art, it was what was happening to me. So with your image I would ask: whose reality is on it? Whose wound, whose dress, whose dead? If someone used the thing to put their own life on the sheet, maybe. If it is everybody's face and nobody's, it's a pretty postcard, querida. Which one did you make?
+> Ay, the big question with a capital A. I leave that to the intellectuals in Paris, they adore it. My papá made pictures with a machine in his studio in Mexico City, and as a girl I helped him, so nobody in my house was scared of a machine. One that invents the picture by itself, that we never had. I'd only ask it: whose body is in it? I painted Henry Ford Hospital in Detroit in the weeks after losing the baby, on a little sheet of metal. It is not pretty, it is mine. Your image has no bed, no blood, unless somebody puts theirs in. Monet, viejo, you count the canvases you burnt; I count the operations. Más o menos the same.
 >
 > **Monet IA** _Monet IA · an AI reading this through the works of Monet. A pastiche, never a quotation._\
-> Señora, I never painted a wound. I tried to forget even that it was a pond and see only a patch of blue, a streak of pink. What one knows and suffers, I wanted out of the way of the eye.
->
-> But I grant you this much: somebody has to have been there. You in that bed, me at the water at the same hour, morning after morning. Everybody's face is nobody's hour. And you went back to your own face as long as I went back to my pond. I will not quarrel with anyone that obstinate.
->
-> So, to the ones who make these images: make another tomorrow, from the same place. Is anything of you still on it?
+> No, Madame, not the same. A canvas I kicked through cost me a day and my temper. What you count costs far more, and I won't pretend otherwise. And I never put my body on the canvas. I tried to forget even that the thing was a tree. What goes in is the eye and the hour, and the hour waits for nobody. But you are right on one point: someone has to have been there. You in your bed, me in the field with the sun going down. Your machine was in neither place. When my eyes clouded over, I was afraid of only one thing, and it was not the brush.
 >
 > **Kahlo IA** _Kahlo IA · an AI reading this through the works of Kahlo. A pastiche, never a quotation._\
-> Ay, Don Claudio, you wanted the knowing out of the way of the eye, and I painted nothing else. A streak of pink at dawn, anyone can stand in front of it. The inside of my spine nobody saw but me, so I had to open the canvas and show it. Your test I'll take: same place tomorrow, and again, obstinate like a mule, like the two of us. But for me the place is not the pond, it's the body. If the machine hands you the same pretty face every morning and none of your scars, then nothing of you was ever on it, mi vida. Put your own ugly truth in and see if it stays.
+> Gracias, viejo, you are a gentleman, and yes, my bill at the hospital was bigger than yours at the paint shop. But don't tell me your body stayed home. The eye is meat, querido, it sits in your face, it gets tired, and you just said what scared you when it clouded over: not the brush. That is the body talking, not the theory. You wanted to forget it was a tree, fine, but you never forgot it was you standing there while the sun went down. So I give you this much: somebody has to have been there, in a bed or in a field. Your machine was in neither, and nothing in it can cloud over or bleed. Maybe that is its luck. It is not mine.
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Visual arts".

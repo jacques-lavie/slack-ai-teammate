@@ -79,7 +79,9 @@ function markdown(slug: string, d: DebatDeDiscipline, lang: Lang, model: string,
   const t = TEXT[lang];
   const [a, b] = [name(d.guests[0]), name(d.guests[1])];
   const replies = messages.filter((m) => m.kind === "guest" || m.kind === "agent");
-  const quoted = replies.map((m) => [`> **${m.author}** ${m.signature ?? ""}\\`, ...m.text.split("\n").map((line) => `> ${line}`.trimEnd())].join("\n")).join("\n>\n");
+  // The signature is a template, not a reply: in French, "de Einstein" is written "d'Einstein".
+  const signed = (signature: string): string => (lang === "fr" ? signature.replace(/ de (?=[AEIOUÉÈaeiouéè])/g, " d'") : signature);
+  const quoted = replies.map((m) => [`> **${m.author}** ${signed(m.signature ?? "")}\\`, ...m.text.split("\n").map((line) => `> ${line}`.trimEnd())].join("\n")).join("\n>\n");
   return [
     `# ${d.discipline[lang]}${lang === "fr" ? " : " : ": "}${a} × ${b}`,
     "",
@@ -100,7 +102,7 @@ async function hold(slug: string, d: DebatDeDiscipline, lang: Lang): Promise<voi
   const config = parseConfig({
     agent: { role: "A teammate.", whenToAsk: "Ask me.", character: "calm", voice: "Plain." },
     language: lang === "fr" ? "French" : "English",
-    salon: { enabled: true },
+    salon: { enabled: true, profile: "academic" },
     ...(lang === "fr" ? { messages: { salonSignature: "_{name} IA · une IA qui lit ce sujet à travers l'œuvre de {name}. Un pastiche, jamais une citation._" } } : {}),
   });
   const room = new ChatRoom({ config, model: claudeModel(runAgent, config), store: new MemoryStore<ChatState>(emptyChatState) });

@@ -120,6 +120,16 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; }
 .msg .body { min-width: 0; font-size: 15.5px; }
 .msg .who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .msg .who b { color: var(--strong); font-weight: 600; }
+.msg .who { position: relative; }
+.msg .plain { display: inline-flex; }
+.msg .plain .i { width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid var(--blue); background: var(--blue-bg); color: var(--blue); font: italic 600 12px/1 Georgia, serif; cursor: help; }
+.msg .plain .tip { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; right: 0; max-width: 460px; padding: 10px 12px; border-radius: 8px; background: var(--strong); color: var(--bg, #fff); font-size: 13.5px; font-weight: 400; line-height: 1.5; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); opacity: 0; visibility: hidden; transition: opacity .12s; }
+.msg .plain .tip b { color: inherit; font-weight: 600; }
+.msg .plain:hover .tip, .msg .plain .i:focus + .tip { opacity: 1; visibility: visible; }
+.demo label.manner .ends { display: flex; align-items: center; gap: 12px; text-transform: none; letter-spacing: 0; }
+.demo label.manner .ends em { font-style: normal; font-size: 13.5px; color: var(--strong); }
+.demo label.manner input[type=range] { flex: 1; accent-color: var(--strong); }
+.demo label.manner small { text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.45; }
 .msg .sig { font-size: 13.5px; color: var(--muted); font-style: italic; margin-top: 2px; }
 .msg .text { margin-top: 3px; overflow-wrap: anywhere; }
 .msg.wait .text { color: var(--muted); font-style: italic; }

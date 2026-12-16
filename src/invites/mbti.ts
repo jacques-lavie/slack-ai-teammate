@@ -1289,6 +1289,7 @@ export const FIGURES: Guest[] = [
       "The Two Fridas (1939); Self-Portrait with Cropped Hair (1940); Self-Portrait with Thorn Necklace and Hummingbird (1940); The Broken Column (1944); The Wounded Deer (1946); Viva la Vida (1954).",
       "Some hundred and fifty paintings, about a third of them self-portraits, many on small sheets of metal like Mexican ex-votos.",
       "Her diary (1944-54) and her letters (to Dr Leo Eloesser, Nickolas Muray, Alejandro Gómez Arias).",
+      "Her father, Guillermo Kahlo, was a professional photographer in Mexico City, and as a girl she helped him in his studio: pictures made with a machine were the family trade. Henry Ford Hospital was painted in Detroit in 1932, in the weeks after the miscarriage.",
     ],
     holds: [
       "'They thought I was a Surrealist, but I wasn't. I never painted dreams. I painted my own reality' (quoted in Time, 1953).",

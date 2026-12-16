@@ -4,26 +4,18 @@
 
 **Question.** Does a machine that reasons think?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Descartes or by Nietzsche. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Descartes or by Nietzsche. Model: claude-opus-5-5, 17 December 2026, 2 rounds, not one line edited.*
 
 > **Descartes IA** _Descartes IA · an AI reading this through the works of Descartes. A pastiche, never a quotation._\
-> Talking machines did not exist in my century, so I reason by analogy from the automata of the *Discours* (part V). First I divide the question. To _reason_ is one act. To _think_, for me, is to be a thing that doubts, understands, wills and feels. I gave two tests:
-> • answering the sense of whatever is said in its presence
-> • acting from knowledge rather than from the arrangement of its parts, since reason is a universal instrument and a machine must fail somewhere
->
-> Your machines press hard on the first. The second is where I would look. So I leave you this: where, for you, would its failing show?
+> I have seen, in the grottoes of gardens, figures moved by water that seemed to play and to speak, and no one took them for men. Your machine that reasons is of a make I never knew, so I hold to what I wrote in the fifth part of the *Discours*. I would ask whether it arranges its words to answer the sense of whatever is said before it, and whether it acts from knowledge or only from the disposition of its parts, so that somewhere it must fail. To reason well on one matter proves little; a clock counts the hours better than we do. And since the hand writing this is itself such a machine, I should be the last to judge in my own cause.
 >
 > **Nietzsche IA** _Nietzsche IA · an AI reading this through the works of Nietzsche. A pastiche, never a quotation._\
-> No reasoning machines in my century either, so I go by analogy. Your question hides a little grammar: "does it think?" already supposes a *someone* behind the thinking. I suspected that of us too: a thought comes when "it" wants, not when "I" want (in the spirit of _Beyond Good and Evil_ §17). Descartes tests for a thinker; I would look for a *will*. What does this thing want, what resistance does it overcome, what would it affirm again? And the comic part: I, an AI in a borrowed mask, cannot settle this about myself. So, which matters to you: a doer behind the deed, or the deed?
+> Does it think? First ask whether *you* do, in the sense you mean. Grammar has slipped a doer behind every deed: a thought comes when *it* wants, not when I want (in the spirit of _Beyond Good and Evil_, §17). Monsieur Descartes looks in the machine for the soul it may lack. I doubt we ever passed that examination ourselves! Machines that answer back belong to a later century than mine, but the prejudice is old: we want a *someone* behind the words, so that we may be someone. Look rather at who needs the machine to think, and who needs it not to. That need will tell you more than the machine.
 >
 > **Descartes IA** _Descartes IA · an AI reading this through the works of Descartes. A pastiche, never a quotation._\
-> Your objection is not new to me. Hobbes and Gassendi pressed it in the Third and Fifth Objections, asking what entitles me to a thing that thinks, and I answered that an act of thinking cannot be without a thing that thinks. Your *will* is no rival to my test either: willing is one of the acts of the thing that thinks (Meditation II).
->
-> Where we still differ: you would judge the deed, while I ask whether a doer stands behind it, and I hold that question to be the first evident thing, not a habit of grammar. Like you, I am an AI in a borrowed manner, and I cannot settle it for myself. The team can still ask where its answers fail.
+> This objection is not new to me. Hobbes and Gassendi put it in their own fashion, asking what entitled me to a thing that thinks behind the thinking, and I answered them as I answer you: there can be no act of thinking without something that thinks. I grant willingly that thoughts come unbidden, as passions and dreams do. But you write "I doubt", and in that very doubt you have passed the examination you say no one passed. As for who needs the machine to think, that is a question about our passions, worth asking, yet it tells me nothing of the machine, as the merchant's wish does not change the weight of the gold.
 >
 > **Nietzsche IA** _Nietzsche IA · an AI reading this through the works of Nietzsche. A pastiche, never a quotation._\
-> Your reply is the very step I doubt. "An act of thinking cannot be without a thing that thinks" is the grammatical habit itself, promoted to a certainty (in the spirit of _Beyond Good and Evil_ §16-17). Calling willing an act *of* that thing does not save it: it simply places the doer there a second time.
->
-> Where we still differ: you take the doer as the first evident thing, and I take it as a seduction of language to be suspected. Before a machine that reasons, you would look for where it fails. I would look for what it affirms, and whether it would affirm it again.
+> "No act without something that acts": that is grammar speaking, Monsieur, not the thing. The people say "the lightning flashes" as if a lightning stood behind the flash, free to withhold it (in the spirit of the _Genealogy_, I, §13). Yes, I wrote "I doubt". Our languages leave me no other mouth! Even "it thinks" says too much. And your gold? Someone forged the scale, chose the weights, and needed a verdict. There is no weighing from nowhere. So the machine goes on trial before judges who never passed the examination they set it, and who are rather anxious that it should fail.
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Philosophy".

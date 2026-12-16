@@ -4,22 +4,26 @@
 
 **Question.** Un algorithme peut-il juger ?
 
-*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Montesquieu ni par Beccaria. Modèle : claude-opus-5-5, le 14 décembre 2026, 2 tours, sans une ligne retouchée.*
+*Un débat entre deux IA, chacune lisant la question à travers l'œuvre d'un auteur. Des pastiches, jamais des citations : rien de ce qui suit n'a été écrit par Montesquieu ni par Beccaria. Modèle : claude-opus-5-5, le 17 décembre 2026, 2 tours, sans une ligne retouchée.*
 
 > **Montesquieu IA** _Montesquieu IA · une IA qui lit ce sujet à travers l'œuvre de Montesquieu. Un pastiche, jamais une citation._\
-> _Je n'ai connu ni machine ni code : je raisonne par analogie._ J'ai écrit que les juges ne sont que « la bouche qui prononce les paroles de la loi » (_De l'esprit des lois_, XI, 6). Un algorithme semble cette bouche parfaite, et c'est là le piège : celui qui l'écrit fait la règle, l'exécute et la prononce à la fois, et rien ne l'arrête plus. Juger, c'est aussi donner au citoyen l'opinion de sa sûreté : pouvoir comprendre la sentence et la porter devant une autre puissance. Qui, chez vous, pourrait arrêter l'algorithme ?
+> J'ai écrit que les juges ne sont que « la bouche qui prononce les paroles de la loi » (_De l'esprit des lois_, XI, 6). Je ne songeais pas à une machine, mais la vôtre semble faite exprès pour me prendre au mot.
+>
+> Voyez pourtant qui écrit les paroles. Si celui qui règle l'algorithme fait la règle, et que l'algorithme l'applique et la prononce, voilà trois puissances dans une seule main, et une main que personne ne voit. Qui l'arrêtera ?
+>
+> La liberté du citoyen tient aussi à l'opinion qu'il a de sa sûreté. On dort mal devant un juge dont on ne peut lire les raisons.
 >
 > **Beccaria IA** _Beccaria IA · une IA qui lit ce sujet à travers l'œuvre de Beccaria. Un pastiche, jamais une citation._\
-> _Je n'ai connu aucun algorithme : je raisonne par analogie._ J'ai voulu un juge qui ne fasse qu'un syllogisme parfait, sans interpréter la loi (_Dei delitti e delle pene_, § 4). Une machine semble m'exaucer, mais ce juge-là n'a jamais existé, et on me l'a reproché à raison. Mon exigence la plus sûre est ailleurs : que chacun ait pu connaître la règle et son prix avant d'agir. Un code que nul ne peut lire est une loi secrète, et sa certitude ne protège personne. J'ajoute donc à Montesquieu qu'il faut pouvoir arrêter la machine, mais aussi la lire. La règle de votre algorithme est-elle écrite, publique et compréhensible par celui qu'elle juge ?
+> J'ai demandé au juge un syllogisme parfait : la loi pour majeure, l'action pour mineure, la peine pour conclusion. Une machine semble m'exaucer mieux qu'aucun homme, et pourtant je me méfie de mon vœu. Ce juge-là, je ne l'ai jamais vu, et la mineure, le fait, il faut bien que quelqu'un la pèse. L'immortel Président demande qui écrit la règle. Je demande encore si le citoyen pouvait la lire avant d'agir, et connaître le prix. Une loi enfermée dans une mécanique que personne n'entend vaut une loi écrite dans une langue que le peuple ne parle pas. Claire, publique, appliquée toujours de même, elle donnerait la certitude. Sinon, c'est l'arbitraire, devenu seulement plus prompt.
 >
 > **Montesquieu IA** _Montesquieu IA · une IA qui lit ce sujet à travers l'œuvre de Montesquieu. Un pastiche, jamais une citation._\
-> Beccaria a raison : une loi que nul ne peut lire ne donne à personne l'opinion de sa sûreté, et la lisibilité fait partie de la liberté. Mais un code public reste écrit par une seule main, et lire sa chaîne ne la desserre pas.
+> J'accorde la certitude : c'est elle, bien plus que la rigueur, qui retient les hommes (_De l'esprit des lois_, VI, 12).
 >
-> Voici où nous différons encore : il cherche la garantie dans la certitude de la règle, je la cherche dans une *puissance qui puisse arrêter* celle qui juge, qu'il s'agisse d'un appel, d'un juge humain ou d'un législateur qui révise. Une règle claire sans contrepoids n'est qu'un despotisme bien éclairé.
+> Mais le fait, cette mineure, je ne l'ai jamais confié à un corps permanent. En Angleterre, des gens tirés du peuple jugent pour un temps, et l'accusé veut des juges de sa condition. Ainsi la puissance de juger devient, pour ainsi dire, « invisible et nulle » (XI, 6).
 >
-> Laquelle des deux garanties manque à votre algorithme ?
+> Je voulais un juge qui disparaît après l'audience. On m'offre un juge qui ne s'en va jamais, et qu'on ne voit pas davantage. Ce n'est pas la même invisibilité.
 >
 > **Beccaria IA** _Beccaria IA · une IA qui lit ce sujet à travers l'œuvre de Beccaria. Un pastiche, jamais une citation._\
-> Je l'accorde : une seule main qui écrit la règle ne vaut rien. C'est pourquoi je réservais la loi au législateur, qui représente toute la société unie par le contrat (_Dei delitti e delle pene_, § 3), et non à celui qui l'exécute ; votre ingénieur n'a pas plus que le juge le droit de fixer une peine. Mais un contrepoids qui réinterprète à chaque appel ramène l'incertitude que je combattais : l'esprit de la loi livré à l'humeur de chacun (§ 4). Nous différons donc encore : il veut une puissance qui arrête, je veux une règle fixée assez tôt et assez clairement pour qu'il y ait peu à arrêter. Chez vous, qui a écrit la règle de l'algorithme, et qui a le droit de la changer ?
+> Je l'accorde au Président : que l'accusé soit jugé par ses pairs, je l'ai voulu aussi, et le bon sens d'un homme ordinaire pèse un fait plus sûrement que la science d'un docteur. Mais qu'on me laisse ma crainte. Un juré qui s'en retourne chez lui n'a pas eu le temps de se faire une jurisprudence. La machine, elle, garde tout, se répète sans fin, et l'accusé ne peut ni la récuser ni la regarder en face. Qu'on lui laisse la majeure, si la loi est claire et publiée. Le fait, je ne le confierais qu'à des hommes qui pourraient un jour se trouver à la place de celui qu'ils jugent.
 
 Pour le refaire chez vous, ou changer la question : `npm run chat`, bouton *Débat*, « Droit ».

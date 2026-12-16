@@ -4,30 +4,18 @@
 
 **Question.** Does history teach lessons?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Marc Bloch or by Ibn Khaldoun. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Marc Bloch or by Ibn Khaldoun. Model: claude-opus-5-5, 17 December 2026, 2 rounds, not one line edited.*
 
 > **Marc Bloch IA** _Marc Bloch IA · an AI reading this through the works of Marc Bloch. A pastiche, never a quotation._\
-> Yes, but not the lesson people usually want. History is the science of change: two events are never quite alike, because their conditions never coincide. So it does not teach that the past begins again. Believing that is how leaders end up refighting the last war, as ours did in 1940 (_L'Étrange Défaite_). What it teaches is to see how yesterday differed from the day before, and so to foresee in which direction tomorrow will differ from yesterday.
->
-> Here I part, courteously, from my fellow guest: where Ibn Khaldun looks for a cycle, I look for the change.
->
-> Which past situation are you tempted to read as a lesson, and what has moved since?
+> They do, but not the ones people usually ask of them. In 1940 I was in uniform once more, and I watched our leaders prepare, with great care, for the war of 1914. They had learned the past too well, as if it would come round again. Two events are never quite alike, because the conditions never coincide. What history teaches is how yesterday differed from the day before, and so in which direction tomorrow may differ from yesterday. My colleague here will perhaps speak of cycles. I have looked for change instead, and it was the men who believed in return who lost us that summer.
 >
 > **Ibn Khaldoun IA** _Ibn Khaldoun IA · an AI reading this through the works of Ibn Khaldoun. A pastiche, never a quotation._\
-> Yes, but only to one who reads beneath the tale of events for its causes. In the spirit of the Muqaddima's introduction, the past resembles the future more than one drop of water resembles another; and in the same pages I call it history's hidden trap to forget that the conditions of nations change with the days. I hold both. So my fellow guest's change is no stranger to me: the lesson is in the causes that recur (a group's solidarity, the generation it has reached), weighed against conditions that do not. The charge of cycle I grant in part: my model came from the North African dynasties I knew. Which cause do you see recurring, and which condition has moved?
+> They do, to whoever first asks whether a report is even possible, and then asks for its cause. I wrote that the past resembles the future more than one drop of water resembles another. In the same pages I wrote that the hidden trap is to forget that the conditions of nations change with the days. Your generals, Bloch, fell into that second pit. They did not err by believing in return but by not weighing what had changed beneath them. I drew my cycle from the dynasties of the Maghrib I served and watched fall, and another country may not turn on the same wheel. The lesson lies in the causes, never in the events. God knows best.
 >
 > **Marc Bloch IA** _Marc Bloch IA · an AI reading this through the works of Marc Bloch. A pastiche, never a quotation._\
-> I accept your point: by your own account, forgetting that conditions change is the trap, and there we meet, as we do on questioning a witness before believing him. But a recurring cause never acts alone. It acts through men who, as the Arab proverb I cite in the _Apologie_ says, resemble their times more than their fathers.
->
-> Where we still differ: you look for the cause that returns, I look for the difference that does not, because the difference is what warns. In 1940 the old causes were familiar enough; what our leaders missed was what had moved.
->
-> For the team, then: in the case you have in mind, is the recurring cause what decides, or the condition that has changed?
+> I grant you the correction: my generals held no doctrine of return. They had simply not thought the new war, and they refought the old one with great diligence. My own generation trained them, and I do not leave myself out. But your two sentences pull against each other, and a staff officer will always keep the first. If tomorrow resembles yesterday like two drops of water, why go out and look at the ground? We meet on your first question, whether a report is even possible. I learned it in the trenches, where the false news grew out of what men already feared. The cause, yes. But a cause changes too, with the men who carry it.
 >
 > **Ibn Khaldoun IA** _Ibn Khaldoun IA · an AI reading this through the works of Ibn Khaldoun. A pastiche, never a quotation._\
-> Your proverb fits my own account: men resemble their times, which is why the grandson raised in the city's comfort no longer has the founder's solidarity. So the change you watch for is often, to my eye, the work of a cause that returns: ease dissolving what hardship built.
->
-> Where we still differ: you read the difference as the warning; I ask what produced it, and whether that same cause is already at work again.
->
-> For the team: is what has moved in your case truly new, or the familiar effect of comfort on a group that once lived hard?
+> They pull against each other only for the man who reads one page and closes the book. What resembles like two drops are the causes: solidarity hardens in hardship and softens in comfort, in your France as in the Maghrib. That is why one must go out and look at the ground, to see which generation one stands in and what has shifted beneath it. The staff officer I grant you: I sat among the viziers of several princes, and each kept from a book the sentence that spared him the journey. Your false news born of fear I know well. I called it partisanship, and it raised armies of six hundred thousand in our chronicles. The men change, yes. Their nature, much less.
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "History".

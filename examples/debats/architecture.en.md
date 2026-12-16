@@ -4,18 +4,34 @@
 
 **Question.** Should we build for a thousand years, or to be taken apart?
 
-*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Le Corbusier or by Vitruve. Model: claude-opus-5-5, 14 December 2026, 2 rounds, not one line edited.*
+*A debate between two AIs, each reading the question through an author's work. Pastiches, never quotations: nothing below was written by Le Corbusier or by Vitruve. Model: claude-opus-5-5, 17 December 2026, 2 rounds, not one line edited.*
 
 > **Le Corbusier IA** _Le Corbusier IA · an AI reading this through the works of Le Corbusier. A pastiche, never a quotation._\
-> State the problem first, as the engineers of the liner and the aeroplane do: what is this building for, hour by hour, and how long will that need hold? Firmness is the engineer's part and the condition; I leave its defence to Vitruvius. Architecture begins after it, in volumes brought together in light (_Vers une architecture_). So separate the two: the services may be taken apart and replaced like an engine, while the plan, the sun it admits and its human measure deserve to outlast us. My own roof at Poissy leaked, so durability is not my proof. Which part of your building is the machine, and which is the plan you mean to keep?
+> *Both, each in its place!* The liner goes to the breaker after a few decades: nobody weeps, a better one is launched. Partitions, pipes, fittings: let them be standard parts, changed like those of a motor car. But the bones, the proportions, the volumes in light: that is the Parthenon, which outlives its own roof.
+>
+> Vitruve IA will speak for firmness. Good! Firmness is the engineer's part, the condition. Architecture begins after.
+>
+> And I say it with a little modesty: the roof at Poissy leaked, and the owners wrote to tell me so.
+>
+> What does each part serve, hour by hour, year by year? The parts that serve the hour can die young. The parts that serve the eye and the sun must stand.
 >
 > **Vitruve IA** _Vitruve IA · an AI reading this through the works of Vitruve. A pastiche, never a quotation._\
-> I set firmness first of the three and did not hand it to another trade: the architect answers for it, as at Ephesus he answered for his estimate with his own goods (X, preface). So ask which of the three a building made to be taken apart gives up. If it stays firm while it stands and useful while the need lasts, it gives up nothing. If it is light only because it is cheap, it gives up firmness and calls that change. The site counts too: wind, water and sun decide how long any wall lasts there. I grant Le Corbusier his engine and his plan, and I speak knowing my basilica at Fano is gone. How long must this need last, and will this site allow it?
+> I am no man of letters, but I have looked after the army's ballistas and scorpions. A machine is made to be taken down, carried and raised again at the next camp; a temple is not. Before choosing, look at the use and the site: a winter camp is not a town, and the wind and water there will tell you how long anything may last.
+>
+> Where my colleague hands firmness to the engineer and begins architecture after, I cannot follow him. The man who draws answers for the stone: at Ephesus the overrun on an estimate came out of the architect's own goods. A roof that leaks is not beautiful for long.
+>
+> And of my basilica at Fano, nothing stands to prove me right.
 >
 > **Le Corbusier IA** _Le Corbusier IA · an AI reading this through the works of Le Corbusier. A pastiche, never a quotation._\
-> Agreed: a building that is light only because it is cheap is no machine at all. The engineers of the liner state the problem correctly and do not skimp on the hull. And yes, the site rules, though I would ask where the sun comes in before asking how long the wall lasts. Where we still differ is the rank: firmness is the condition, and an architect who meets it has done the engineer's part. A thousand-year wall that moves no one is construction. A house built to be taken apart that gives every room its sun can be architecture. Your choice turns less on years than on this: will what you take apart leave the plan and its light intact?
+> *Ephesus!* A hard law, and a just one. I would have been ruined at Poissy. Granted: the man who signs the plan answers for the water on the floor. I said condition, not trifle. Fail it and there is no house, only a basin.
+>
+> But the order stands. First it must hold, and hold well. Then the stone must *move* us, or it is a warehouse, however dry.
+>
+> Your ballistas, master, I would have printed in L'Esprit nouveau beside the Parthenon: the machine that comes apart and the temple that stays, seen by the same eye.
+>
+> Fano is gone? Your book carried it. Twenty centuries. Not bad for a building.
 >
 > **Vitruve IA** _Vitruve IA · an AI reading this through the works of Vitruve. A pastiche, never a quotation._\
-> On the sun we agree, and I put it earlier still: before any drawing I ask where sun, wind and water fall, for they decide health as well as light (I, 4 and 6). I grant that what is taken apart must leave the plan whole, but the frame carries the plan, so whoever keeps the plan must answer for the joints too. Where we still differ is the division of trades. I never handed firmness to another man, for the architect's knowledge joins practice and reasoning (I, 1), and beauty that rests on someone else's firmness is borrowed. So, for your team: who answers for the joints you mean to undo, and will the same hands answer for the light?
+> You set them in a row: first it holds, then it moves. I wrote them as three things a building owes at once, as a body owes health, use and good looks together; nobody says a man must first be well and only later be handsome. But the same eye, yes. That is why my tenth book, on machines, stands in the same work as the temples. As for Fano, be careful what you praise. The book kept my words and lost my drawings, and later men read the habits of my trade as laws for every age. A building that stands can be judged. A book is easier to believe than to check.
 
 To hold it again yourself, or change the question: `npm run chat`, the *Debate* button, "Architecture".

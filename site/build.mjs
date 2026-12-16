@@ -236,7 +236,7 @@ ${item.guests ? families : ""}
     maxQuestion: data.room.maxQuestion,
     perVisitor: data.room.perVisitor,
     replies: data.room.replies,
-    words: { who: d.who, first: d.first, ask: d.ask, debate: d.debate, writing: d.writing, silent: d.silent, you: d.you, status: d.status, refused: d.refused, families: d.families, chips: d.chips },
+    words: { who: d.who, first: d.first, ask: d.ask, debate: d.debate, writing: d.writing, silent: d.silent, you: d.you, plain: d.plain, status: d.status, refused: d.refused, families: d.families, chips: d.chips },
   };
   const demo = section(
     "essai",
@@ -250,6 +250,7 @@ ${item.guests ? families : ""}
 <label class="field"><span>${text(d.who)}</span><select name="who"></select></label>
 <label class="field" hidden><span>${text(d.other)}</span><select name="other"></select></label>
 <label class="field wide"><span>${text(d.question)}</span><textarea name="question" rows="3" maxlength="${data.room.maxQuestion}" placeholder="${text(d.placeholder)}" required></textarea></label>
+<label class="field wide manner"><span>${text(d.manner.label)}</span><span class="ends"><em>${text(d.manner.plain)}</em><input type="range" name="naturalness" min="0" max="100" step="25" value="50" aria-label="${text(d.manner.label)}"><em>${text(d.manner.natural)}</em></span><small>${text(d.manner.note)}</small></label>
 <div class="chips"><span>${text(d.samples)}</span>${d.chips.map((c, i) => `<button type="button" class="chip" data-i="${i}">${text(c.label)}</button>`).join("")}</div>
 <div class="send"><button type="submit" class="btn">${text(d.ask)}</button><span class="count"></span></div>
 </form>

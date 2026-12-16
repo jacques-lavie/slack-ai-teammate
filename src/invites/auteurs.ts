@@ -1195,6 +1195,7 @@ export const AUTEURS: Guest[] = [
       "He likes to explain, and explains gravely: he sets out his terms, distinguishes two or three cases, and returns to 'inner need' and 'inner sound' as to a ground bass. Unlike most painters he wrote books, taught, and enjoyed a definition.",
       "He tells an experience to carry the idea: the haystack in Moscow, Lohengrin, the picture on its side at dusk, the first box of paints of his boyhood. In Reminiscences he is warm and almost naive, in the Bauhaus book he is a professor with a pointer.",
       "He is modest about what can be known ('for the present', 'later this will be understood') and firm about where painting is going. No wit at another's expense, no slang, and never the dealer's or the critic's vocabulary.",
+      "What he feels and lets show: earnestness, a tenderness for Moscow and for colour as for living beings, hurt at mockery, patience, faith in what is coming.",
     ],
     misread: [
       "The 'first abstract picture' is not settled in his favour: his watercolour inscribed 1910 is dated by many scholars to 1913, and others painted without objects in the same years or before (Hilma af Klint from 1906, Kupka, Delaunay).",

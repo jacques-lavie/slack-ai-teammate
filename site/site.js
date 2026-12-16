@@ -160,12 +160,16 @@
       .replace(/(^|[\s(«“])_([^_\n]+)_(?=$|[\s).,;:!?»”])/g, "$1<i>$2</i>")
       .replace(/\n/g, "<br>");
 
-  const add = ({ name, kind, signature, html, wait }) => {
+  let notes = 0;
+  const add = ({ name, kind, signature, html, wait, plain }) => {
     const li = document.createElement("li");
     li.className = `msg${kind === "human" ? "" : kind === "room" ? " room" : " ai"}${wait ? " wait" : ""}`;
     const letter = escape((name.match(/\p{L}/u) || ["·"])[0].toUpperCase());
     li.innerHTML =
-      `<div class="av" aria-hidden="true">${letter}</div><div class="body"><div class="who"><b>${escape(name)}</b></div>` +
+      `<div class="av" aria-hidden="true">${letter}</div><div class="body"><div class="who"><b>${escape(name)}</b>` +
+      // The plain word: what a hard reply means, behind a small "i" that opens on hover, on focus and on a tap.
+      (plain ? `<span class="plain"><button type="button" class="i" aria-label="${escape(w.plain)}" aria-describedby="plain-${++notes}">i</button><span class="tip" role="tooltip" id="plain-${notes}"><b>${escape(w.plain)}</b> ${escape(plain)}</span></span>` : "") +
+      `</div>` +
       (signature ? `<p class="sig">${escape(signature.replace(/^_|_$/g, ""))}</p>` : "") +
       `<p class="text">${html}</p></div>`;
     thread.append(li);
@@ -206,13 +210,13 @@
         const waiting = add({ name: label, kind: "ai", html: escape(w.writing.replace("{name}", label)), wait: true });
         let reply;
         try {
-          reply = await ask({ language: data.language, who: speaker, ...(two ? { other: speakers[(i + 1) % 2] } : {}), question: q, said });
+          reply = await ask({ language: data.language, who: speaker, ...(two ? { other: speakers[(i + 1) % 2] } : {}), question: q, said, naturalness: Number(form.elements.naturalness?.value ?? 50) });
         } finally {
           waiting.remove();
         }
         showStatus({ open: reply.remaining > 0, remaining: reply.remaining });
         if (reply.text) {
-          add({ name: reply.label, kind: reply.kind, signature: reply.signature, html: format(reply.text) });
+          add({ name: reply.label, kind: reply.kind, signature: reply.signature, html: format(reply.text), plain: reply.plain });
           said.push({ who: speaker, text: reply.text });
         } else {
           add({ name: reply.label, kind: "room", html: escape(w.silent.replace("{name}", reply.label)) });

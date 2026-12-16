@@ -11,6 +11,11 @@ import { VOICE_INTENSITIES, VOICE_PACKS } from "./voice.js";
 const slackUserId = z
   .string()
   .regex(/^[UW][A-Z0-9]{2,}$/, "expected a Slack user ID such as U0123ABCDEF");
+/** Who reads the guests of le salon. It sets how they speak when `salon.naturalness` is left unset. */
+export const GUEST_PROFILES = ["company", "academic"] as const;
+export type GuestProfile = (typeof GUEST_PROFILES)[number];
+export const PROFILE_NATURALNESS: Record<GuestProfile, number> = { company: 25, academic: 100 };
+
 const slackChannelId = z
   .string()
   .regex(/^[CGD][A-Z0-9]{2,}$/, "expected a Slack channel ID such as C0123ABCDEF");
@@ -330,6 +335,18 @@ const configSchema = z
         /** Replies of one guest in one thread, per day. */
         maxPerThread: z.number().int().min(0).default(4),
         maxReplyChars: z.number().int().min(200).max(3500).default(700),
+        /**
+         * Who reads the guests. "company": a team at work, so a guest keeps the person's thought and temper
+         * and says it in today's plain words. "academic": a class, a seminar, readers of the author, so a
+         * guest speaks and writes the way the person did.
+         */
+        profile: z.enum(GUEST_PROFILES).default("company"),
+        /**
+         * The cursor between the two: 0 is as intelligible as possible, 100 as natural as possible (the
+         * person's own manner, period turns and feelings included). Unset, the profile decides: 25 for a
+         * company, 100 for academics.
+         */
+        naturalness: z.number().int().min(0).max(100).optional(),
         /** Guests stay out of channels shared with another organisation unless this is true. */
         allowSharedChannels: z.boolean().default(false),
         /**
