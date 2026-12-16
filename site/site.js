@@ -199,7 +199,10 @@
       (plain ? `<span class="plain"><button type="button" class="i" aria-label="${escape(w.plain)}" aria-describedby="plain-${++notes}">i</button><span class="tip" role="tooltip" id="plain-${notes}"><b>${escape(w.plain)}</b> ${escape(plain)}</span></span>` : "") +
       `</div>` +
       (signature ? `<p class="sig">${escape(signature.replace(/^_|_$/g, ""))}</p>` : "") +
-      `<p class="text">${html}</p></div>`;
+      // While a reply is being written: the line that says so, three dots that move, and a bar that fills while the model works.
+      `<p class="text"${wait ? ' role="status"' : ""}>${wait ? html.replace(/[.…\s]+$/, "") + '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>' : html}</p>` +
+      (wait ? '<div class="bar" aria-hidden="true"><i></i></div>' : "") +
+      `</div>`;
     thread.append(li);
     li.scrollIntoView({ block: "nearest", behavior: "smooth" });
     return li;
