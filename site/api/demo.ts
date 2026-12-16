@@ -16,7 +16,8 @@ import { blobLedger } from "./ledger.js";
  * ledger, a time, an amount and a fingerprint of the visitor that is good for one day.
  */
 const STATUS: Record<Refusal, number> = { invalid: 400, cap: 429, visitor: 429, busy: 429, unavailable: 503 };
-const MAX_BODY_BYTES = 8_000;
+// A debate sends back what was said (three replies at most) and, when the visitor plays their own fantôme, a few lines on themself: in a script that takes three bytes a letter, that is more than 8 kB.
+const MAX_BODY_BYTES = 20_000;
 
 async function body(req: IncomingMessage): Promise<unknown> {
   try {

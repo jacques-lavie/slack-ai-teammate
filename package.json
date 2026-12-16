@@ -27,6 +27,7 @@
     "debats": "tsx scripts/debats.ts",
     "productiviste": "tsx scripts/productiviste.ts",
     "site": "node site/build.mjs",
+    "site:translate": "node site/translate.mjs",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts"
   },

@@ -36,11 +36,19 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; }
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(251, 251, 250, 0.88); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
 .brand { font-family: var(--serif); font-size: 22px; color: var(--strong); text-decoration: none; letter-spacing: -0.02em; }
-.nav nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+.nav nav { display: flex; gap: 22px; margin-inline-start: auto; font-size: 15px; }
 .nav nav a { text-decoration: none; color: var(--muted); }
 .nav nav a:hover { color: var(--strong); }
 .nav .side { display: flex; gap: 10px; align-items: center; font-size: 15px; }
-.nav .lang { text-decoration: none; color: var(--muted); padding: 6px 8px; }
+.langs { position: relative; }
+.langs summary { list-style: none; cursor: pointer; color: var(--muted); padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: "▾"; margin-inline-start: 6px; font-size: 0.8em; }
+.langs summary:hover, .langs[open] summary { color: var(--strong); background: var(--bone); }
+.langs .menu { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); min-width: 190px; display: grid; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(17, 17, 17, 0.08); z-index: 30; }
+.langs .menu a { padding: 7px 10px; border-radius: 5px; text-decoration: none; color: var(--ink); }
+.langs .menu a:hover { background: var(--bone); }
+.langs .menu a[aria-current] { color: var(--strong); font-weight: 600; }
 .btn { display: inline-block; background: var(--strong); color: #fff; border: 1px solid var(--strong); border-radius: 6px; padding: 10px 16px; font: 500 15px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.1s; }
 .btn:hover { background: #333; }
 .btn:active { transform: scale(0.98); }
@@ -66,10 +74,10 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; }
 .hero h1 { font-size: clamp(56px, 10vw, 124px); letter-spacing: -0.04em; line-height: 1; margin-top: 22px; }
 .hero .lead { font-size: clamp(19px, 2.1vw, 22px); max-width: 58ch; margin-top: 26px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.epigraph { margin: 44px 0 0; padding-left: 18px; border-left: 2px solid var(--line); font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 18px; }
+.epigraph { margin: 44px 0 0; padding-inline-start: 18px; border-inline-start: 2px solid var(--line); font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 18px; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin-top: 64px; overflow: hidden; }
-.stats div { padding: 26px 24px; border-left: 1px solid var(--line); }
-.stats div:first-child { border-left: 0; }
+.stats div { padding: 26px 24px; border-inline-start: 1px solid var(--line); }
+.stats div:first-child { border-inline-start: 0; }
 .stats b { display: block; font: 500 44px/1 var(--serif); color: var(--strong); letter-spacing: -0.03em; }
 .stats span { display: block; margin-top: 10px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 
@@ -96,7 +104,7 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; }
 .example h3 { font-size: 30px; margin-top: 12px; }
 .example .lede { margin-top: 14px; }
 .example h4 { font: 600 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
-.example ul { margin: 0; padding-left: 18px; font-size: 15.5px; }
+.example ul { margin: 0; padding-inline-start: 18px; font-size: 15.5px; }
 .example li { margin-top: 6px; }
 .example .links { list-style: none; padding: 0; }
 .cmd { min-width: 0; display: flex; align-items: center; gap: 8px; background: var(--bone); border: 1px solid var(--line); border-radius: 8px; padding: 8px 8px 8px 12px; margin-top: 8px; }
@@ -110,8 +118,8 @@ code, kbd { font-family: var(--mono); font-size: 0.86em; }
 .win { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .win-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
 .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #e3e2de; }
-.win-bar b { margin-left: 10px; font: 500 13.5px var(--mono); color: var(--muted); }
-.win-bar .status { margin-left: auto; font-size: 13px; color: var(--muted); text-align: right; }
+.win-bar b { margin-inline-start: 10px; font: 500 13.5px var(--mono); color: var(--muted); }
+.win-bar .status { margin-inline-start: auto; font-size: 13px; color: var(--muted); text-align: end; }
 .thread { list-style: none; margin: 0; padding: 8px 0; }
 .msg { display: flex; gap: 12px; padding: 12px 18px; }
 .av { flex: none; width: 36px; height: 36px; border-radius: 8px; background: var(--bone); border: 1px solid var(--line); display: grid; place-items: center; font: 500 16px var(--serif); color: var(--muted); }
@@ -138,7 +146,7 @@ details.families { margin-top: 16px; border: 1px solid var(--line); border-radiu
 details.families summary { cursor: pointer; padding: 14px 18px; font-size: 15px; font-weight: 500; color: var(--strong); }
 details.families .scroll { overflow-x: auto; border-top: 1px solid var(--line); }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+th, td { text-align: start; vertical-align: top; padding: 10px 18px; border-bottom: 1px solid var(--line); }
 th { font: 600 12px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 td.n { font-family: var(--mono); white-space: nowrap; }
 details.families p { padding: 12px 18px; font-size: 14px; color: var(--muted); }
@@ -153,8 +161,14 @@ details.families p { padding: 12px 18px; font-size: 14px; color: var(--muted); }
 .demo .mode input:checked + span { background: var(--strong); color: #fff; border-color: var(--strong); }
 .demo .mode input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 .demo label.field { display: grid; gap: 6px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.demo label.wide, .demo .chips, .demo .send { grid-column: 1 / -1; }
-.demo select, .demo textarea { width: 100%; font: 16px/1.45 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid #d6d5d1; border-radius: 6px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.demo label.wide, .demo .samples, .demo .me, .demo .send { grid-column: 1 / -1; }
+.demo .me { display: grid; gap: 14px; padding: 16px; border: 1px dashed #d6d5d1; border-radius: 8px; background: var(--bone); }
+.demo .me[hidden] { display: none; }
+.demo .me .hint { font-size: 13.5px; color: var(--muted); }
+.demo .samples { display: grid; gap: 10px; }
+.demo .samples > p { font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.demo .chips > span { min-width: 190px; }
+.demo select, .demo textarea, .demo input[type="text"] { width: 100%; font: 16px/1.45 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid #d6d5d1; border-radius: 6px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
 .demo textarea { resize: vertical; min-height: 92px; }
 .demo .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); }
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 9999px; padding: 5px 12px; font: 13.5px var(--sans); color: var(--ink); cursor: pointer; }
@@ -203,6 +217,14 @@ footer { border-top: 1px solid var(--line); padding: 56px 0 72px; font-size: 14.
 footer .wrap { display: grid; gap: 10px; }
 footer .line { font-family: var(--serif); font-size: 28px; color: var(--strong); letter-spacing: -0.02em; }
 footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer .languages { gap: 6px 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+footer .languages a { text-decoration: none; }
+footer .languages a[aria-current] { color: var(--strong); font-weight: 600; }
+footer .machine { font-size: 13.5px; }
+
+/* Right-to-left pages: what is code stays left-to-right. */
+[dir="rtl"] code, [dir="rtl"] .cmd, [dir="rtl"] .slug { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .cmd-note { unicode-bidi: plaintext; }
 
 /* Entry, only when the script has said it runs */
 .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
@@ -216,10 +238,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .g4, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .example { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 48px 0; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats div:nth-child(3) { border-left: 0; }
+  .stats div:nth-child(3) { border-inline-start: 0; }
   .stats div:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .nav nav { display: none; }
-  .nav .side { margin-left: auto; }
+  .nav .side { margin-inline-start: auto; }
   .rule { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 640px) {
@@ -232,3 +254,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
   .msg { padding: 10px 14px; }
   .wrap { padding: 0 18px; }
 }
+
+/* Scripts whose letters join or stack: no tracking, and room above and below the line. */
+html:lang(ar) *, html:lang(hi) *, html:lang(bn) *, html:lang(zh) * { letter-spacing: 0 !important; }
+html:lang(ar) :is(h2, h3), html:lang(hi) :is(h2, h3), html:lang(bn) :is(h2, h3) { line-height: 1.4; }
+/* What is hidden off the page goes off the other side, or the page would scroll sideways to reach it. */
+[dir="rtl"] .skip, [dir="rtl"] .contact .trap { left: auto; right: -9999px; }
+[dir="rtl"] .skip:focus { right: 8px; }
+/* The motto is French on every page: its full stop stays at its end. */
+[dir="rtl"] .hero h1, [dir="rtl"] footer .line { direction: ltr; text-align: right; }

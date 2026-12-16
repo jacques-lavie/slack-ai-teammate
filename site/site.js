@@ -1,6 +1,22 @@
-// la.vie · the site. Four small things: sections that come in, commands that copy, the contact form, and the trial room.
+// la.vie · the site. Five small things: a language that is remembered, sections that come in, commands that copy, the contact form, and the simulator.
 (() => {
   const root = document.documentElement;
+
+  // A language chosen here is remembered for a year, so that the front door stops sending this visitor to their browser's language.
+  for (const link of document.querySelectorAll("a[data-lang]")) {
+    link.addEventListener("click", () => {
+      document.cookie = `lang=${link.dataset.lang}; path=/; max-age=31536000; samesite=lax`;
+    });
+  }
+  const menu = document.querySelector("details.langs");
+  if (menu) {
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") menu.open = false;
+    });
+  }
 
   // Sections come in as they are reached. What is already on screen is never hidden.
   const reveals = [...document.querySelectorAll(".reveal")];
@@ -74,7 +90,7 @@
     });
   }
 
-  // The trial room.
+  // The simulator.
   const dataEl = document.getElementById("demo-data");
   const form = document.getElementById("demo-form");
   if (!dataEl || !form) return;
@@ -91,6 +107,10 @@
   const otherField = other.closest("label");
   const whoCaption = who.closest("label").querySelector("span");
   const byId = new Map(data.participants.map((p) => [p.id, p]));
+  const me = document.getElementById("demo-me");
+  const meName = form.elements["me-name"];
+  const meAbout = form.elements["me-about"];
+  const ME = data.fantome.id;
   form.hidden = false;
 
   const fill = (select, chosen) => {
@@ -118,9 +138,15 @@
   fill(other, "sun-tzu");
 
   const mode = () => form.elements.mode.value;
+  // The visitor's own Fantôme IA: its fields show only when it is one of the speakers.
+  const withMe = () => who.value === ME || (mode() === "two" && other.value === ME);
+  const syncMe = () => (me.hidden = !withMe());
+  who.addEventListener("change", syncMe);
+  other.addEventListener("change", syncMe);
   const syncMode = () => {
     const two = mode() === "two";
     otherField.hidden = !two;
+    syncMe();
     whoCaption.textContent = two ? w.first : w.who;
     submit.textContent = two ? w.debate : w.ask;
   };
@@ -137,7 +163,9 @@
       question.value = sample.q;
       syncMode();
       syncCount();
-      question.focus();
+      if (withMe() && !meName.value.trim()) meName.focus();
+      else if (withMe() && meAbout.value.trim().length < data.fantome.minAbout) meAbout.focus();
+      else question.focus();
     });
   }
 
@@ -195,6 +223,11 @@
     if (q.length < 3) return question.focus();
     const two = mode() === "two";
     if (two && who.value === other.value) return other.focus();
+    const mine = withMe() ? { name: meName.value.trim(), about: meAbout.value.trim() } : null;
+    if (mine && (mine.name.length < data.fantome.minName || mine.about.length < data.fantome.minAbout)) {
+      say(w.missing.replace("{min}", String(data.fantome.minAbout)));
+      return (mine.name.length < data.fantome.minName ? meName : meAbout).focus();
+    }
     say("");
     submit.disabled = true;
     thread.textContent = "";
@@ -210,7 +243,7 @@
         const waiting = add({ name: label, kind: "ai", html: escape(w.writing.replace("{name}", label)), wait: true });
         let reply;
         try {
-          reply = await ask({ language: data.language, who: speaker, ...(two ? { other: speakers[(i + 1) % 2] } : {}), question: q, said, naturalness: Number(form.elements.naturalness?.value ?? 50) });
+          reply = await ask({ language: data.language, who: speaker, ...(two ? { other: speakers[(i + 1) % 2] } : {}), question: q, said, naturalness: Number(form.elements.naturalness?.value ?? 50), ...(mine ? { fantome: mine } : {}) });
         } finally {
           waiting.remove();
         }

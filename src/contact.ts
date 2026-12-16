@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parisDay } from "./demo.js";
+import { SITE_LANGUAGES, SITE_LANGUAGE_CODES, type SiteLanguage } from "./languages.js";
 
 /**
  * The contact form of the site: one message from a visitor, sent by mail.
@@ -9,7 +10,7 @@ import { parisDay } from "./demo.js";
  * thing written down is, in a ledger, a time and a fingerprint of the visitor that is good for one
  * day, so that one person cannot fill the mailbox and the form cannot be used to send mail at will.
  */
-export type ContactLanguage = "fr" | "en";
+export type ContactLanguage = SiteLanguage;
 
 export interface ContactLimits {
   /** Messages one visitor may send in a day. */
@@ -32,7 +33,7 @@ export class ContactRefused extends Error {
 }
 
 const requestSchema = z.strictObject({
-  language: z.enum(["fr", "en"]),
+  language: z.enum(SITE_LANGUAGE_CODES),
   name: z.string().max(CONTACT_MAX.name * 2),
   email: z.string().max(CONTACT_MAX.email * 2),
   message: z.string().max(CONTACT_MAX.message * 2),
@@ -80,7 +81,7 @@ export interface ContactMail {
 export function composeMail(message: ContactMessage): ContactMail {
   return {
     subject: `la.vie · ${message.name}`,
-    text: `${message.name} <${message.email}>\n${message.language === "fr" ? "Page française" : "English page"}\n\n${message.message}\n`,
+    text: `${message.name} <${message.email}>\n${message.language === "fr" ? "Page française" : `${SITE_LANGUAGES[message.language]} page`}\n\n${message.message}\n`,
     replyTo: message.email,
   };
 }

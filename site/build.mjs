@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds the site: two pages (French at /, English at /en) and two functions, the trial room and the contact form.
+ * Builds the site: one page per language (French at /, English at /en, and eight languages
+ * translated from the English page by an AI, at /es, /zh…) and two functions, the simulator and
+ * the contact form. A visitor who arrives at / is sent to the page of their browser's language.
  *
- *   npm run site        writes .vercel/output, in the layout Vercel deploys as it is
+ *   npm run site             writes .vercel/output, in the layout Vercel deploys as it is
+ *   npm run site:translate   translates what the dictionaries of site/locales do not have yet
  *
  * The words are in content.mjs. What is counted or listed (the guests, the ready-made agents,
  * the families, the uses of le salon, the twenty-seven debates) is read from the two READMEs,
@@ -14,20 +17,22 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { existsSync } from "node:fs";
 import { CHAOS, REPO, SITE, T } from "./content.mjs";
+import { LANGUAGE_LABEL, LOCALES, MACHINE_LINK, MACHINE_NOTE, TRANSLATED, locale, unfaithful } from "./locales.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
 const OUT = path.join(root, ".vercel", "output");
 const README = { fr: "README.md", en: "README.en.md" };
-const FAMILY_ORDER = ["agents", "auteurs", "disciplines", "dieux", "fiction", "pays", "mbti", "types", "nations", "regards", "ecoles"];
+const FAMILY_ORDER = ["fantome", "agents", "auteurs", "disciplines", "dieux", "fiction", "pays", "mbti", "types", "nations", "regards", "ecoles"];
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const gh = (file, hash) => `${REPO}/blob/main/${file}${hash ? `#${hash}` : ""}`;
 
 /** The little Markdown a README cell carries: code, links, bold, italics. */
 function md(text, lang) {
-  const link = (href) => (/^https?:/.test(href) ? href : href.startsWith("#") ? gh(README[lang], href.slice(1)) : gh(href));
+  const link = (href) => (/^https?:/.test(href) ? href : href.startsWith("#") ? gh(README[lang] ?? README.en, href.slice(1)) : gh(href));
   return esc(text)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) => `<a href="${link(href)}">${label}</a>`)
@@ -125,31 +130,34 @@ const message = (m) =>
 
 const windowBar = (channel, extra = "") => `<div class="win-bar"><i></i><i></i><i></i><b># ${esc(channel)}</b>${extra}</div>`;
 
-export function render(lang, { readme, debates, data }) {
-  const t = T[lang];
+/** The links to every language. A click is remembered (site.js), so that / stops sending this visitor elsewhere. */
+const languageLinks = (lang) =>
+  LOCALES.map((l) => `<a href="${l.code === "fr" ? "/fr" : l.path}" hreflang="${l.code}" lang="${l.code}" data-lang="${l.code}"${l.code === lang ? ' aria-current="page"' : ""}>${esc(l.name)}</a>`).join("");
+
+export function render(lang, { readme, debates, data, t = T[lang] }) {
+  const loc = locale(lang);
   const numbers = { guests: data.counts.guests, agents: data.counts.agents, disciplines: debates.length, debates: debates.length * 2 };
   const fill = (s) => s.replace(/\{(guests|agents|disciplines|debates)\}/g, (_, k) => String(numbers[k]));
   const text = (s) => esc(fill(s));
   const readmeLink = (l) => `<a href="${gh(l.path, l.hash)}">${text(l.t)}</a>`;
-  const url = SITE + (lang === "fr" ? "/" : "/en");
+  const url = SITE + loc.path;
 
   const head = `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}"${loc.dir ? ` dir="${loc.dir}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${text(t.meta.title)}</title>
 <meta name="description" content="${text(t.meta.description)}">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="fr" href="${SITE}/">
-<link rel="alternate" hreflang="en" href="${SITE}/en">
+${LOCALES.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${SITE}${l.path}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${SITE}/en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="la.vie">
 <meta property="og:title" content="${text(t.meta.title)}">
 <meta property="og:description" content="${text(t.meta.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:locale" content="${lang === "fr" ? "fr_FR" : "en_US"}">
+<meta property="og:locale" content="${loc.og}">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="%CSS%">
@@ -160,7 +168,7 @@ export function render(lang, { readme, debates, data }) {
 <header class="nav"><div class="wrap">
 <a class="brand" href="${t.self}">la.vie</a>
 <nav><a href="#entreprise">${text(t.nav.company)}</a><a href="#exemples">${text(t.nav.examples)}</a><a href="#essai">${text(t.nav.live)}</a><a href="#agents">${text(t.nav.agents)}</a><a href="#disciplines">${text(t.nav.disciplines)}</a><a href="#installer">${text(t.nav.start)}</a></nav>
-<div class="side"><a class="lang" href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a><a class="btn small" href="${REPO}">${text(t.nav.github)}</a></div>
+<div class="side"><details class="langs"><summary aria-label="${esc(LANGUAGE_LABEL)}">${esc(loc.name)}</summary><div class="menu">${languageLinks(lang)}</div></details><a class="btn small" href="${REPO}">${text(t.nav.github)}</a></div>
 </div></header>`;
 
   const hero = `<section class="hero"><div class="wrap">
@@ -231,12 +239,13 @@ ${item.guests ? families : ""}
   const d = t.demo;
   const demoData = {
     language: lang,
-    participants: data.participants(lang),
+    participants: [{ id: data.room.fantome.id, label: d.fantome.option, kind: "agent", family: "fantome" }, ...data.participants(lang)],
+    fantome: data.room.fantome,
     order: FAMILY_ORDER,
     maxQuestion: data.room.maxQuestion,
     perVisitor: data.room.perVisitor,
     replies: data.room.replies,
-    words: { who: d.who, first: d.first, ask: d.ask, debate: d.debate, writing: d.writing, silent: d.silent, you: d.you, plain: d.plain, status: d.status, refused: d.refused, families: d.families, chips: d.chips },
+    words: { who: d.who, first: d.first, ask: d.ask, debate: d.debate, writing: d.writing, silent: d.silent, you: d.you, plain: d.plain, status: d.status, refused: d.refused, families: d.families, chips: d.chips, missing: d.fantome.missing },
   };
   const demo = section(
     "essai",
@@ -246,12 +255,19 @@ ${item.guests ? families : ""}
     `<div class="win reveal">${windowBar(d.channel, `<span class="status" id="demo-status" role="status">${text(d.status.loading)}</span>`)}
 <noscript><p class="notice">${text(d.noscript)}</p></noscript>
 <form id="demo-form" hidden>
-<fieldset><label class="mode"><input type="radio" name="mode" value="one" checked><span>${text(d.one)}</span></label><label class="mode"><input type="radio" name="mode" value="two"><span>${text(d.two)}</span></label></fieldset>
-<label class="field"><span>${text(d.who)}</span><select name="who"></select></label>
-<label class="field" hidden><span>${text(d.other)}</span><select name="other"></select></label>
+<fieldset><label class="mode"><input type="radio" name="mode" value="two" checked><span>${text(d.two)}</span></label><label class="mode"><input type="radio" name="mode" value="one"><span>${text(d.one)}</span></label></fieldset>
+<label class="field"><span>${text(d.first)}</span><select name="who"></select></label>
+<label class="field"><span>${text(d.other)}</span><select name="other"></select></label>
+<div class="me" id="demo-me" hidden>
+<label class="field"><span>${text(d.fantome.name)}</span><input type="text" name="me-name" maxlength="${data.room.fantome.maxName}" autocomplete="given-name"></label>
+<label class="field wide"><span>${text(d.fantome.about)}</span><textarea name="me-about" rows="4" maxlength="${data.room.fantome.maxAbout}" placeholder="${text(d.fantome.placeholder)}"></textarea></label>
+<p class="hint">${text(d.fantome.hint)}</p>
+</div>
 <label class="field wide"><span>${text(d.question)}</span><textarea name="question" rows="3" maxlength="${data.room.maxQuestion}" placeholder="${text(d.placeholder)}" required></textarea></label>
 <label class="field wide manner"><span>${text(d.manner.label)}</span><span class="ends"><em>${text(d.manner.plain)}</em><input type="range" name="naturalness" min="0" max="100" step="25" value="50" aria-label="${text(d.manner.label)}"><em>${text(d.manner.natural)}</em></span><small>${text(d.manner.note)}</small></label>
-<div class="chips"><span>${text(d.samples)}</span>${d.chips.map((c, i) => `<button type="button" class="chip" data-i="${i}">${text(c.label)}</button>`).join("")}</div>
+<div class="samples"><p>${text(d.samples)}</p>${Object.entries(d.groups)
+      .map(([group, label]) => `<div class="chips"><span>${text(label)}</span>${d.chips.map((c, i) => (c.group === group ? `<button type="button" class="chip" data-i="${i}">${text(c.label)}</button>` : "")).join("")}</div>`)
+      .join("")}</div>
 <div class="send"><button type="submit" class="btn">${text(d.ask)}</button><span class="count"></span></div>
 </form>
 <p class="notice" id="demo-notice" role="alert" hidden></p>
@@ -338,7 +354,9 @@ ${a.slug === "chief-chaos-officer" ? `<p class="chaos" lang="fr"><span lang="${l
   const footer = `<footer><div class="wrap">
 <p class="line">${text(t.footer.line)}</p>
 <p>${text(t.footer.note)}</p>
-<nav><a href="#contact">${text(t.footer.contact)}</a><a href="${REPO}">${text(t.nav.github)}</a><a href="${gh(README[lang])}">${text(t.footer.readme)}</a><a href="${gh("LICENSE")}">${text(t.footer.license)}</a><a href="${t.other.href}" hreflang="${t.other.lang}" lang="${t.other.lang}">${esc(t.other.label)}</a></nav>
+${t.machine ? `<p class="machine">${text(t.machine.note)} <a href="/en" hreflang="en" data-lang="en">${text(t.machine.link)}</a></p>` : ""}
+<nav><a href="#contact">${text(t.footer.contact)}</a><a href="${REPO}">${text(t.nav.github)}</a><a href="${gh(README[lang] ?? README.en)}">${text(t.footer.readme)}</a><a href="${gh("LICENSE")}">${text(t.footer.license)}</a></nav>
+<nav class="languages" aria-label="${esc(LANGUAGE_LABEL)}">${languageLinks(lang)}</nav>
 </div></footer>`;
 
   const json = JSON.stringify(demoData).replace(/</g, "\\u003c");
@@ -351,7 +369,7 @@ const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><re
 
 const NOT_FOUND = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>la.vie · 404</title><meta name="robots" content="noindex"><link rel="stylesheet" href="%CSS%"></head>
-<body><main class="hero"><div class="wrap"><span class="tag">404</span><h1>C'est la.vie.</h1><p class="lead">Cette page n'existe pas. This page does not exist.</p><div class="cta"><a class="btn" href="/">Français</a><a class="btn ghost" href="/en">English</a></div></div></main></body></html>
+<body><main class="hero"><div class="wrap"><span class="tag">404</span><h1>C'est la.vie.</h1><p class="lead">Cette page n'existe pas. This page does not exist.</p><div class="cta"><a class="btn" href="/fr">Français</a><a class="btn ghost" href="/en">English</a></div></div></main></body></html>
 `;
 
 const SECURITY = {
@@ -362,9 +380,85 @@ const SECURITY = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
+// ---------------------------------------------------------------------------------------------
+// The translated pages
+// ---------------------------------------------------------------------------------------------
+
+/** What is never translated: commands, addresses, identifiers, the names of channels. */
+const KEPT_KEYS = new Set(["locale", "self", "cmd", "path", "hash", "id", "tone", "channel", "group"]);
+const KEPT_WORDS = new Set(["C'est la.vie.", "GitHub", "la.vie"]);
+
+function kept(value, trail) {
+  const key = [...trail].reverse().find((k) => typeof k === "string");
+  if (KEPT_KEYS.has(key)) return true;
+  if (key === "cmds") return true; // a bare command in a list of commands
+  if (key === "label" && trail.includes("thread")) return true; // thèse, antithèse, synthèse: French on every page
+  if ((key === "who" || key === "other") && trail.includes("chips")) return true; // who is called, by id
+  if (KEPT_WORDS.has(value)) return true;
+  return !/\p{L}/u.test(value.replace(/\{[a-z]+\}/g, ""));
+}
+
+function mapStrings(node, fn, trail = []) {
+  if (typeof node === "string") return kept(node, trail) ? node : fn(node);
+  if (Array.isArray(node)) return node.map((v, i) => mapStrings(v, fn, [...trail, i]));
+  if (node && typeof node === "object") return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, mapStrings(v, fn, [...trail, k])]));
+  return node;
+}
+
+/** The English page, every sentence passed through `tr`: the words, and what is read from the README and from the code. */
+function localize(loc, en, tr) {
+  const t = { ...mapStrings(T.en, tr), locale: loc.code, self: loc.path, machine: { note: tr(MACHINE_NOTE), link: tr(MACHINE_LINK) } };
+  const readme = {
+    guests: en.readme.guests,
+    agents: en.readme.agents.map((a) => ({ ...a, role: tr(a.role), when: tr(a.when) })),
+    families: en.readme.families.map((f) => ({ ...f, who: tr(f.who) })),
+    uses: en.readme.uses.map((u) => ({ title: tr(u.title), text: tr(u.text) })),
+  };
+  const debates = en.debates.map((b) => ({ ...b, [loc.code]: { discipline: tr(b.en.discipline), question: tr(b.en.question), file: b.en.file } }));
+  const participants = en.data.participants("en").map((p) => ({ ...p, label: tr(p.label) }));
+  return { t, readme, debates, data: { ...en.data, participants: () => participants } };
+}
+
+const dictionaryFile = (code) => path.join(here, "locales", `${code}.json`);
+
+export async function readDictionary(code) {
+  return existsSync(dictionaryFile(code)) ? JSON.parse(await readFile(dictionaryFile(code), "utf8")) : {};
+}
+
+/** Every sentence a translated page is made of, in the order of the page. */
+export function sources(en) {
+  const seen = new Set();
+  localize(TRANSLATED[0], en, (s) => (seen.add(s), s));
+  return [...seen];
+}
+
 export async function gather() {
   const [fr, en, debates, data] = await Promise.all([parseReadme("fr"), parseReadme("en"), parseDebates(), loadData()]);
-  return { fr: { readme: fr, debates, data }, en: { readme: en, debates, data } };
+  const all = { fr: { readme: fr, debates, data }, en: { readme: en, debates, data } };
+  for (const loc of TRANSLATED) {
+    const dictionary = await readDictionary(loc.code);
+    const missing = new Set();
+    // A sentence the dictionary does not have, or that lost a tag or a figure on the way, stays in English.
+    const tr = (s) => (dictionary[s] !== undefined && !unfaithful(s, dictionary[s]) ? dictionary[s] : (missing.add(s), s));
+    all[loc.code] = { ...localize(loc, all.en, tr), missing: missing.size };
+  }
+  return all;
+}
+
+/** Sends a visitor who arrives at / to the page of the language they chose here before, or else of their browser's first language. */
+function languageRoutes() {
+  const others = LOCALES.filter((l) => l.code !== "fr");
+  const first = (code) => `^${code}(?:-[^,;]*)?(?:[,;].*)?$`;
+  const to = (l) => ({ status: 307, headers: { Location: l.path, "Cache-Control": "private, no-store", Vary: "Accept-Language, Cookie" } });
+  const unchosen = [{ type: "cookie", key: "lang" }];
+  return [
+    ...others.map((l) => ({ src: "^/$", has: [{ type: "cookie", key: "lang", value: l.code }], ...to(l) })),
+    ...others.map((l) => ({ src: "^/$", missing: unchosen, has: [{ type: "header", key: "accept-language", value: first(l.code) }], ...to(l) })),
+    // A French browser stays here: the page is served as it is, and the rule below never sees it.
+    { src: "^/$", missing: unchosen, has: [{ type: "header", key: "accept-language", value: first("fr") }], dest: "/fr" },
+    // A language the site does not have: English rather than French. No header at all (a robot, a script): French, as before.
+    { src: "^/$", missing: unchosen, has: [{ type: "header", key: "accept-language" }], ...to(locale("en")) },
+  ];
 }
 
 export async function build() {
@@ -383,14 +477,17 @@ export async function build() {
   const js = await asset("site", "js");
   const place = (html) => html.replace("%CSS%", css).replace("%JS%", js);
 
-  await writeFile(path.join(staticDir, "index.html"), place(render("fr", all.fr)));
-  await writeFile(path.join(staticDir, "en.html"), place(render("en", all.en)));
+  const french = place(render("fr", all.fr));
+  await writeFile(path.join(staticDir, "index.html"), french);
+  // The same page at /fr, which never sends anyone elsewhere: it is where the language menu points.
+  await writeFile(path.join(staticDir, "fr.html"), french);
+  for (const l of LOCALES) if (l.code !== "fr") await writeFile(path.join(staticDir, `${l.code}.html`), place(render(l.code, all[l.code])));
   await writeFile(path.join(staticDir, "404.html"), place(NOT_FOUND));
   await writeFile(path.join(staticDir, "favicon.svg"), FAVICON);
   await writeFile(path.join(staticDir, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
   await writeFile(
     path.join(staticDir, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>${SITE}/</loc></url>\n<url><loc>${SITE}/en</loc></url>\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LOCALES.map((l) => `<url><loc>${SITE}${l.path}</loc></url>`).join("\n")}\n</urlset>\n`,
   );
 
   // The trial room and the contact form: one function each, everything it needs in one file.
@@ -421,22 +518,25 @@ export async function build() {
       {
         version: 3,
         routes: [
-          { src: "^/en/$", status: 308, headers: { Location: "/en" } },
+          { src: `^/(${LOCALES.map((l) => l.code).join("|")})/$`, status: 308, headers: { Location: "/$1" } },
           { src: "^/(.*)$", headers: SECURITY, continue: true },
+          ...languageRoutes(),
           { src: "^/assets/(.*)$", headers: { "Cache-Control": "public, max-age=31536000, immutable" }, continue: true },
           { handle: "filesystem" },
           { src: "^/(.*)$", status: 404, dest: "/404.html" },
         ],
-        overrides: { "en.html": { path: "en" } },
+        overrides: Object.fromEntries(LOCALES.map((l) => [`${l.code}.html`, { path: l.code }])),
       },
       null,
       2,
     ) + "\n",
   );
-  return { guests: all.fr.data.counts.guests, agents: all.fr.data.counts.agents, disciplines: all.fr.debates.length };
+  const untranslated = TRANSLATED.filter((l) => all[l.code].missing > 0).map((l) => `${l.code}: ${all[l.code].missing}`);
+  return { guests: all.fr.data.counts.guests, agents: all.fr.data.counts.agents, disciplines: all.fr.debates.length, untranslated };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const built = await build();
-  console.log(`Site built in .vercel/output: ${built.guests} guests, ${built.agents} agents, ${built.disciplines} disciplines.`);
+  console.log(`Site built in .vercel/output: ${LOCALES.length} languages, ${built.guests} guests, ${built.agents} agents, ${built.disciplines} disciplines.`);
+  if (built.untranslated.length) console.log(`Sentences still shown in English (npm run site:translate): ${built.untranslated.join(", ")}.`);
 }

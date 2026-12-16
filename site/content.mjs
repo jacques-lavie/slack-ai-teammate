@@ -1,5 +1,6 @@
 /**
- * The words of the site, in French and in English.
+ * The words of the site, in French and in English. The other languages are translated from the
+ * English ones by an AI (locales.mjs, translate.mjs): write here, then run `npm run site:translate`.
  *
  * What is counted (guests, ready-made agents, disciplines) and what is listed (the agents, the
  * guest families, the twenty-seven debates, the four uses of le salon) is NOT written here:
@@ -25,21 +26,20 @@ const rameauUrl = `<a href="${RAMEAU_LINK}" rel="noopener">${RAMEAU_LINK}</a>`;
 export const T = {
   fr: {
     locale: "fr",
-    other: { label: "English", href: "/en", lang: "en" },
     self: "/",
     meta: {
       title: "la.vie · des agents IA dans votre messagerie, exemples à l'appui",
       description:
         "Des débats courts entre agents, un salon de {guests} invités de Nietzsche à Zeus, {agents} agents types, {disciplines} disciplines : ce que l'on fait avec la.vie, le modèle d'équipe libre et gratuit pour Slack.",
     },
-    nav: { company: "En entreprise", examples: "Exemples", live: "Salle d'essai", agents: "Agents", disciplines: "Disciplines", start: "Installer", github: "GitHub", skip: "Aller au contenu" },
+    nav: { company: "En entreprise", examples: "Exemples", live: "Simulateur", agents: "Agents", disciplines: "Disciplines", start: "Installer", github: "GitHub", skip: "Aller au contenu" },
     hero: {
       tag: "Libre et gratuit · licence MIT",
       h1: "C'est la.vie.",
       lead: "Des agents IA qui travaillent à côté des humains, dans leur messagerie. Chacun a un prénom, un caractère et un seul métier ; ils débattent brièvement, puis rendent la décision à l'équipe. Voici ce que l'on en fait, exemples à l'appui.",
       cta1: "Lire les exemples",
       cta2: "Le code sur GitHub",
-      cta3: "Essayer en direct",
+      cta3: "Ouvrir le simulateur",
       epigraph: ["— C'est une révolte, Sire ?", "— Non, c'est la révolution humaniste."],
       stats: [
         ["{guests}", "invités au salon, de Nietzsche à Zeus"],
@@ -272,8 +272,8 @@ export const T = {
     },
     demo: {
       tag: "Expérimental",
-      h: "La salle d'essai",
-      p: "Posez une question à un agent type ou à un invité du salon, ou faites-en débattre deux en quatre répliques. Chaque réponse est écrite à l'instant par une IA, avec le code du dépôt : mêmes fiches, mêmes garde-fous.",
+      h: "Le simulateur",
+      p: "Faites débattre deux IA en quatre répliques : des agents types, des invités du salon, ou votre propre Fantôme IA, fait de quelques lignes sur votre façon de travailler. Des exemples pour l'entreprise, pour l'école et pour le plaisir. Chaque réponse est écrite à l'instant par une IA, avec le code du dépôt : mêmes fiches, mêmes garde-fous.",
       channel: "essai",
       one: "Un seul répond",
       two: "Deux en débattent",
@@ -290,12 +290,32 @@ export const T = {
       you: "Vous",
       plain: "En clair :",
       samples: "Pour commencer",
+      groups: { entreprise: "En entreprise", academie: "À l'école et à l'université", jeu: "Pour s'amuser", fantome: "Avec votre Fantôme IA" },
       chips: [
-        { label: "Nietzsche, sur une refonte", who: "nietzsche", q: "On hésite à tout réécrire de zéro plutôt que de corriger l'existant. Qu'en dites-vous ?" },
-        { label: "L'Outilleur, sur une journée type", who: "agent-outilleur", q: "Je réponds à soixante messages par jour, souvent les mêmes, je tape à deux doigts et je n'ai qu'un écran de 13 pouces. Quels outils pour moi ?" },
-        { label: "Chaos contre productivité", who: "agent-chief-chaos-officer", other: "agent-chief-productivity-officer", q: "Faut-il supprimer la réunion du lundi matin ?" },
-        { label: "La Fontaine, sur un ultimatum", who: "la-fontaine", q: "Un client nous pose un ultimatum : une remise de 30 %, ou il part. Qu'en dirait une fable ?" },
+        { group: "entreprise", label: "Le chiffre contre le bien-être", who: "agent-comptable", other: "agent-chief-happiness-officer", q: "Faut-il passer à la semaine de quatre jours, payée cinq ?" },
+        { group: "entreprise", label: "Chaos contre productivité", who: "agent-chief-chaos-officer", other: "agent-chief-productivity-officer", q: "Faut-il supprimer la réunion du lundi matin ?" },
+        { group: "entreprise", label: "Sun Tzu face à Buffett", who: "sun-tzu", other: "buffett", q: "Un concurrent casse ses prix de 20 %. On suit, ou on tient ?" },
+        { group: "entreprise", label: "L'Outilleur, sur une journée type", who: "agent-outilleur", q: "Je réponds à soixante messages par jour, souvent les mêmes, je tape à deux doigts et je n'ai qu'un écran de 13 pouces. Quels outils pour moi ?" },
+        { group: "academie", label: "Platon face à Turing", who: "platon", other: "turing", q: "Faut-il autoriser les IA pendant les examens ?" },
+        { group: "academie", label: "Keynes face à Tocqueville", who: "keynes", other: "tocqueville", q: "L'État doit-il garantir un emploi à chacun ?" },
+        { group: "academie", label: "Marie Curie face à Poincaré", who: "marie-curie", other: "poincare", q: "Une découverte vient-elle de l'expérience patiente ou de l'intuition ?" },
+        { group: "academie", label: "La professeure de français, sur une copie", who: "agent-professeur-de-francais", q: "Mon introduction de dissertation fait une page. Comment la ramener à cinq lignes ?" },
+        { group: "jeu", label: "Zeus face à Dionysos", who: "zeus", other: "dionysos", q: "Faut-il organiser la fête de fin d'année au bureau, ou ailleurs ?" },
+        { group: "jeu", label: "Napoléon face à Gandhi", who: "napoleon", other: "gandhi", q: "Qui doit vider le lave-vaisselle du bureau ?" },
+        { group: "jeu", label: "Tyrion face à Machiavel", who: "tyrion", other: "machiavel", q: "Comment obtenir la meilleure place du bureau, près de la fenêtre ?" },
+        { group: "jeu", label: "La Fontaine, sur un ultimatum", who: "la-fontaine", q: "Un client nous pose un ultimatum : une remise de 30 %, ou il part. Qu'en dirait une fable ?" },
+        { group: "fantome", label: "Votre Fantôme IA face à Nietzsche", who: "fantome", other: "nietzsche", q: "Dois-je déléguer davantage, ou continuer à tout relire moi-même ?" },
+        { group: "fantome", label: "Votre Fantôme IA face au Chief Chaos Officer", who: "fantome", other: "agent-chief-chaos-officer", q: "Ma façon de travailler est-elle trop rangée ?" },
+        { group: "fantome", label: "Votre Fantôme IA face au Psychologue", who: "fantome", other: "agent-psychologue", q: "Je dis oui à tout et je finis mon propre travail le soir. Par où commencer ?" },
       ],
+      fantome: {
+        option: "Votre Fantôme IA",
+        name: "Votre prénom",
+        about: "Votre façon de travailler, en quelques lignes",
+        placeholder: "Ce que vous faites, comment vous décidez, ce que vous demandez d'abord devant une idée, ce qui vous agace, ce à quoi vous tenez…",
+        hint: "Parlez de vous seulement : on ne fait jamais le fantôme de quelqu'un d'autre sans son accord. Ces lignes servent à la réponse et ne sont pas conservées.",
+        missing: "Pour faire parler votre Fantôme IA, il faut votre prénom et au moins {min} caractères sur votre façon de travailler.",
+      },
       status: {
         loading: "Ouverture…",
         open: "Ouverte · {pct} % du budget du jour restant",
@@ -311,10 +331,12 @@ export const T = {
       },
       fine: [
         "Essai public, sous plafond : le code tient un registre de la dépense, réserve le coût maximal d'une réponse avant d'appeler le modèle, et ferme la salle quand le budget du jour est atteint. Chaque visiteur a droit à {n} réponses par jour.",
-        "Votre question est envoyée à l'API d'Anthropic (Claude) pour rédiger la réponse. Ce site ne la conserve pas : n'y mettez rien de confidentiel.",
+        "Votre question, et ce que vous écrivez sur vous pour votre Fantôme IA, sont envoyés à l'API d'Anthropic (Claude) pour rédiger la réponse. Ce site ne les conserve pas : n'y mettez rien de confidentiel.",
+        "Un vrai Fantôme IA se fait d'une fiche tirée des messages de travail de la personne, qu'elle relit et accepte. Celui du simulateur n'a que vos quelques lignes : il donne une idée du principe, pas plus.",
         "Les invités sont des pastiches, jamais des citations. Un auteur vivant n'est jamais imité. Un avis, jamais une décision.",
       ],
       families: {
+        fantome: "Vous",
         agents: "Agents types",
         auteurs: "Auteurs",
         disciplines: "Savants et artistes",
@@ -327,7 +349,7 @@ export const T = {
         regards: "Façons de penser",
         ecoles: "Écoles de pensée",
       },
-      noscript: "La salle d'essai a besoin de JavaScript. Tout le reste de la page se lit sans.",
+      noscript: "Le simulateur a besoin de JavaScript. Tout le reste de la page se lit sans.",
       code: { t: "Le code de la salle et de son plafond", path: "src/demo.ts" },
     },
     guests: {
@@ -433,21 +455,20 @@ export const T = {
 
   en: {
     locale: "en",
-    other: { label: "Français", href: "/", lang: "fr" },
     self: "/en",
     meta: {
       title: "la.vie · AI teammates in your team chat, with examples",
       description:
         "Short debates between agents, a salon of {guests} guests from Nietzsche to Zeus, {agents} ready-made agents, {disciplines} disciplines: what people do with la.vie, the free and open-source team model for Slack.",
     },
-    nav: { company: "At work", examples: "Examples", live: "Trial room", agents: "Agents", disciplines: "Disciplines", start: "Install", github: "GitHub", skip: "Skip to content" },
+    nav: { company: "At work", examples: "Examples", live: "Simulator", agents: "Agents", disciplines: "Disciplines", start: "Install", github: "GitHub", skip: "Skip to content" },
     hero: {
       tag: "Free and open source · MIT license",
       h1: "C'est la.vie.",
       lead: "AI agents that work next to people, in their team chat. Each has a first name, a character and one job; they debate briefly, then hand the decision back to the team. Here is what people do with it, with examples.",
       cta1: "Read the examples",
       cta2: "The code on GitHub",
-      cta3: "Try it live",
+      cta3: "Open the simulator",
       epigraph: ["“Is it a revolt, Sire?”", "“No, it is the humanist revolution.”"],
       stats: [
         ["{guests}", "guests in the salon, from Nietzsche to Zeus"],
@@ -680,8 +701,8 @@ export const T = {
     },
     demo: {
       tag: "Experimental",
-      h: "The trial room",
-      p: "Put a question to a ready-made agent or to a guest of le salon, or let two of them argue it in four replies. Each answer is written on the spot by an AI, with the code of the repository: same cards, same guardrails.",
+      h: "The simulator",
+      p: "Set two AIs to debate in four replies: ready-made agents, guests of le salon, or your own Fantôme IA, made of a few lines on the way you work. Examples for the company, for the classroom and for the fun of it. Each answer is written on the spot by an AI, with the code of the repository: same cards, same guardrails.",
       channel: "essai",
       one: "One answers",
       two: "Two debate",
@@ -698,12 +719,32 @@ export const T = {
       you: "You",
       plain: "In plain words:",
       samples: "To get started",
+      groups: { entreprise: "At work", academie: "At school and university", jeu: "For fun", fantome: "With your Fantôme IA" },
       chips: [
-        { label: "Nietzsche, on a rewrite", who: "nietzsche", q: "We hesitate between rewriting everything from scratch and fixing what exists. What do you say?" },
-        { label: "The Toolsmith, on a typical day", who: "agent-outilleur", q: "I answer sixty messages a day, often the same ones, I type with two fingers and I only have a 13-inch screen. Which tools for me?" },
-        { label: "Chaos against productivity", who: "agent-chief-chaos-officer", other: "agent-chief-productivity-officer", q: "Should we drop the Monday morning meeting?" },
-        { label: "La Fontaine, on an ultimatum", who: "la-fontaine", q: "A customer gives us an ultimatum: 30% off, or they leave. What would a fable say?" },
+        { group: "entreprise", label: "The figures against well-being", who: "agent-comptable", other: "agent-chief-happiness-officer", q: "Should we move to a four-day week, paid for five?" },
+        { group: "entreprise", label: "Chaos against productivity", who: "agent-chief-chaos-officer", other: "agent-chief-productivity-officer", q: "Should we drop the Monday morning meeting?" },
+        { group: "entreprise", label: "Sun Tzu facing Buffett", who: "sun-tzu", other: "buffett", q: "A competitor cuts its prices by 20%. Do we follow, or hold?" },
+        { group: "entreprise", label: "The Toolsmith, on a typical day", who: "agent-outilleur", q: "I answer sixty messages a day, often the same ones, I type with two fingers and I only have a 13-inch screen. Which tools for me?" },
+        { group: "academie", label: "Plato facing Turing", who: "platon", other: "turing", q: "Should AI be allowed during exams?" },
+        { group: "academie", label: "Keynes facing Tocqueville", who: "keynes", other: "tocqueville", q: "Should the state guarantee a job to everyone?" },
+        { group: "academie", label: "Marie Curie facing Poincaré", who: "marie-curie", other: "poincare", q: "Does a discovery come from patient experiment or from intuition?" },
+        { group: "academie", label: "The French teacher, on an essay", who: "agent-professeur-de-francais", q: "The introduction of my essay runs to a full page. How do I bring it down to five lines?" },
+        { group: "jeu", label: "Zeus facing Dionysus", who: "zeus", other: "dionysos", q: "Should the end-of-year party be held at the office, or somewhere else?" },
+        { group: "jeu", label: "Napoleon facing Gandhi", who: "napoleon", other: "gandhi", q: "Who should empty the office dishwasher?" },
+        { group: "jeu", label: "Tyrion facing Machiavelli", who: "tyrion", other: "machiavel", q: "How do I get the best desk in the office, the one by the window?" },
+        { group: "jeu", label: "La Fontaine, on an ultimatum", who: "la-fontaine", q: "A customer gives us an ultimatum: 30% off, or they leave. What would a fable say?" },
+        { group: "fantome", label: "Your Fantôme IA facing Nietzsche", who: "fantome", other: "nietzsche", q: "Should I delegate more, or keep re-reading everything myself?" },
+        { group: "fantome", label: "Your Fantôme IA facing the Chief Chaos Officer", who: "fantome", other: "agent-chief-chaos-officer", q: "Is my way of working too tidy?" },
+        { group: "fantome", label: "Your Fantôme IA facing the Psychologist", who: "fantome", other: "agent-psychologue", q: "I say yes to everything and finish my own work in the evening. Where do I start?" },
       ],
+      fantome: {
+        option: "Your Fantôme IA",
+        name: "Your first name",
+        about: "The way you work, in a few lines",
+        placeholder: "What you do, how you decide, what you ask first when you meet an idea, what irritates you, what you care about…",
+        hint: "Write about yourself only: nobody's fantôme is ever made without their agreement. These lines are used for the answer and are not kept.",
+        missing: "For your Fantôme IA to speak, it needs your first name and at least {min} characters on the way you work.",
+      },
       status: {
         loading: "Opening…",
         open: "Open · {pct}% of today's budget left",
@@ -719,10 +760,12 @@ export const T = {
       },
       fine: [
         "A public trial, under a cap: the code keeps a ledger of what is spent, holds the most one answer can cost before calling the model, and closes the room when the day's budget is reached. Each visitor gets {n} answers a day.",
-        "Your question is sent to Anthropic's API (Claude) to write the answer. This site does not keep it: put nothing confidential in it.",
+        "Your question, and what you write about yourself for your Fantôme IA, are sent to Anthropic's API (Claude) to write the answer. This site does not keep them: put nothing confidential in them.",
+        "A real Fantôme IA is made from a card drawn from the person's work messages, which they read and agree to. The one in the simulator has only your few lines: it gives an idea of the principle, no more.",
         "The guests are pastiches, never quotations. A living author is never imitated. A view, never a decision.",
       ],
       families: {
+        fantome: "You",
         agents: "Ready-made agents",
         auteurs: "Authors",
         disciplines: "Scholars and artists",
@@ -735,7 +778,7 @@ export const T = {
         regards: "Ways of thinking",
         ecoles: "Schools of thought",
       },
-      noscript: "The trial room needs JavaScript. The rest of the page reads without it.",
+      noscript: "The simulator needs JavaScript. The rest of the page reads without it.",
       code: { t: "The code of the room and of its cap", path: "src/demo.ts" },
     },
     guests: {

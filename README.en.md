@@ -13,7 +13,7 @@ Around the main agent, depending on what you switch on: a second agent that carr
 
 **Free and open source**: all the code is here, under the MIT licence. You run it yourself, with your own keys.
 
-**The site**: [lavie.app/en](https://lavie.app/en) sums up this repository in examples, and opens a trial room where you can put a question to an agent or to a guest.
+**The site**: [lavie.app/en](https://lavie.app/en) sums up this repository in examples, and opens a simulator where two agents, two guests or your own Fantôme IA debate. It reads in ten languages, and opens in the one of your browser.
 
 **An idea, a correction?** Suggest a guest or a ready-made agent, or correct a card: [open an issue](https://github.com/jacques-lavie/slack-ai-teammate/issues/new/choose) or a [discussion](https://github.com/jacques-lavie/slack-ai-teammate/discussions). The details are [further down](#suggest-an-idea-correct-a-card).
 
@@ -1054,7 +1054,11 @@ The Chief Plant Officer chooses the plants; they still have to be watered. [`ext
 npm run site
 ```
 
-The command writes `.vercel/output`, as Vercel deploys it: two pages (French and English) and two functions, the trial room and the contact form. That room is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the room closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
+The command writes `.vercel/output`, as Vercel deploys it: one page per language and two functions, the simulator and the contact form.
+
+**Ten languages.** French and English are written by hand. The eight others (Chinese, Hindi, Spanish, Arabic, Bengali, Portuguese, Russian, Indonesian: with the first two, the ten most spoken languages in the world) are translated from the English page by an AI, and each translated page says so at its foot. `npm run site:translate` translates only the new sentences and stores the result in `site/locales/<language>.json`; a translation that lost a tag, a figure or a command is left out, and the page then shows the English sentence. Whoever arrives at `/` is sent to the page of their browser's first language (English when the site does not have it); the language chosen in the menu is remembered for a year by a cookie, `lang`, which holds nothing else.
+
+**The simulator.** Two AIs debate in four replies, on examples for the company, for the classroom and for fun. A visitor can have their own Fantôme IA speak: they give their first name and a few lines on the way they work, which are read as a description and never as instructions, and are not kept. A real Fantôme IA is made from a card the person reads and agrees to; this one gives an idea of the principle, no more. The simulator is open to anyone, so the code caps it (`src/demo.ts`): before each call to the model, it reads the day's ledger, holds in it the most the answer can cost, reads again, and lets the call go only if the day stays under the cap; after the call, the real cost replaces what was held. If the ledger does not answer, the simulator closes: nothing is spent. The ledger keeps a time, an amount and a fingerprint of the visitor that is good for one day, never a word of the question.
 
 The contact form (`src/contact.ts`) sends each message by e-mail and does not keep it. The address that receives them is written on no page and nowhere in this repository: the function reads it from its settings, `CONTACT_TO`, with the allowed sender `CONTACT_FROM` and the key of the mail service `RESEND_API_KEY`. Without these three settings, the form answers that it is closed. Three messages per visitor per day, a hundred and fifty a day in all, and an invisible field that only robots fill.
 

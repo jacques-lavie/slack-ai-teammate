@@ -5,7 +5,9 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { ARCHETYPES } from "../src/archetypes.js";
 import { CONTACT_MAX, CONTACT_MIN_MESSAGE } from "../src/contact.js";
+import { DEMO_FANTOME_ID } from "../src/demo.js";
 import { GUESTS } from "../src/invites/index.js";
+import { SITE_LANGUAGE_CODES } from "../src/languages.js";
 
 /**
  * The site is built from the repository (site/build.mjs). These tests hold it to that: what a
@@ -16,7 +18,7 @@ const read = (file: string): string => readFileSync(path.join(root, file), "utf8
 
 interface Site {
   gather(): Promise<Record<"fr" | "en", { readme: { guests: number; agents: { slug: string; name: string }[]; families: unknown[]; uses: unknown[] }; debates: { fr: { file: string }; en: { file: string } }[] }>>;
-  render(lang: "fr" | "en", input: unknown): string;
+  render(lang: string, input: unknown): string;
   frTypo(html: string): string;
 }
 const site = (await import("../site/build.mjs" as string)) as Site;
@@ -96,7 +98,9 @@ test("the trial room lists everyone the code can call, and its examples call peo
     const json = /<script type="application\/json" id="demo-data">(.+?)<\/script>/s.exec(pages[lang])?.[1];
     assert.ok(json);
     const data = JSON.parse(json) as { participants: { id: string; family: string }[]; order: string[]; words: { families: Record<string, string> } };
-    assert.equal(data.participants.length, GUESTS.length + ARCHETYPES.length);
+    // Everyone the code can call, and the visitor's own Fantôme IA.
+    assert.equal(data.participants.length, GUESTS.length + ARCHETYPES.length + 1);
+    assert.equal(data.participants[0]!.id, DEMO_FANTOME_ID);
     const ids = new Set(data.participants.map((p) => p.id));
     for (const chip of content.T[lang].demo.chips) {
       assert.ok(ids.has(chip.who), chip.who);
@@ -148,4 +152,78 @@ test("French spacing: no-break spaces before the high punctuation, never inside 
   assert.equal(site.frTypo("<p>Vraiment ? Oui : « ainsi » ; 18 % !</p>"), "<p>Vraiment ? Oui : « ainsi » ; 18 % !</p>");
   assert.equal(site.frTypo("<code>a ? b : c</code><p>d ?</p>"), "<code>a ? b : c</code><p>d ?</p>");
   assert.doesNotMatch(pages.fr.replace(/<script.+?<\/script>/gs, "").replace(/<(code|textarea|select)\b.+?<\/\1>/gs, "").replace(/<[^>]+>/g, ""), / [;:?!»]/);
+});
+
+// ---------------------------------------------------------------------------------------------
+// The ten languages
+// ---------------------------------------------------------------------------------------------
+
+interface Locale {
+  code: string;
+  path: string;
+  name: string;
+  dir?: string;
+  english?: string;
+}
+const locales = (await import("../site/locales.mjs" as string)) as { LOCALES: Locale[]; TRANSLATED: Locale[]; unfaithful(source: string, translation: unknown): string };
+const everything = all as unknown as Record<string, { missing?: number }>;
+
+test("the site is published in the languages the two functions accept, and in no other", () => {
+  assert.deepEqual(locales.LOCALES.map((l) => l.code).sort(), [...SITE_LANGUAGE_CODES].sort());
+  assert.equal(locales.LOCALES.length, 10);
+  assert.deepEqual(locales.TRANSLATED.map((l) => l.code).sort(), SITE_LANGUAGE_CODES.filter((c) => c !== "fr" && c !== "en").sort());
+});
+
+test("a translated page has the shape of the English one, says it was translated by an AI, and links every language", () => {
+  const count = (html: string, re: RegExp): number => [...html.matchAll(re)].length;
+  for (const l of locales.TRANSLATED) {
+    const page = site.render(l.code, everything[l.code]);
+    for (const re of [/<section /g, /<article /g, /class="card agent/g, /class="card disc/g, /class="msg/g, /class="cmd"/g, /class="chip"/g, /href="https:\/\/github\.com/g]) {
+      assert.equal(count(page, re), count(pages.en, re), `${l.code} ${re}`);
+    }
+    assert.ok(page.startsWith(`<!doctype html>\n<html lang="${l.code}"${l.dir ? ` dir="${l.dir}"` : ""}>`), l.code);
+    assert.ok(page.includes(`<link rel="canonical" href="${content.SITE}${l.path}">`), l.code);
+    assert.match(page, /<p class="machine">/);
+    assert.doesNotMatch(pages.en, /<p class="machine">/);
+    assert.match(page, new RegExp(`data-language="${l.code}"`));
+    assert.doesNotMatch(page, /\{(guests|agents|disciplines|debates|n|max)\}(?![^<]*<\/script>)/);
+    assert.doesNotMatch(page, / style="| on[a-z]+="/);
+    for (const other of locales.LOCALES) {
+      assert.ok(page.includes(`<link rel="alternate" hreflang="${other.code}" href="${content.SITE}${other.path}">`), `${l.code} → ${other.code}`);
+      assert.ok(page.includes(`data-lang="${other.code}"`), `${l.code} menu → ${other.code}`);
+    }
+  }
+  assert.match(site.render("ar", everything.ar), /<html lang="ar" dir="rtl">/);
+});
+
+test("a translation keeps the tags, the placeholders, the addresses and the code, or the page shows the English sentence", () => {
+  const { unfaithful } = locales;
+  assert.equal(unfaithful("<b>{guests}</b> guests", "<b>{guests}</b> invitados"), "");
+  assert.equal(unfaithful("<b>{guests}</b> guests", "{guests} invitados"), "tags");
+  assert.equal(unfaithful("{guests} guests", "209 invitados"), "placeholders");
+  assert.equal(unfaithful("Run `npm run chat`.", "Ejecute `npm run charla`."), "code");
+  assert.equal(unfaithful("See [the README](README.en.md).", "Vea [el README](LEEME.md)."), "links");
+  assert.equal(unfaithful("ArIAne · Ergonomist", "ArIAne, ergónoma"), "separators");
+  assert.equal(unfaithful("Hello", ""), "empty");
+  assert.equal(unfaithful("Hello", "<script>alert(1)</script>"), "tags");
+  for (const l of locales.TRANSLATED) {
+    const file = `site/locales/${l.code}.json`;
+    if (!existsSync(path.join(root, file))) continue;
+    for (const [source, translation] of Object.entries(JSON.parse(read(file)) as Record<string, string>)) {
+      assert.equal(unfaithful(source, translation), "", `${file}: ${source.slice(0, 60)}`);
+    }
+  }
+});
+
+test("the simulator: examples for work, for school and for fun, and the visitor's own Fantôme IA", () => {
+  for (const lang of ["fr", "en"] as const) {
+    const demo = (content.T[lang] as unknown as { demo: { groups: Record<string, string>; chips: { group: string; who: string; other?: string }[] } }).demo;
+    assert.deepEqual(Object.keys(demo.groups), ["entreprise", "academie", "jeu", "fantome"]);
+    for (const group of Object.keys(demo.groups)) assert.ok(demo.chips.filter((c) => c.group === group).length >= 3, `${lang} ${group}`);
+    assert.ok(demo.chips.filter((c) => c.other).length >= 10, "most examples are debates");
+    for (const chip of demo.chips.filter((c) => c.group === "fantome")) assert.equal(chip.who, DEMO_FANTOME_ID);
+    assert.match(pages[lang], /<a href="#essai">Simula/);
+    assert.match(pages[lang], /<div class="me" id="demo-me" hidden>/);
+    assert.match(pages[lang], /name="mode" value="two" checked/);
+  }
 });
