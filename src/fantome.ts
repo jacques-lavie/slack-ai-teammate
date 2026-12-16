@@ -24,7 +24,7 @@ import {
 import { attr, formatNow } from "./prompt.js";
 import { redactSecrets } from "./redact.js";
 import { threadKey, type IncomingMessage } from "./router.js";
-import { renderTranscript, slackErrorCode, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
+import { notAMember, renderTranscript, slackErrorCode, UNREAD_LINE, whereYouAre, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
 import type { JsonStore } from "./store.js";
 import { styleStats } from "./style.js";
 import type { Outcome } from "./teammate.js";
@@ -506,6 +506,7 @@ export function buildFantomeSystemPrompt(
       `6. Never @-mention anyone, least of all ${member}, who is not to be disturbed. Never write out a secret.`,
     ].join("\n"),
     TEAM_PRINCIPLE,
+    whereYouAre(config.agent.name),
     [
       "# When to answer",
       "Each turn tells you how the message reached you:",
@@ -545,6 +546,8 @@ export interface FantomeTurn {
   requester: { name: string; title?: string };
   /** The thread so far, oldest first, already rendered. Nothing from outside the thread. */
   thread: string[];
+  /** The thread could not be read: the agent is not a member of this conversation. */
+  unread?: boolean;
   message: string;
 }
 
@@ -558,6 +561,7 @@ export function buildFantomeTurn(config: Config, turn: FantomeTurn): string {
     `<requester name="${attr(turn.requester.name)}"${turn.requester.title ? ` title="${attr(turn.requester.title)}"` : ""}/>`,
   ];
   if (turn.thread.length > 0) lines.push("<thread>", ...turn.thread, "</thread>");
+  else if (turn.unread) lines.push(UNREAD_LINE);
   lines.push("<new_message>", turn.message, "</new_message>", "</turn>");
   return lines.join("\n");
 }
@@ -782,7 +786,7 @@ export class FantomeDesk {
         member: { name: member, away: state.away, until: state.until },
         conversation,
         requester: { name: requester.name, title: requester.title },
-        thread: await this.thread(msg, conversation),
+        ...(await this.thread(msg, conversation)),
         message: text,
       });
       const result = await this.deps.runAgent({
@@ -865,9 +869,10 @@ export class FantomeDesk {
   }
 
   /** What a fantôme reads besides the new message: the thread it sits in. Never the rest of a channel, never a file. */
-  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<string[]> {
+  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<{ thread: string[]; unread: boolean }> {
     const { slack, dir, config } = this.deps;
     let messages: RawMessage[] = [];
+    let unread = false;
     try {
       if (msg.threadTs) {
         const res = await slack.conversations.replies({ channel: msg.channel, ts: msg.threadTs, limit: 60 });
@@ -876,14 +881,16 @@ export class FantomeDesk {
         const res = await slack.conversations.history({ channel: msg.channel, latest: msg.ts, inclusive: false, limit: 12 });
         messages = ((res.messages ?? []) as RawMessage[]).slice().reverse();
       }
-    } catch {
-      // Answer on the message alone rather than not at all.
+    } catch (error) {
+      // Answer on the message alone rather than not at all, and say that the thread could not be read.
+      unread = notAMember(error);
     }
-    return renderTranscript(
+    const thread = await renderTranscript(
       dir,
       messages.filter((m) => m.ts !== msg.ts).map((m) => ({ ...m, files: undefined })),
       { botUserId: this.deps.botUserId, timezone: config.timezone },
     );
+    return { thread, unread };
   }
 
   private draft(entry: Record<string, unknown>): void {

@@ -43,6 +43,32 @@ const MINUTE = 60_000;
 export const slackErrorCode = (error: unknown): string | undefined =>
   (error as { data?: { error?: string } } | undefined)?.data?.error;
 
+/**
+ * The agent could not read a conversation because it is not one of its members: Slack answers
+ * "not_in_channel" for a public channel, and "channel_not_found" for a private one the agent
+ * was never added to.
+ */
+export const notAMember = (error: unknown): boolean => ["not_in_channel", "channel_not_found"].includes(slackErrorCode(error) ?? "");
+
+/** What a turn carries in place of the earlier messages when the agent could not read them. */
+export const UNREAD_LINE =
+  '<earlier_messages unread="you are not a member of this conversation: what was said before this message could not be read"/>';
+
+/**
+ * Know where you are, for the agents that read one thread and nothing else (a guest of le salon,
+ * the founder's persona, a fantôme). `who` is the account to add: they all post through it.
+ */
+export const whereYouAre = (who: string): string =>
+  [
+    "# Know where you are",
+    "Each turn names the conversation you are in (a public channel, a private channel, a direct message, a group message) and " +
+      "gives you what was said before. When it says the earlier messages could not be read, you are answering in a place " +
+      `${who} is not a member of: you see the new message and nothing before it. Then you do not pretend. You answer what ` +
+      "the message itself lets you answer, you say in one clause that you do not see what came before, and you ask that " +
+      `${who} be added to the conversation so that it can be read (in Slack, someone types /invite and the name). You ask ` +
+      "once per thread, and you never guess what was said before.",
+  ].join("\n");
+
 /** Cached lookups of people and conversations. */
 export class SlackDirectory {
   private readonly users = new Map<string, Cached<UserInfo>>();

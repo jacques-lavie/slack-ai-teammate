@@ -11,7 +11,7 @@ import { TEAM_PRINCIPLE } from "./principle.js";
 import { attr, formatNow } from "./prompt.js";
 import { redactSecrets } from "./redact.js";
 import { threadKey, type IncomingMessage } from "./router.js";
-import { renderTranscript, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
+import { notAMember, renderTranscript, UNREAD_LINE, whereYouAre, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
 import type { JsonStore } from "./store.js";
 import type { Outcome } from "./teammate.js";
 import { escapeRegExp, fold, sentencesOf, wordsOf } from "./text.js";
@@ -315,6 +315,7 @@ export function buildPersonaSystemPrompt(config: Config, card: PersonaCard): str
   return [
     buildPersonaIdentity(config, card),
     TEAM_PRINCIPLE,
+    whereYouAre(config.agent.name),
     [
       "# First rule: do not disturb",
       "Every message you post interrupts someone. Each turn tells you how the message reached you:",
@@ -354,6 +355,8 @@ export interface PersonaTurn {
   requester: { name: string; title?: string };
   /** The thread so far, oldest first, already rendered. Nothing from outside the thread. */
   thread: string[];
+  /** The thread could not be read: the agent is not a member of this conversation. */
+  unread?: boolean;
   message: string;
 }
 
@@ -366,6 +369,7 @@ export function buildPersonaTurn(config: Config, turn: PersonaTurn): string {
     `<requester name="${attr(turn.requester.name)}"${turn.requester.title ? ` title="${attr(turn.requester.title)}"` : ""}/>`,
   ];
   if (turn.thread.length > 0) lines.push("<thread>", ...turn.thread, "</thread>");
+  else if (turn.unread) lines.push(UNREAD_LINE);
   lines.push("<new_message>", turn.message, "</new_message>", "</turn>");
   return lines.join("\n");
 }
@@ -529,7 +533,7 @@ export class PersonaAgent {
           route: decision.kind,
           conversation,
           requester: { name: requester.name, title: requester.title },
-          thread: await this.thread(msg, conversation),
+          ...(await this.thread(msg, conversation)),
           message: text,
         });
 
@@ -612,9 +616,10 @@ export class PersonaAgent {
    * What the agent reads besides the new message: the thread it sits in, or the last
    * messages of a direct conversation. Never the rest of a channel, never a file.
    */
-  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<string[]> {
+  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<{ thread: string[]; unread: boolean }> {
     const { slack, dir, config } = this.deps;
     let messages: RawMessage[] = [];
+    let unread = false;
     try {
       if (msg.threadTs) {
         const res = await slack.conversations.replies({ channel: msg.channel, ts: msg.threadTs, limit: 60 });
@@ -623,8 +628,9 @@ export class PersonaAgent {
         const res = await slack.conversations.history({ channel: msg.channel, latest: msg.ts, inclusive: false, limit: 12 });
         messages = ((res.messages ?? []) as RawMessage[]).slice().reverse();
       }
-    } catch {
-      // Answer on the message alone rather than not at all.
+    } catch (error) {
+      // Answer on the message alone rather than not at all, and say that the thread could not be read.
+      unread = notAMember(error);
     }
     const lines = await renderTranscript(
       dir,
@@ -632,7 +638,7 @@ export class PersonaAgent {
       messages.filter((m) => m.ts !== msg.ts).map((m) => ({ ...m, files: undefined })),
       { botUserId: this.deps.botUserId, timezone: config.timezone },
     );
-    return lines;
+    return { thread: lines, unread };
   }
 
   private draft(entry: Record<string, unknown>): void {

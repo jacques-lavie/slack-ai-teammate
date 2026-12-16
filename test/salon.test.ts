@@ -84,6 +84,10 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "napoleon",
     "levi-strauss",
     "segur",
+    "buffett",
+    "sade",
+    "nash",
+    "lee-kuan-yew",
     "rousseau",
     "tolstoi",
     "rameau",
@@ -533,6 +537,38 @@ test("Rameau and David Lisnard are read in depth", () => {
   assert.deepEqual(invited("Invite Jean-Philippe Rameau"), ["rameau"]);
   // "Un rameau" is also a branch: the word alone, in a sentence that invites nobody, calls nobody.
   assert.deepEqual(invited("On a coupé un rameau du figuier"), []);
+});
+
+test("Buffett, Sade, Nash and Lee Kuan Yew are read in depth, each with the guard its card needs", () => {
+  for (const slug of ["buffett", "sade", "nash", "lee-kuan-yew"]) {
+    const g = guest(slug);
+    assert.equal(g.family, "auteurs");
+    assert.ok(g.holds.length >= 10 && g.moves.length >= 6 && g.limits.length >= 4 && g.readFirst && (g.checked ?? []).length > 0, slug);
+    assert.equal(g.living, undefined);
+  }
+  // The way it is often typed: one "t".
+  assert.deepEqual(invited("Qu'en dirait Warren Buffet ?"), ["buffett"]);
+  assert.deepEqual(invited("Invite Buffett"), ["buffett"]);
+  // A buffet is also a meal: the word alone calls nobody.
+  assert.deepEqual(invited("Invite tout le monde au buffet"), []);
+  assert.deepEqual(invited("Qu'en dirait le marquis de Sade ?"), ["sade"]);
+  assert.deepEqual(invited("What would John Nash say?"), ["nash"]);
+  assert.deepEqual(invited("Invite Lee Kuan Yew"), ["lee-kuan-yew"]);
+  const config = makeConfig({ salon: { enabled: true } });
+  // An investor's method is read, a security is never recommended.
+  assert.match(buildGuestSystemPrompt(config, guest("buffett")), /Never a tip: no security to buy or to sell/);
+  // The argument only: no scene is ever written.
+  assert.match(buildGuestSystemPrompt(config, guest("sade")), /never a scene: nothing sexual, nothing violent, nothing cruel is ever described/);
+  // The prime minister, not the president.
+  assert.match(buildGuestSystemPrompt(config, guest("lee-kuan-yew")), /He was Prime Minister, not President\./);
+});
+
+test("a guest knows where it is: a thread that could not be read is said, and it asks that the agent be added", () => {
+  const config = makeConfig({ salon: { enabled: true } });
+  assert.match(buildGuestSystemPrompt(config, guest("nietzsche")), /# Know where you are[\s\S]*LucIA be added to the conversation/);
+  const base = { now: new Date("2026-03-02T09:30:00Z"), how: "invited" as const, conversation: { type: "private_channel" as const }, requester: { name: "Sam" }, alsoInvited: [], message: "Invite Nietzsche" };
+  assert.match(buildGuestTurn(config, { ...base, thread: [], unread: true }), /<earlier_messages unread="you are not a member of this conversation/);
+  assert.ok(!buildGuestTurn(config, { ...base, thread: [] }).includes("unread="));
 });
 
 test("Lévi-Strauss and the comtesse de Ségur are read in depth, and a name that is also a brand or a street calls nobody by accident", () => {

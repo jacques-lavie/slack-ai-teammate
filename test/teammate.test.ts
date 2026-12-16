@@ -83,6 +83,23 @@ test("a mention is answered in a thread, with the working reaction added then re
   assert.match(turn, /<how_it_reached_you>mention<\/how_it_reached_you>/);
 });
 
+test("in a conversation it was never added to, the agent is told it could not read what came before", async () => {
+  const closed = setup({ slack: { notAMember: ["C0123ABCDEF"], conversations: { C0123ABCDEF: { id: "C0123ABCDEF", name: "board", is_private: true, is_group: true } } } });
+  await closed.teammate.handle(mention({ threadTs: "1699999999.000100" }));
+  const turn = (closed.inputs[0]!.content.at(-1) as { text: string }).text;
+  assert.match(turn, /<earlier_messages unread="you are not a member of this conversation/);
+  // A private conversation is never joined: only a member can add the agent.
+  assert.ok(!closed.calls.some((c) => c.method === "conversations.join"));
+  assert.match(closed.inputs[0]!.system, /# Know where you are/);
+  assert.match(closed.inputs[0]!.system, /ask to be added to the conversation/);
+  assert.match(closed.inputs[0]!.system, /\/invite @LucIA/);
+
+  // Where it can read, nothing is said: an empty thread is just an empty thread.
+  const open = setup();
+  await open.teammate.handle(mention());
+  assert.ok(!(open.inputs[0]!.content.at(-1) as { text: string }).text.includes("unread="));
+});
+
 test("the same message delivered twice is handled once", async () => {
   const { teammate, inputs } = setup();
   await teammate.handle(mention());

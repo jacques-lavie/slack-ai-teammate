@@ -12,7 +12,7 @@ import { TEAM_PRINCIPLE } from "./principle.js";
 import { attr, formatNow } from "./prompt.js";
 import { redactSecrets } from "./redact.js";
 import { threadKey, type IncomingMessage } from "./router.js";
-import { renderTranscript, slackErrorCode, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
+import { notAMember, renderTranscript, slackErrorCode, UNREAD_LINE, whereYouAre, type ConversationInfo, type RawMessage, type SlackDirectory } from "./slack.js";
 import type { Outcome } from "./teammate.js";
 import { escapeRegExp, fold } from "./text.js";
 
@@ -373,6 +373,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       "8. Never @-mention anyone. Never write out a secret.",
     ].join("\n"),
     TEAM_PRINCIPLE,
+    whereYouAre(config.agent.name),
     ...(reading
       ? [
           [
@@ -432,6 +433,8 @@ export interface GuestTurn {
   alsoInvited: string[];
   /** The thread so far, oldest first, already rendered. Nothing from outside the thread. */
   thread: string[];
+  /** The thread could not be read: the agent is not a member of this conversation. */
+  unread?: boolean;
   message: string;
   /** What the guests invited before this one, by the same message, have just answered. */
   justSaid?: { name: string; text: string }[];
@@ -450,6 +453,7 @@ export function buildGuestTurn(config: Config, turn: GuestTurn): string {
   lines.push(`<your_replies_in_this_thread>${turn.timesAnswered ?? 0}</your_replies_in_this_thread>`);
   if (turn.alsoInvited.length > 0) lines.push(`<also_invited>${turn.alsoInvited.map(attr).join(", ")}</also_invited>`);
   if (turn.thread.length > 0) lines.push("<thread>", ...turn.thread, "</thread>");
+  else if (turn.unread) lines.push(UNREAD_LINE);
   lines.push("<new_message>", turn.message, "</new_message>");
   for (const said of turn.justSaid ?? []) lines.push(`<just_said by="${attr(said.name)}">`, said.text, "</just_said>");
   lines.push("</turn>");
@@ -596,7 +600,7 @@ export class SalonDesk {
     return this.inOrder(key, async () => {
       const requester = await dir.user(msg.user!);
       const text = msg.text.replaceAll(`<@${this.deps.botUserId}>`, `@${config.agent.name}`).trim();
-      const thread = await this.thread(msg, conversation);
+      const { thread, unread } = await this.thread(msg, conversation);
       const justSaid: { name: string; text: string }[] = [];
       const outcomes: { guest: string; outcome: Outcome }[] = [];
       for (const invitation of invitations) {
@@ -605,6 +609,7 @@ export class SalonDesk {
           requester,
           text,
           thread,
+          unread,
           replyThread,
           key,
           alsoInvited: invitations.filter((i) => i !== invitation).map((i) => guestLabel(i.guest)),
@@ -624,6 +629,7 @@ export class SalonDesk {
       requester: { name: string; title?: string };
       text: string;
       thread: string[];
+      unread: boolean;
       replyThread?: string;
       key: string;
       alsoInvited: string[];
@@ -644,6 +650,7 @@ export class SalonDesk {
       requester: ctx.requester,
       alsoInvited: ctx.alsoInvited,
       thread: ctx.thread,
+      unread: ctx.unread,
       message: ctx.text,
       justSaid: ctx.justSaid,
       timesAnswered: this.perThread.count(capKey),
@@ -778,9 +785,10 @@ export class SalonDesk {
   }
 
   /** What a guest reads besides the new message: the thread it sits in. Never the rest of a channel, never a file. */
-  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<string[]> {
+  private async thread(msg: IncomingMessage, conversation: ConversationInfo): Promise<{ thread: string[]; unread: boolean }> {
     const { slack, dir, config } = this.deps;
     let messages: RawMessage[] = [];
+    let unread = false;
     try {
       if (msg.threadTs) {
         const res = await slack.conversations.replies({ channel: msg.channel, ts: msg.threadTs, limit: 60 });
@@ -789,14 +797,16 @@ export class SalonDesk {
         const res = await slack.conversations.history({ channel: msg.channel, latest: msg.ts, inclusive: false, limit: 12 });
         messages = ((res.messages ?? []) as RawMessage[]).slice().reverse();
       }
-    } catch {
-      // Answer on the message alone rather than not at all.
+    } catch (error) {
+      // Answer on the message alone rather than not at all, and say that the thread could not be read.
+      unread = notAMember(error);
     }
-    return renderTranscript(
+    const thread = await renderTranscript(
       dir,
       messages.filter((m) => m.ts !== msg.ts).map((m) => ({ ...m, files: undefined })),
       { botUserId: this.deps.botUserId, timezone: config.timezone },
     );
+    return { thread, unread };
   }
 
   private draft(entry: Record<string, unknown>): void {

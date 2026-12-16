@@ -7,7 +7,7 @@
 
 **la.vie** est un modèle d'équipe où des agents IA travaillent à côté des humains, dans leur messagerie : chacun a un prénom, un caractère, une façon d'écrire réglée sur le profil du dirigeant, et des accès larges tenus par des garde-fous. Ce dépôt, `slack-ai-teammate`, en est le code : pour Slack d'abord, et à l'essai pour Microsoft Teams et Mattermost.
 
-Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; vingt agents types à embaucher ; un Fantôme IA qui répond pour un collègue en congé ; un salon de 205 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
+Autour de l'agent principal, selon ce que vous activez : un second agent qui porte le regard du fondateur et débat avec le premier, devant l'équipe, en quatre répliques au plus ; vingt agents types à embaucher ; un Fantôme IA qui répond pour un collègue en congé ; un salon de 209 invités, de Nietzsche à Zeus, qu'on appelle dans un fil pour lire un sujet à travers une œuvre ; et, pour qui n'a ni Slack, ni Teams, ni Mattermost, un chat qui s'ouvre dans le navigateur.
 
 **Libre et gratuit** : tout le code est ici, sous licence MIT. Vous le lancez chez vous, avec vos propres clés.
 
@@ -44,9 +44,10 @@ LucIA est l'agent métier : c'est elle qui a les accès et les chiffres. FlorIAn
 - **Réglé sur le dirigeant.** Vous donnez le type MBTI de la personne qui dirige l'équipe. Le code en tire des règles d'écriture : écrire comme elle aime lire, et couvrir ce qu'elle laisse de côté. Les quatre lettres ne sont jamais transmises au modèle, qui ne peut donc pas les citer.
 - **Des accès larges.** Lire les canaux, les fils et les fichiers, chercher dans tout l'espace, retrouver quelqu'un, garder des notes, chercher sur le web, interroger vos API et vos serveurs MCP, poster ailleurs ou écrire à quelqu'un.
 - **Tenu.** Personne n'obtient par l'agent ce qu'il ne pourrait pas lire lui-même dans Slack. Toute écriture au nom de quelqu'un attend un accord humain. Un plafond de dépense par jour, un mode écoute seule et le silence par défaut sont écrits dans le code, pas laissés au modèle.
+- **Il sait où il est.** Chaque agent lit dans quel lieu on lui parle : canal public, canal privé, message direct. Si on l'interpelle dans une conversation où il n'a pas été ajouté, il ne voit que le message et le sait : il répond à ce que le message permet, dit en une incise qu'il ne voit pas ce qui précède, et demande une fois à être ajouté (`/invite`) pour pouvoir lire la suite. Il ne devine jamais ce qui s'est dit avant.
 - **Empathe par défaut.** Chaque agent lit l'état de la personne avant de répondre et ajuste sa réponse : l'essentiel d'abord pour qui est pressé, quelques mots pour une difficulté, jamais un reproche pour une erreur. En actes, pas en formules.
 - **Vingt agents types à embaucher.** Une ergonome docteure en Feng Shui et en ergonomie occidentale, une Chief Happiness Officer, un macro-économiste, un Chief Chaos Officer, un Productiviste qui compte les mois de vie qu'une habitude rend, un statisticien docteur qui connaît les théories du prix, une Chief Plant Officer qui choisit les plantes d'un lieu d'après une photo, une romantique pragmatique, une poète qui écrit un poème par an, un Outilleur qui lit vos messages, à votre demande, et vous dit quels outils vous iraient, un Psychologue qui propose le questionnaire des seize types et écrit en privé à ceux qui le demandent, un comptable, un designer… Une commande écrit la fiche. Voir [Les agents types](#les-agents-types).
-- **Un salon de 205 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Dix-huit auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
+- **Un salon de 209 invités.** « Invite Nietzsche », « qu'en dirait Sun Tzu ? » : une IA lit votre sujet à travers l'œuvre et répond sous le nom « Nietzsche IA ». Vingt-deux auteurs en fiches longues, un néodarwinien, les personnages de *Game of Thrones*, trois figures par type MBTI, un penseur par pays, deux penseurs par discipline, les dieux grecs et romains, les seize types, vingt-neuf caractères nationaux, six façons de penser. Quand on n'invite personne en particulier, c'est Nietzsche qui vient. Une lecture, jamais une décision. Voir [Le salon](#le-salon).
 - **Un chat gratuit, sans Slack.** `npm run chat` ouvre une salle dans le navigateur : les invités et les agents y sont tous, deux d'entre eux peuvent débattre entre eux, et le modèle peut tourner sur votre machine, sans clé ni facture. Voir [Le chat](#le-chat).
 - **Des plantes qui préviennent.** En prime, le script qui lit des sondes Ecowitt et écrit quand une plante a soif, avec la dose à verser. Voir [`extras/ecowitt-plant-alerts/`](extras/ecowitt-plant-alerts/README.md).
 - **Slack, et à l'essai Teams et Mattermost.** Les mêmes agents et les mêmes règles sur trois messageries. Voir [Teams et Mattermost](#teams-et-mattermost).
@@ -698,7 +699,7 @@ D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`ex
 
 | Famille | Combien | Qui |
 |---|---|---|
-| `auteurs` | 18 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon, Claude Lévi-Strauss, la comtesse de Ségur, Rousseau, Tolstoï, Rameau. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
+| `auteurs` | 22 | Nietzsche, Gandhi, Emmanuel Todd, David Lisnard, Balzac, Bougainville, Sun Tzu, La Fontaine, Marcel Mauss, Alfred Sauvy, Maurice Druon, Oscar Wilde, Napoléon, Claude Lévi-Strauss, la comtesse de Ségur, Warren Buffett, le marquis de Sade, John Nash, Lee Kuan Yew, Rousseau, Tolstoï, Rameau. Des fiches longues : œuvres, thèses, gestes de pensée, contresens à ne pas répéter, limites |
 | `ecoles` | 1 | Le néodarwinien : dix-huit thèses de la synthèse moderne, de Weismann à Dawkins, et ce qu'elle ne dit pas |
 | `fiction` | 12 | Les personnages principaux de *Game of Thrones* : Tyrion, Daenerys, Jon Snow, Cersei, Jaime, Arya, Sansa, Ned Stark, Tywin, Littlefinger, Varys, Brienne |
 | `mbti` | 48 | Trois figures pour chacun des seize types : `npm run salon -- mbti` |
@@ -709,7 +710,7 @@ D'autres fils, à deux invités ou avec un personnage de fiction, sont dans [`ex
 | `nations` | 29 | Des caractères nationaux, caricatures tendres de ce qu'un pays a de meilleur : « qu'en dirait le Français type ? » |
 | `regards` | 6 | Six façons de penser : TDAH, autiste, dyslexique, haut potentiel, hypersensible, et le regard à froid. Jamais un diagnostic |
 
-Certaines figures comptent dans deux familles : 205 fiches en tout.
+Certaines figures comptent dans deux familles : 209 fiches en tout.
 
 - Un type MBTI prêté à quelqu'un qui n'a jamais passé le test est une convention de lecture, pas un fait. L'invité ne cite jamais son type.
 - Un seul nom par pays est un choix, et il se discute : changez-le, ou ajoutez le vôtre, dans [`src/invites/pays.ts`](src/invites/pays.ts).
@@ -809,7 +810,7 @@ npm run chat
 
 Puis ouvrez `http://localhost:3210`. Dans la salle :
 
-- **Tout le monde est là.** Les 205 invités et les vingt agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
+- **Tout le monde est là.** Les 209 invités et les vingt agents types, dans la colonne de droite. Un clic prépare l'invitation ; « Invite Zeus », « qu'en dirait Tolstoï ? » ou « CamélIA, voici mon bureau », avec une photo, font le reste.
 - **Nietzsche par défaut.** Dans le canal `#salon`, un message qui n'invite personne reçoit sa réponse. Dans les autres canaux, personne ne parle sans être appelé.
 - **Ils débattent entre eux.** Le bouton *Débat* prend deux participants, une question et un à quatre tours ; une liste propose les vingt-sept paires par discipline. À la fin, la question revient aux humains.
 - **Les mêmes garde-fous qu'ailleurs.** La ligne qui dit « IA » est écrite par le code, un avis n'est jamais une décision, un secret est masqué, et un plafond d'appels par jour (300 par défaut) arrête un débat oublié.

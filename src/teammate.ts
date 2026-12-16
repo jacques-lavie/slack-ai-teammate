@@ -15,6 +15,7 @@ import { redactSecrets } from "./redact.js";
 import { isAddressed, route, threadKey, type IncomingMessage } from "./router.js";
 import {
   renderTranscript,
+  notAMember,
   slackErrorCode,
   slackFiles,
   type FileFetcher,
@@ -221,7 +222,7 @@ export class Teammate {
           conversation,
           requester: { id: requester.id, name: requester.name, title: requester.title, isAdmin },
           notes: this.deps.memory.search(text, msg.channel, 8),
-          transcript: await this.earlierMessages(msg, live),
+          ...(await this.earlierMessages(msg, live)),
           message: { text, ts: msg.ts, permalink },
           files: (msg.files ?? []).map((f) => ({
             id: f.id,
@@ -297,7 +298,7 @@ export class Teammate {
   }
 
   /** What was said before the new message: the thread, or the last few messages. */
-  private async earlierMessages(msg: IncomingMessage, live: boolean): Promise<string[]> {
+  private async earlierMessages(msg: IncomingMessage, live: boolean): Promise<{ transcript: string[]; unread: boolean }> {
     const { slack, dir, config } = this.deps;
     const read = async (): Promise<RawMessage[]> => {
       if (msg.threadTs) {
@@ -313,24 +314,29 @@ export class Teammate {
       return ((res.messages ?? []) as RawMessage[]).slice().reverse();
     };
     let messages: RawMessage[] = [];
+    // Not a member of this conversation: the agent is told so, and asks to be added (see "Know where you are").
+    let unread = false;
     try {
       messages = await read();
     } catch (error) {
+      unread = notAMember(error);
       // Joining a channel is visible to its members: only when live.
       if (live && slackErrorCode(error) === "not_in_channel") {
         try {
           await slack.conversations.join({ channel: msg.channel });
           messages = await read();
+          unread = false;
         } catch {
           // Answer without context rather than not at all.
         }
       }
     }
-    return renderTranscript(
+    const transcript = await renderTranscript(
       dir,
       messages.filter((m) => m.ts !== msg.ts),
       { botUserId: this.deps.botUserId, timezone: config.timezone },
     );
+    return { transcript, unread };
   }
 
   /** Images attached to the new message, so the agent can look at a screenshot. */

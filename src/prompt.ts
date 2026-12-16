@@ -1,6 +1,7 @@
 import type { Config } from "./config.js";
 import { frameFor, renderFrame } from "./mbti.js";
 import type { Note } from "./memory.js";
+import { UNREAD_LINE } from "./slack.js";
 import { TEAM_PRINCIPLE } from "./principle.js";
 import type { Route } from "./router.js";
 import { voicePackLines } from "./voice.js";
@@ -133,6 +134,21 @@ export function buildSystemPrompt(config: Config, capabilities: { search: boolea
     ].join("\n"),
   );
 
+  sections.push(
+    [
+      "# Know where you are",
+      "Each turn names the conversation you are in: a public channel, a private channel, a direct message or a group message. " +
+        "Look at it before you answer: what suits a direct message does not suit a channel the whole team reads.",
+      "Of a conversation you know what the turn gives you and what your tools let you read, no more. When the turn says the " +
+        "earlier messages could not be read, you are answering in a place you are not a member of: you see the new message " +
+        "and nothing before it. Then:",
+      "- Do not pretend. Work out what you can from the message itself, and answer what can be answered from it.",
+      "- Say in one clause that you do not see what was said before, and ask to be added to the conversation so that you " +
+        `can read it (in Slack, someone types /invite @${agent.name} there). Ask once per thread, then leave it.`,
+      "- Never guess what the earlier messages said. If someone sums them up for you in the thread, work from that and say so.",
+    ].join("\n"),
+  );
+
   const reach: string[] = ["read Slack (channels, threads, files, people)"];
   if (capabilities.search) reach.push("search the workspace");
   reach.push("keep notes");
@@ -214,6 +230,8 @@ export interface TurnInput {
   notes: Note[];
   /** Earlier messages of the thread or conversation, oldest first, already rendered. */
   transcript: string[];
+  /** The earlier messages could not be read: the agent is not a member of this conversation. */
+  unread?: boolean;
   message: { text: string; ts: string; permalink?: string };
   files: { id: string; name: string; mimetype: string; size: number }[];
 }
@@ -275,6 +293,8 @@ export function buildTurn(config: Config, input: TurnInput): string {
 
   if (input.transcript.length > 0) {
     lines.push("<earlier_messages>", ...input.transcript, "</earlier_messages>");
+  } else if (input.unread) {
+    lines.push(UNREAD_LINE);
   }
 
   lines.push(

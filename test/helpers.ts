@@ -29,6 +29,8 @@ export interface FakeSlackOptions {
   history?: Record<string, unknown[]>;
   /** Thread messages by "channel:thread_ts". */
   replies?: Record<string, unknown[]>;
+  /** Conversations the agent was never added to: reading them fails the way Slack fails for a private channel. */
+  notAMember?: string[];
   /** Real names by user ID. Unknown IDs are called "Person <ID>". */
   users?: Record<string, string>;
 }
@@ -42,6 +44,9 @@ export function fakeSlack(options: FakeSlackOptions = {}): { client: WebClient; 
       calls.push({ method, args });
       return result(args);
     };
+  const closed = (a: Record<string, unknown>): void => {
+    if (options.notAMember?.includes(a.channel as string)) throw Object.assign(new Error("channel_not_found"), { data: { error: "channel_not_found" } });
+  };
   const client = {
     chat: {
       postMessage: record("chat.postMessage", () => ({ ok: true, ts: "1700000000.000900" })),
@@ -55,8 +60,8 @@ export function fakeSlack(options: FakeSlackOptions = {}): { client: WebClient; 
         channel: options.conversations?.[a.channel as string] ?? { id: a.channel, name: "general", is_channel: true },
       })),
       members: record("conversations.members", (a) => ({ members: options.members?.[a.channel as string] ?? [] })),
-      history: record("conversations.history", (a) => ({ messages: options.history?.[a.channel as string] ?? [] })),
-      replies: record("conversations.replies", (a) => ({
+      history: record("conversations.history", (a) => (closed(a), { messages: options.history?.[a.channel as string] ?? [] })),
+      replies: record("conversations.replies", (a) => (closed(a), {
         messages: options.replies?.[`${a.channel as string}:${a.ts as string}`] ?? [],
       })),
       list: record("conversations.list", () => ({ channels: [] })),
