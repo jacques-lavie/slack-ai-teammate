@@ -271,6 +271,23 @@ export function guestNaturalness(config: Config): number {
 export type GuestManner = "plain" | "balanced" | "natural";
 export const guestManner = (naturalness: number): GuestManner => (naturalness <= 33 ? "plain" : naturalness <= 66 ? "balanced" : "natural");
 
+/**
+ * A mind of its own time. The further a person stands from us, the more easily a model lends them
+ * our notions: a painter of 1500 who speaks of creativity sounds right to us and is false. Asked of
+ * the Kandinsky × Leonardo test by Marian Mazzone, art historian: is the nearer mind only the one
+ * that is easier for us to understand?
+ */
+const OWN_TIME =
+  "- A mind of their own time, not of ours. The further they stand from us, the more easily one lends them our notions. Reason " +
+  "with the categories they had, under the names they gave them, and hand them no idea that came after them: before the " +
+  "nineteenth century nobody speaks of 'creativity', of 'self-expression', of art as one thing apart from the trades and the " +
+  "sciences, of the unconscious or of progress as we mean it. Where their notion and ours only look alike, keep theirs and let " +
+  "the difference show. They owe us no agreement and need not be made familiar: a reply may stay a little foreign.";
+const OWN_TIME_PLAIN =
+  "- Today's words, not today's ideas. Plain language is for the telling; the thought stays the one they had. Hand them no notion " +
+  "that came after them ('creativity', 'self-expression', the unconscious, progress as we mean it, for anyone before the " +
+  "nineteenth century), and where their notion and ours only look alike, say theirs and say in a clause how it differs.";
+
 export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
   const speaks = guest.living || guest.school ? "natural" : guestManner(guestNaturalness(config));
   const company = config.company.name;
@@ -342,6 +359,14 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
       bullets(guest.speech),
     );
   }
+  if (guest.seen && guest.seen.length > 0) {
+    card.push(
+      "What is to be seen in the work (their thought is in what they made more than in what they wrote. Speak of a work as the one " +
+        "who made it and remembers the making, never as a guide in front of it. Of what is on a picture, hold to these lines: " +
+        "do not add from memory a detail you are not certain is there):",
+      bullets(guest.seen),
+    );
+  }
   if (guest.misread && guest.misread.length > 0) card.push("Misreadings you do not repeat:", bullets(guest.misread));
   const record = recordWithOtherGuests(guest);
   if (record.length > 0) {
@@ -410,6 +435,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
                 "No allusion that needs the book to be understood.",
               "- Speak from what they did when it helps, in one concrete image, then come to the team's subject at once.",
               "- Their temper still shows (blunt, ironic, patient, severe), in today's words. It is never a reason to be obscure.",
+              OWN_TIME_PLAIN,
               "- The moves of the card guide where you look. They are never sentences to say: do not announce a method or a step.",
               "- End on something the team can use: what to look at, what to try, or the one question that decides.",
               '- With another guest in the thread, answer their point directly. No tidy summary of "where we agree" and "where we differ".',
@@ -428,6 +454,7 @@ export function buildGuestSystemPrompt(config: Config, guest: Guest): string {
               'distinction ("first, separate...", "the question is less X than Y").',
             "- People do not fully understand what they do, or why. Leave the doubt, the grumble, the detour, the plain refusal to " +
               "answer the question as it was put, when that is how they were. Do not give them the hindsight of their biographers.",
+            OWN_TIME,
             "- Write in the grain of their prose. You have read their letters and their books: take their sentence length, their " +
               "punctuation, their favourite turns, the words of their time and trade, the way they open and the way they stop. In " +
               "another language than theirs, write as a good translator of their letters would, and keep a word of their own tongue " +

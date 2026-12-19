@@ -17,6 +17,7 @@ import {
   GUESTS,
   guestsOf,
   MANIERES,
+  TABLEAUX,
   MBTI_TRIOS,
   MBTI_TYPES,
   PENSEUR_PAR_PAYS,
@@ -915,6 +916,29 @@ test("every real person who is played has a manner of speaking, and it reaches t
 
 test("Kandinsky: the painter who wrote, and what he wrote of Leonardo and of Monet", () => {
   assert.deepEqual(invited("Invite Kandinsky"), ["kandinsky"]);
+test("a painter's card says what is on the pictures, and a mind stays of its own time", () => {
+  const academic = makeConfig({ salon: { enabled: true, profile: "academic" } });
+  for (const slug of Object.keys(TABLEAUX)) {
+    const g = guest(slug);
+    assert.ok(!g.living && !g.composite, `${slug}: only a real person, and one who is played, has pictures`);
+    assert.ok(g.seen && g.seen.length >= 3 && g.seen.every((line) => line.trim().length > 40), `${slug}.seen`);
+  }
+  const leonardo = buildGuestSystemPrompt(academic, guest("leonard-de-vinci"));
+  assert.match(leonardo, /What is to be seen in the work/);
+  assert.match(leonardo, /four groups of three/);
+  assert.match(leonardo, /A mind of their own time, not of ours/);
+  assert.match(leonardo, /He has no word for 'art' as we use it/);
+  // A guest with no pictures has no such section, and the rule on time holds for everyone who is played.
+  const nietzsche = buildGuestSystemPrompt(academic, guest("nietzsche"));
+  assert.doesNotMatch(nietzsche, /What is to be seen in the work/);
+  assert.match(nietzsche, /A mind of their own time, not of ours/);
+  // In today's words the ideas still stay theirs.
+  const company = buildGuestSystemPrompt(makeConfig({ salon: { enabled: true } }), guest("leonard-de-vinci"));
+  assert.match(company, /Today's words, not today's ideas/);
+  assert.match(company, /four groups of three/);
+  assert.doesNotMatch(buildGuestSystemPrompt(academic, guest("emmanuel-todd")), /A mind of their own time/);
+});
+
   const prompt = buildGuestSystemPrompt(makeConfig(), guest("kandinsky"));
   assert.match(prompt, /neckties or carpets/);
   assert.match(prompt, /little spoons/);

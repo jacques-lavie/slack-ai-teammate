@@ -11,11 +11,12 @@ import { FIGURES, MBTI_TRIOS } from "./mbti.js";
 import { NATIONS } from "./nations.js";
 import { PENSEUR_PAR_PAYS, PENSEURS } from "./pays.js";
 import { REGARDS } from "./regards.js";
+import { TABLEAUX } from "./tableaux.js";
 import { TYPES16 } from "./types16.js";
 import type { Guest, GuestFamily } from "./types.js";
 
 export { ecouter, GUEST_FAMILIES, type Guest, type GuestFamily } from "./types.js";
-export { DEBATS_PAR_DISCIPLINE, MANIERES, MBTI_TRIOS, PENSEUR_PAR_PAYS, type DebatDeDiscipline };
+export { DEBATS_PAR_DISCIPLINE, MANIERES, MBTI_TRIOS, PENSEUR_PAR_PAYS, TABLEAUX, type DebatDeDiscipline };
 
 /** The guest who answers when a message invites the salon without naming anyone. */
 export const DEFAULT_GUEST = "nietzsche";
@@ -35,7 +36,9 @@ export const GUESTS: readonly Guest[] = [
   ...TYPES16,
   ...NATIONS,
   ...REGARDS,
-].map((guest) => (guest.speech || !MANIERES[guest.slug] ? guest : { ...guest, speech: MANIERES[guest.slug] }));
+]
+  .map((guest) => (guest.speech || !MANIERES[guest.slug] ? guest : { ...guest, speech: MANIERES[guest.slug] }))
+  .map((guest) => (guest.seen || !TABLEAUX[guest.slug] ? guest : { ...guest, seen: TABLEAUX[guest.slug] }));
 
 const key = (text: string): string =>
   fold(text)

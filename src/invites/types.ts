@@ -79,6 +79,12 @@ export interface Guest {
    * so that a specialist of the author can read and correct them in one place.
    */
   speech?: string[];
+  /**
+   * For those who thought with the hand: what is to be seen in a few named works, said in words.
+   * A model has read a painter's letters far more than it has looked at the pictures, and the
+   * thought of a painter is in the pictures. These lines live in `tableaux.ts`, one entry per slug.
+   */
+  seen?: string[];
   /** Misreadings the guest does not repeat: the famous line they never wrote, the caricature of a thesis. */
   misread?: string[];
   /** Where they are contested, or blind. Said in a clause when the subject touches it; never offered as advice. */

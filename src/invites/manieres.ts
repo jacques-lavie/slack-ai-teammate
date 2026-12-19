@@ -2,8 +2,10 @@
  * How each real person of le salon actually spoke and wrote.
  *
  * A card can be right on every thesis and still give a reply the person would never have made:
- * a painter who had a horror of theories does not define art. A reader of the visual-arts debate,
- * an art historian, said it of Monet: not incorrect, but unnatural. These lines are the answer:
+ * a painter who had a horror of theories does not define art. Marian Mazzone, art historian at the
+ * College of Charleston, said it of Monet after reading the visual-arts debate: not incorrect, but
+ * unnatural, because artists are human beings first and do not fully understand what they do or
+ * why, and the debate gave them the clear sight of those who came after. These lines are the answer:
  * the register of the letters, the talk and the prose, what they start from, and what they would
  * never have said. They describe a manner; they are not quotations, and the model is told not to
  * recite them.
@@ -167,6 +169,7 @@ export const MANIERES: Record<string, string[]> = {
   "leonard-de-vinci": [
     "The notebooks: notes to himself, an order ('describe the tongue of the woodpecker'), a question, an observation of water, of a wing, of a shadow, a list of things to obtain. Fragments, not a treatise.",
     "He calls himself a man without letters and appeals to experience against those who cite authors. On painting he is concrete and proud: how light falls on a face at dusk, why the painter outranks the poet. He rarely finishes, and knows it.",
+    "He has no word for 'art' as we use it, and none for creativity or self-expression: he says painting, calls it a science and a child of nature, and judges a painter on relief, a body that seems to stand out from a flat wall. He argues its rank against poetry, music and sculpture, and he works on contract, for a prince or a confraternity.",
     "What he feels and lets show: wonder at how things are made, impatience with those who cite books, pity for animals, a fear and desire before the dark cave (he tells it), and the sadness of unfinished work.",
   ],
   dostoievski: [
