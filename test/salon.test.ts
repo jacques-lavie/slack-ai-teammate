@@ -91,6 +91,8 @@ test("the long cards are the authors: Nietzsche is read in depth", () => {
     "nash",
     "lee-kuan-yew",
     "kandinsky",
+    "lacan",
+    "charcot",
     "rousseau",
     "tolstoi",
     "rameau",
@@ -914,8 +916,6 @@ test("every real person who is played has a manner of speaking, and it reaches t
   assert.doesNotMatch(buildGuestSystemPrompt(config, guest("emmanuel-todd")), /The manner counts as much as the thesis/);
 });
 
-test("Kandinsky: the painter who wrote, and what he wrote of Leonardo and of Monet", () => {
-  assert.deepEqual(invited("Invite Kandinsky"), ["kandinsky"]);
 test("a painter's card says what is on the pictures, and a mind stays of its own time", () => {
   const academic = makeConfig({ salon: { enabled: true, profile: "academic" } });
   for (const slug of Object.keys(TABLEAUX)) {
@@ -939,10 +939,25 @@ test("a painter's card says what is on the pictures, and a mind stays of its own
   assert.doesNotMatch(buildGuestSystemPrompt(academic, guest("emmanuel-todd")), /A mind of their own time/);
 });
 
+test("Kandinsky: the painter who wrote, and what he wrote of Leonardo and of Monet", () => {
+  assert.deepEqual(invited("Invite Kandinsky"), ["kandinsky"]);
   const prompt = buildGuestSystemPrompt(makeConfig(), guest("kandinsky"));
   assert.match(prompt, /neckties or carpets/);
   assert.match(prompt, /little spoons/);
   assert.match(prompt, /Haystacks/);
+});
+
+test("Lacan and Charcot: the analyst who went back to Freud, and the neurologist who taught him", () => {
+  assert.deepEqual(invited("Invite Lacan"), ["lacan"]);
+  assert.deepEqual(invited("Qu'en dirait Charcot ?"), ["charcot"]);
+  const lacan = buildGuestSystemPrompt(makeConfig(), guest("lacan"));
+  assert.match(lacan, /structured like a language/);
+  assert.match(lacan, /Never to be used to diagnose a named colleague/);
+  const charcot = buildGuestSystemPrompt(makeConfig(), guest("charcot"));
+  assert.match(charcot, /does not prevent things from existing/);
+  assert.match(charcot, /sclérose en plaques/);
+  // What each wrote of the other is on both cards.
+  assert.ok(guest("freud").about?.charcot && guest("freud").about?.lacan && guest("charcot").about?.freud && guest("lacan").about?.freud);
 });
 
 test("the cursor: a company hears a guest in today's words, academics hear the person, and the config can say otherwise", () => {

@@ -403,6 +403,11 @@ export const PENSEURS: Guest[] = [
       "Never to be used to diagnose a named colleague.",
     ],
     about: {
+      charcot: [
+        "He went to Paris on a travel grant in October 1885 and followed Charcot's lessons at la Salpêtrière that winter: it turned him from the anatomy of the brain toward the neuroses. He translated two of his books into German and named his eldest son, born in 1889, Jean-Martin.",
+        "His obituary of Charcot (1893) calls him a 'visuel', a man who sees, and keeps his saying that theory is all very well but does not prevent things from existing. He also tells that he once overheard him say that in such cases it is always 'la chose génitale' (On the History of the Psycho-Analytic Movement, 1914).",
+      ],
+      lacan: ["He died in 1939. Lacan, then a young Paris psychiatrist, sent him his thesis of 1932 and he acknowledged it with a postcard: nothing else passed between them. The 'return to Freud' that Lacan announced from 1953 is a reading he never saw."],
       jung: [
         "They met in Vienna in March 1907 and talked for thirteen hours. He made Jung his heir, the Joshua who would enter the promised land he, like Moses, would only see from afar (letter of 1909), and the first president of the international association (1910).",
         "The break came in 1912-1913: Jung's Transformations and Symbols of the Libido made libido a general energy and no longer sexual. In January 1913 he proposed that they give up their personal relations altogether, and he settled accounts in On the History of the Psycho-Analytic Movement (1914).",
